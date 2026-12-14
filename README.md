@@ -11,6 +11,7 @@ so AI assistants can use it too.
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dharunashokkumar/api.dharun.dev/badge)](https://scorecard.dev/viewer/?uri=github.com/dharunashokkumar/api.dharun.dev)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15520/badge)](https://www.bestpractices.dev/projects/15520)
 [![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue)](LICENSE)
+[![Requests served](https://api.dharun.dev/v1/badge/requests)](https://api.dharun.dev/docs)
 
 **Documentation: [api.dharun.dev](https://api.dharun.dev)** · [API reference](https://api.dharun.dev/docs) · [Playground](https://api.dharun.dev/play) · [Free tools](https://api.dharun.dev/tools) · [API keys](https://api.dharun.dev/keys) · [Guides](https://api.dharun.dev/guides) · [Use with AI](https://api.dharun.dev/ai) · [OpenAPI](https://api.dharun.dev/openapi.json) · [llms.txt](https://api.dharun.dev/llms.txt)
 
@@ -84,7 +85,7 @@ JavaScript and Python.
 | [Number formatting](https://api.dharun.dev/docs/format) | `/v1/format/number/123456789.5` | Lakh and crore grouping, 12.35 Cr short forms, rupees, words, Indian-script digits |
 | [Indian date tools](https://api.dharun.dev/docs/dates) | `/v1/dates/2026-11-11`, `/v1/dates/diff?from=1995-08-15` | Financial and assessment year, quarter, Saka, Tamil and Hijri dates, ages |
 | [UPI handles and payment QR](https://api.dharun.dev/docs/upi) | `/v1/upi-handles/okhdfcbank`, `/v1/qr/parse?text=upi://...` | The app and bank behind a handle; a UPI or Bharat QR code's fields with the checksum checked |
-| [README badges](https://api.dharun.dev/docs/badges) | `/v1/badge/market`, `/v1/badge?label=&message=` | Market open or closed, next holiday, dataset freshness, or your own |
+| [README badges](https://api.dharun.dev/docs/badges) | `/v1/badge/market`, `/v1/badge/requests`, `/v1/badge?label=&message=` | Market open or closed, next holiday, requests served, dataset freshness, or your own |
 | [Address reader](https://api.dharun.dev/docs/address) | `/v1/address/parse?text=...` | A written address split into house, street, city, state and pincode, checked against the post offices |
 | [Data format tools](https://api.dharun.dev/docs/data-tools) | `POST /v1/convert?to=yaml`, `POST /v1/diff`, `POST /v1/sheet/to-json` | JSON, YAML, TOML, CSV and XML to each other; text and JSON differences; XLSX and CSV to JSON and back |
 | [Developer utilities](https://api.dharun.dev/docs/dev-utils) | `/v1/cron?expr=...`, `/v1/uuid?kind=uuid7`, `/v1/time?at=3pm&to=PST` | Cron in words with next runs, UUIDs and ULIDs, hashes and HMACs, JWT decoding, user agents, time zones |

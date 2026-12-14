@@ -65,6 +65,15 @@ func TestBadges(t *testing.T) {
 	expectStatus(t, "/v1/badge/dataset/nosuch", http.StatusNotFound)
 	expectStatus(t, "/v1/badge", http.StatusBadRequest)
 	expectStatus(t, "/v1/badge/nosuch", http.StatusNotFound)
+	if got := expectStatus(t, "/v1/badge/requests", http.StatusOK); !strings.HasPrefix(got.header.Get("Content-Type"), "image/svg+xml") {
+		t.Errorf("requests badge %s", got.header.Get("Content-Type"))
+	}
+	// The usage badge rounds down: it never shows more than was served.
+	for n, want := range map[uint64]string{0: "0", 999: "999", 1000: "1k", 12_399: "12.3k", 999_999: "999.9k", 2_032_827: "2.03M", 2_039_999: "2.03M", 15_000_000: "15M"} {
+		if got := roundDown(n); got != want {
+			t.Errorf("roundDown(%d) = %q, want %q", n, got, want)
+		}
+	}
 }
 
 func TestAddressParse(t *testing.T) {

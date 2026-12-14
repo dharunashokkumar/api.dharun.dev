@@ -183,9 +183,7 @@ func (s *Server) chargeMore(w http.ResponseWriter, r *http.Request, units int) b
 		return true
 	}
 	s.metrics.rateLimited()
-	w.Header().Set("Retry-After", itoa(s.limiter.reset()))
-	s.fail(w, r, http.StatusTooManyRequests, "rate_limited",
-		"Rate limit is "+itoa(limit)+" units per minute; fetching an icon that is not cached yet counts as "+itoa(costProbe)+".")
+	s.failRateLimited(w, r, limit, "fetching an icon that is not cached yet counts as "+itoa(costProbe))
 	return false
 }
 

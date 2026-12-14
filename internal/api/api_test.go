@@ -996,6 +996,20 @@ func TestRateLimit(t *testing.T) {
 	if fmt.Sprint(statuses) != "[200 200 200 429 429]" {
 		t.Errorf("statuses = %v", statuses)
 	}
+	// A refused caller learns when to come back and where to get a free key.
+	req := httptest.NewRequest(http.MethodGet, "/v1/logos/TCS", nil)
+	req.RemoteAddr = "203.0.113.5:1000"
+	refused := httptest.NewRecorder()
+	server.ServeHTTP(refused, req)
+	body := refused.Body.String()
+	if refused.Code != http.StatusTooManyRequests || refused.Header().Get("Retry-After") == "" {
+		t.Errorf("refused: %d, Retry-After %q", refused.Code, refused.Header().Get("Retry-After"))
+	}
+	for _, want := range []string{`"rate_limited"`, "Try again in", "no paid plans", "/signup", "/keys"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("429 body lacks %q: %s", want, body)
+		}
+	}
 	// Another client, and the pages a throttled client needs, are unaffected.
 	if hit("/v1/logos/TCS", "203.0.113.6:1000") != http.StatusOK || hit("/", "203.0.113.5:1000") != http.StatusOK || hit("/healthz", "203.0.113.5:1000") != http.StatusOK {
 		t.Error("the limit leaked beyond the throttled client's data requests")

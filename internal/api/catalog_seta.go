@@ -52,7 +52,7 @@ func withSetA(groups []apiGroup) []apiGroup {
 		},
 		apiGroup{
 			ID: "badges", Category: "developer", Title: "README badges",
-			Tagline: "Small SVG badges: market open or closed, the next holiday, a dataset's freshness, or your own.",
+			Tagline: "Small SVG badges: market open or closed, the next holiday, a dataset's freshness, requests served, or your own.",
 			Intro:   "Badges in the familiar two-part style, for READMEs, dashboards and status pages. The text is drawn as outlines, so any script shows the same everywhere.",
 			Endpoints: []endpoint{
 				{Path: "/v1/badge", Summary: "A badge of your own", Image: true, Reference: true,
@@ -61,10 +61,10 @@ func withSetA(groups []apiGroup) []apiGroup {
 						{Name: "message", In: "query", Type: "string", Required: true, Doc: "Right part, up to 80 characters."},
 						{Name: "color", In: "query", Type: "string", Doc: "Message colour: green, red, orange, yellow, blue, grey, purple, teal, or hex. Default blue."},
 						{Name: "labelColor", In: "query", Type: "string", Doc: "Label colour, hex. Default 555."}, pictureFormatParam}},
-				{Path: "/v1/badge/{kind}", Summary: "Market or holiday badge", Image: true, Live: true,
-					Doc:     "market: NSE open, closed or in its pre-open or closing session. holiday: the next holiday (bank by default; type and state as in /v1/holidays).",
+				{Path: "/v1/badge/{kind}", Summary: "Market, holiday or usage badge", Image: true, Live: true,
+					Doc:     "market: NSE open, closed or in its pre-open or closing session. holiday: the next holiday (bank by default; type and state as in /v1/holidays). requests: how many requests this API has served, rounded down.",
 					Example: "/v1/badge/market",
-					Params: []param{{Name: "kind", In: "path", Type: "string", Required: true, Enum: []string{"market", "holiday"}, Doc: "Which badge."},
+					Params: []param{{Name: "kind", In: "path", Type: "string", Required: true, Enum: []string{"market", "holiday", "requests"}, Doc: "Which badge."},
 						{Name: "label", In: "query", Type: "string", Doc: "Your own label."}, {Name: "type", In: "query", Type: "string", Doc: "holiday: bank (default), market, central."}, stateFilter, pictureFormatParam}},
 				{Path: "/v1/badge/dataset/{name}", Summary: "Dataset freshness badge", Image: true, Live: true,
 					Doc:     "When one of this API's datasets was last updated; orange when older than 45 days.",

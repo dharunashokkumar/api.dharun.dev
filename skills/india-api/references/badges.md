@@ -1,6 +1,6 @@
 # README badges API
 
-> Small SVG badges: market open or closed, the next holiday, a dataset's freshness, or your own.
+> Small SVG badges: market open or closed, the next holiday, a dataset's freshness, requests served, or your own.
 
 Badges in the familiar two-part style, for READMEs, dashboards and status pages. The text is drawn as outlines, so any script shows the same everywhere.
 
@@ -20,15 +20,15 @@ Parameters:
 
 Example: https://api.dharun.dev/v1/badge?label=made%20in&message=India&color=orange&utm_medium=skill (returns the image itself)
 
-## Market or holiday badge
+## Market, holiday or usage badge
 
 `GET /v1/badge/{kind}`
 
-market: NSE open, closed or in its pre-open or closing session. holiday: the next holiday (bank by default; type and state as in /v1/holidays).
+market: NSE open, closed or in its pre-open or closing session. holiday: the next holiday (bank by default; type and state as in /v1/holidays). requests: how many requests this API has served, rounded down.
 
 Parameters:
 
-- `kind` (path, required): Which badge. One of: market, holiday.
+- `kind` (path, required): Which badge. One of: market, holiday, requests.
 - `label` (query): Your own label.
 - `type` (query): holiday: bank (default), market, central.
 - `state` (query): State code or name, for example TN or Tamil Nadu.

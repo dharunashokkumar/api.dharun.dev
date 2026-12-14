@@ -607,12 +607,7 @@ func (s *Server) handle(route string, cost int, pattern string, handler http.Han
 			if !ok {
 				details.route = "rate_limited"
 				s.metrics.rateLimited()
-				w.Header().Set("Retry-After", strconv.Itoa(s.limiter.reset()))
-				message := fmt.Sprintf("Rate limit is %d units per minute; this endpoint counts as %d.", limit, cost)
-				if details.cred.kind != "key" {
-					message += " A free API key raises it to " + strconv.Itoa(s.cfg.KeyRateLimitPerMinute) + ": " + s.origin(r) + "/signup"
-				}
-				s.fail(w, r, http.StatusTooManyRequests, "rate_limited", message)
+				s.failRateLimited(w, r, limit, fmt.Sprintf("this endpoint counts as %d", cost))
 				return
 			}
 		}
@@ -733,6 +728,20 @@ func (l *rateLimiter) allow(key string, cost, limit int) (int, bool) {
 }
 
 // reset is how many seconds are left in the current window.
+// failRateLimited answers a request over the per-minute allowance: when to try again
+// (also in Retry-After), and for a keyless caller where to get a free key.
+func (s *Server) failRateLimited(w http.ResponseWriter, r *http.Request, limit int, charge string) {
+	wait := s.limiter.reset()
+	w.Header().Set("Retry-After", strconv.Itoa(wait))
+	message := fmt.Sprintf("Rate limit reached: %d units per minute, and %s. Try again in %d seconds (Retry-After).", limit, charge, wait)
+	if info(r).cred.kind != "key" {
+		origin := s.origin(r)
+		message += fmt.Sprintf(" This API is free, with no paid plans, and so are keys: a free API key raises the limit to %d units a minute: %s/signup (how keys and limits work: %s/keys).",
+			s.cfg.KeyRateLimitPerMinute, origin, origin)
+	}
+	s.fail(w, r, http.StatusTooManyRequests, "rate_limited", message)
+}
+
 func (l *rateLimiter) reset() int {
 	l.mu.Lock()
 	defer l.mu.Unlock()

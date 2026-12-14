@@ -396,6 +396,14 @@ func (s *Server) handleBadge(w http.ResponseWriter, r *http.Request) {
 			message = at.Format("2 Jan") + " · " + next.Name
 		}
 		colour = badgeColors["teal"]
+	case "requests":
+		// Every request this service has answered since its totals began, rounded down
+		// so the badge never claims more than was served.
+		if label == "" {
+			label = "requests served"
+		}
+		message, colour = roundDown(s.metrics.lifetime().Total), badgeColors["green"]
+		cache = "public, max-age=3600"
 	case "dataset":
 		name := r.PathValue("name")
 		source, ok := s.sourceOf(name)
@@ -415,7 +423,7 @@ func (s *Server) handleBadge(w http.ResponseWriter, r *http.Request) {
 			colour = badgeColors["orange"]
 		}
 	default:
-		s.notFound(w, r, "Unknown badge. Use /v1/badge?label=&message=, /v1/badge/market, /v1/badge/holiday or /v1/badge/dataset/{name}.")
+		s.notFound(w, r, "Unknown badge. Use /v1/badge?label=&message=, /v1/badge/market, /v1/badge/holiday, /v1/badge/requests or /v1/badge/dataset/{name}.")
 		return
 	}
 	if utf8.RuneCountInString(label) > 60 || utf8.RuneCountInString(message) > 80 {
@@ -547,4 +555,15 @@ func (s *Server) handleAddressParse(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	s.ok(w, r, view, meta{Source: s.source("pincode"), Note: "Read by rules, not a model: the parts are guesses from commas and common words, checked against the pincode. What you send is never logged."}, "private, no-store")
+}
+
+// roundDown writes a count short, never above the true number: 950, 12.3k, 2.03M.
+func roundDown(n uint64) string {
+	switch {
+	case n < 1000:
+		return strconv.FormatUint(n, 10)
+	case n < 1_000_000:
+		return strconv.FormatFloat(math.Floor(float64(n)/100)/10, 'f', -1, 64) + "k"
+	}
+	return strconv.FormatFloat(math.Floor(float64(n)/10_000)/100, 'f', -1, 64) + "M"
 }

@@ -56,6 +56,7 @@ const htmlPages = `
 <header class="pagehead">
 <h1>API reference</h1>
 <p class="lead">Every endpoint is under <code>/v1</code>. Lookups use GET; endpoints that take a file or a document use POST. JSON answers come as <code>{ "data": ..., "meta": ... }</code>; image, PDF and audio endpoints return the file itself. No key needed for most: {{.Limit}} units a minute per address, more with a <a href="/keys">free key</a>.</p>
+<p><img src="/v1/badge/requests" alt="Requests this API has served"></p>
 <nav class="chips" aria-label="Categories">{{range .Categories}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}</nav>
 </header>
 {{range .Categories}}<section class="dircat" id="{{.ID}}"><h2>{{.Title}}</h2><div class="dirs">

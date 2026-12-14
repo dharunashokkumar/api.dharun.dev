@@ -494,7 +494,7 @@ data and status.
 | Indian date tools | `/v1/dates/{date}`, `/v1/dates/diff` | Pure logic: financial and assessment year, Saka, tabular Hijri, Tamil solar date and Vikram year from the panchang, ages | Built |
 | UPI handles | `/v1/upi-handles`, `/v1/upi-handles/{handle}` | Typed from NPCI's list of UPI apps and their partner banks (its page refuses scripts, so by hand; review twice a year) | Built |
 | Payment QR text | `/v1/qr/parse` | Pure logic (`internal/payqr`): UPI links and EMVCo strings with the CRC check; Private | Built |
-| README badges | `/v1/badge`, `/v1/badge/{market,holiday}`, `/v1/badge/dataset/{name}` | Market status, holidays, dataset sources | Built |
+| README badges | `/v1/badge`, `/v1/badge/{market,holiday,requests}`, `/v1/badge/dataset/{name}` | Market status, holidays, requests served (the lifetime counter, rounded down), dataset sources | Built |
 | Address reader | `/v1/address/parse` | Rules, checked against the pincode data; Private | Built |
 | Company cross-search | `/v1/companies?q=` | Already searched ticker, earlier tickers, ISIN and name | Was built |
 | Data format tools | `/v1/convert`, `/v1/diff`, `/v1/sheet/to-json`, `/v1/sheet/from-json` | Pure logic (`internal/devtools`); go-toml (MIT), excelize (BSD-3); Private | Built |
