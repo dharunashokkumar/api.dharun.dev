@@ -71,6 +71,8 @@ if ! [ -x "$dir/whisper/whisper-cli" ]; then
   build="$(mktemp -d)"
   tar -xzf "$dir/whisper-source.tar.gz" -C "$build" --strip-components=1
   # $ORIGIN is for the linker, not the shell: the libraries are found beside whisper-cli.
+  # No web UI: the server is only reached on its socket, and the UI build fetches the
+  # newest prebuilt UI (not pinned), which a newer layout broke for this release.
   # shellcheck disable=SC2016
   cmake -S "$build" -B "$build/out" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON \
     -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON -DGGML_OPENMP=OFF \
@@ -96,6 +98,7 @@ if ! [ -x "$dir/llama/llama-server" ]; then
   cmake -S "$build" -B "$build/out" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON \
     -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON -DGGML_OPENMP=OFF \
     -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON \
+    -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF \
     -DCMAKE_INSTALL_RPATH='$ORIGIN' -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON >/dev/null
   cmake --build "$build/out" --config Release -j "$(nproc)" --target llama-server >/dev/null
   mkdir -p "$dir/llama"
