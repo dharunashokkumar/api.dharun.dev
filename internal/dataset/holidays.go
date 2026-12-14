@@ -64,15 +64,17 @@ func init() {
 		Name: "holidays-bank", Schema: 1, DDL: holidayDDL,
 		Build:  func(b *Builder) error { return buildHolidays(b, "bank") },
 		Import: importBankHolidays,
-		Every:  30 * 24 * time.Hour,
-		Main:   "holidays", MaxShrink: 0.2,
+		// Weekly, so next year's list is in within a week of the bank publishing it in December.
+		Every: 7 * 24 * time.Hour,
+		Main:  "holidays", MaxShrink: 0.2,
 	})
 	register(&Spec{
 		Name: "holidays-market", Schema: 1, DDL: holidayDDL,
 		Build:  func(b *Builder) error { return buildHolidays(b, "market") },
 		Import: importMarketHolidays,
-		Every:  30 * 24 * time.Hour,
-		Main:   "holidays", MaxShrink: 0.2,
+		// Weekly, so next year's list is in within a week of the exchange publishing it.
+		Every: 7 * 24 * time.Hour,
+		Main:  "holidays", MaxShrink: 0.2,
 	})
 	register(&Spec{
 		Name: "holidays-central", Schema: 1, DDL: holidayDDL,

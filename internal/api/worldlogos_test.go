@@ -88,6 +88,9 @@ func TestLogosFallThrough(t *testing.T) {
 		"/v1/logos/AAPL?exchange=nasdaq": "stock",
 		"/v1/logos/BTC":                  "asset",
 		"/v1/logos/SENSEX":               "asset",
+		"/v1/logos/CRYPTO:BTCUSD":        "asset",
+		"/v1/logos/BINANCE:BTCUSDT":      "asset",
+		"/v1/asset-logos/CRYPTO:BTCINR":  "asset",
 	} {
 		got := expectStatus(t, path, http.StatusOK)
 		if got.header.Get("X-Logo-Set") != set || got.header.Get("X-Logo-Known") != "" {
@@ -103,6 +106,13 @@ func TestLogosFallThrough(t *testing.T) {
 		t.Errorf("AAPL on NSE: %v", got.header)
 	}
 	expectStatus(t, "/v1/logos/TCS?exchange=auto", http.StatusOK)
+	// A venue before a pair finds the coin; it never reaches a stock or a made-up pair.
+	if !bytes.Equal(expectStatus(t, "/v1/logos/CRYPTO:BTCUSD", http.StatusOK).body, expectStatus(t, "/v1/logos/BTC", http.StatusOK).body) {
+		t.Error("CRYPTO:BTCUSD differs from BTC")
+	}
+	for _, path := range []string{"/v1/logos/CRYPTO:AAPL?fallback=none", "/v1/logos/CRYPTO:BTCEUR?fallback=none", "/v1/logos/MOON:BTCUSD?fallback=none"} {
+		expectStatus(t, path, http.StatusNotFound)
+	}
 }
 
 func TestWorldLogoSearch(t *testing.T) {

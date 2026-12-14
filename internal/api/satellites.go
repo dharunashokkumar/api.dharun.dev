@@ -43,6 +43,8 @@ func scanSatellite(scan func(...any) error) (satelliteRecord, error) {
 var satelliteAliases = map[string]int{
 	"ISS": 25544, "ZARYA": 25544, "CSS": 48274, "TIANGONG": 48274, "TIANHE": 48274,
 	"QO-100": 43700, "QO100": 43700, "ESHAIL 2": 43700, "ESHAIL-2": 43700,
+	// AMSAT's OSCAR numbers that CelesTrak's names leave out: RadFxSat (Fox-1B) and Diwata-2B.
+	"AO-91": 43017, "AO91": 43017, "PO-101": 43678, "PO101": 43678,
 }
 
 var errAmbiguous = errors.New("ambiguous")

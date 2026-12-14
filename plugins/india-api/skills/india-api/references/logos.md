@@ -2,7 +2,7 @@
 
 > Logos and details for companies listed on NSE and BSE.
 
-Put a ticker in the URL and get the logo back as SVG or PNG. Every company listed on NSE, those listed only on BSE, and REITs and InvITs; a symbol that is not an Indian listing falls through to the brand, global stock and asset logo sets. A symbol can be a ticker (TCS), an exchange-qualified ticker (NSE:TCS, NSE_TCS), a Yahoo Finance symbol (TCS.NS, AAIL.BO), an ISIN, or the old ticker of a renamed company. A bare ticker prefers NSE. Delisted companies are kept and marked.
+Put a ticker in the URL and get the logo back as SVG or PNG. Every company listed on NSE, those listed only on BSE, and REITs and InvITs; a symbol that is not an Indian listing falls through to the brand, global stock and asset logo sets. A symbol can be a ticker (TCS), an exchange-qualified ticker (NSE:TCS, NSE_TCS), a Yahoo Finance symbol (TCS.NS, AAIL.BO), an ISIN (any security of the company, such as a bond or a share issued after a split, finds its logo), or the old ticker of a renamed company. A bare ticker prefers NSE; a company listed on both exchanges is kept once, so BSE:TCS and TCS.BO find it too. Delisted companies are kept and marked.
 
 Base URL `https://api.dharun.dev`. No API key needed for most endpoints; a free key (https://api.dharun.dev/keys) raises the limits, and the model endpoints marked below will need one. Answers are JSON, `{ "data": ..., "meta": { ... } }`, and errors are `{ "error": { "code", "message" } }` with a matching HTTP status. Rate limit: 600 units a minute per address without a key, 3000 per key; the `RateLimit-*` headers say what is left.
 
@@ -18,7 +18,7 @@ Parameters:
 - `format` (query): Image format. Default svg. One of: svg, png.
 - `size` (query): PNG width and height in pixels, 16 to 512. Default 128.
 - `fallback` (query): What an unknown symbol gets: monogram (the default, an initials tile) or none (404). One of: monogram, none.
-- `exchange` (query): Force an exchange: nse or bse for the Indian listing, or a global exchange for the global stocks. One of: nse, bse, nasdaq, nyse, amex, lse, tse, hkex, xetr, fwb, euronext, tsx, asx, six.
+- `exchange` (query): Force an exchange: nse or bse for the Indian listing (a company on both is found under either), or a global exchange for the global stocks. One of: nse, bse, nasdaq, nyse, amex, lse, tse, hkex, xetr, fwb, euronext, tsx, asx, six.
 
 Example: https://api.dharun.dev/v1/logos/TCS?utm_medium=skill (returns the image itself)
 
@@ -31,7 +31,7 @@ Name, sector, industry, ISIN, market capitalisation, index memberships and logo 
 Parameters:
 
 - `symbol` (path, required): Ticker, exchange-qualified ticker, Yahoo symbol, ISIN or earlier ticker.
-- `exchange` (query): Force an exchange. One of: nse, bse.
+- `exchange` (query): Force an exchange. A company listed on both is kept under NSE and found under either. One of: nse, bse.
 
 Example: https://api.dharun.dev/v1/companies/RELIANCE?utm_medium=skill
 

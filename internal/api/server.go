@@ -417,7 +417,31 @@ func (s *Server) handleUnmatched(w http.ResponseWriter, r *http.Request) {
 	if r.Body != nil && r.Method == http.MethodPost {
 		info(r).body, _ = io.ReadAll(io.LimitReader(r.Body, attackBodyBytes))
 	}
-	s.notFound(w, r, "Not found. The API index is at /v1 and the documentation at /.")
+	s.notFound(w, r, "Not found. "+s.unmatchedHint(r)+"The API index is at /v1 and the documentation at /.")
+}
+
+// mcpGuesses are addresses clients try for an MCP server; the endpoint is /mcp alone.
+var mcpGuesses = map[string]bool{"/api/mcp": true, "/mcp/v1": true, "/mcp/sse": true, "/sse": true, "/v1/mcp": true}
+
+// unmatchedHint names the real address when a path is one of ours without its /v1
+// prefix (/ocr for /v1/ocr) or a guess at the MCP endpoint. It is empty otherwise.
+func (s *Server) unmatchedHint(r *http.Request) string {
+	path := strings.TrimSuffix(r.URL.Path, "/")
+	if mcpGuesses[path] {
+		return "The MCP endpoint is POST /mcp (Streamable HTTP). "
+	}
+	if path == "" || strings.HasPrefix(path, "/v1/") || strings.HasPrefix(path, "/.well-known/") {
+		return ""
+	}
+	for _, method := range []string{http.MethodGet, http.MethodPost} {
+		probe := r.Clone(r.Context())
+		probe.Method = method
+		probe.URL.Path, probe.URL.RawPath = "/v1"+path, ""
+		if _, pattern := s.mux.Handler(probe); strings.HasPrefix(pattern, method+" /v1/") {
+			return "Every API address starts with /v1: did you mean " + method + " /v1" + path + "? "
+		}
+	}
+	return ""
 }
 
 // attackBodyBytes is how much of a body sent to a path no route took is read.

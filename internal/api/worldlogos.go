@@ -121,9 +121,27 @@ func (set worldLogoSet) lookup(data *handle, name, filter string, exact bool) (*
 		append(keys, filter, filter, keys[0])...)
 	entry, err := scanWorldLogo(set, data, row.Scan)
 	if err == sql.ErrNoRows {
+		// CRYPTO:BTCUSD, BINANCE:BTCUSDT: a venue in front of a pair the set knows as
+		// BTCUSD or BTCUSDT. Only crypto is looked at, so the venue never picks a stock.
+		if pair := cryptoPair(name); pair != "" && set.dataset == assetLogoSet.dataset && (filter == "" || filter == "crypto") {
+			return set.lookup(data, pair, "crypto", exact)
+		}
 		return nil, nil
 	}
 	return entry, err
+}
+
+// cryptoVenues are the prefixes charting tools put before a crypto pair.
+var cryptoVenues = map[string]bool{"CRYPTO": true, "BINANCE": true, "COINBASE": true, "KRAKEN": true, "BITSTAMP": true,
+	"BYBIT": true, "OKX": true, "BITFINEX": true, "KUCOIN": true, "WAZIRX": true, "COINDCX": true, "BITBNS": true}
+
+// cryptoPair is the part after a crypto venue prefix, or "".
+func cryptoPair(name string) string {
+	venue, pair, ok := strings.Cut(strings.ToUpper(strings.TrimSpace(name)), ":")
+	if !ok || !cryptoVenues[venue] || pair == "" || strings.Contains(pair, ":") {
+		return ""
+	}
+	return pair
 }
 
 // findWorldLogo looks through sets in order, every set's exact names before any loose

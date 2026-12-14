@@ -168,7 +168,7 @@ func (s *Server) handleHolidays(w http.ResponseWriter, r *http.Request) {
 			s.need(w, r, asked[0])
 			return
 		}
-		s.notFound(w, r, fmt.Sprintf("No %s holiday list for %d. Years available: %s.", joinWords(missing), year, joinInts(years)))
+		s.notFound(w, r, holidayMissingMessage(joinWords(missing), year, years, time.Now().In(indiaTime).Year()))
 		return
 	}
 
@@ -310,6 +310,20 @@ func writeCalendar(w http.ResponseWriter, r *http.Request, name, product string,
 	}
 	line("END:VCALENDAR")
 	writeBody(w, r, http.StatusOK, []byte(out.String()), "text/calendar; charset=utf-8", cacheAPI, true)
+}
+
+// holidayMissingMessage says why a year has no list: a later year is not published yet,
+// an earlier one is before the lists this API keeps. It never guesses dates.
+func holidayMissingMessage(lists string, year int, available []int, thisYear int) string {
+	have := "Years available: " + joinInts(available) + "."
+	switch {
+	case year > thisYear:
+		return fmt.Sprintf("The %s holiday list for %d is not published yet, so there are no dates for it. "+
+			"Each list appears once its issuer publishes it, usually late in the year before; nothing is guessed. %s", lists, year, have)
+	case len(available) > 0 && year < available[0]:
+		return fmt.Sprintf("No %s holiday list for %d: the lists here start in %d. %s", lists, year, available[0], have)
+	}
+	return fmt.Sprintf("No %s holiday list for %d. %s", lists, year, have)
 }
 
 // joinWords joins names as prose: "a", "a and b", "a, b and c".

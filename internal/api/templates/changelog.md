@@ -2,6 +2,13 @@
 
 What changed for the people and programs calling India API, newest first. The code's full history is in the [repository]({{.Repo}}/commits/main).
 
+## December 2026
+
+- **More company logos found.** A BSE symbol of a company listed on both exchanges (`BSE:TCS`, `TCS.BO`), an ISIN of any of the company's securities (a bond, or a share issued after a split) and an NSE series suffix (`TCS-EQ`, `-BE`, `-SM`) now find the company. Crypto pairs with an exchange (`CRYPTO:BTCUSD`, `BINANCE:BTCUSDT`) find the coin.
+- **Satellite passes** take the AMSAT names AO-91 and PO-101.
+- **Holidays:** asking for a year whose list is not published yet says so plainly. The bank and market lists are checked weekly, so next year's list arrives within a week of its publication.
+- **Discovery:** the MCP server card is also at `/.well-known/mcp.json`. A path without its `/v1` (such as `/ocr`) answers 404 with the right address.
+
 ## November 2026
 
 - **Keys required for the model endpoints from 15 December 2026.** From that day, OCR, speech, translation, embeddings, reranking, moderation, Roman typing, background removal, denoise, name detection and the document readers answer 401 without a [free key]({{.Origin}}/signup). Everything else stays keyless.

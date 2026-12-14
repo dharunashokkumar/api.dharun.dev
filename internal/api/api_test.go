@@ -268,16 +268,31 @@ func TestLogos(t *testing.T) {
 	expectStatus(t, "/v1/logos/M%26M", http.StatusOK)
 	expectStatus(t, "/v1/logos/MM", http.StatusOK)
 	expectStatus(t, "/v1/logos/BAJAJ-AUTO", http.StatusOK)
-	expectStatus(t, "/v1/logos/TCS?exchange=bse&fallback=none", http.StatusNotFound)
+	// A company on both exchanges is stored once, under NSE: the BSE names find it there.
+	// A bond, debenture or older share of the same issuer finds it by the issuer code, and
+	// an NSE series after the ticker is dropped.
+	for _, symbol := range []string{"BSE:TCS", "TCS.BO", "BSE_TCS", "TCS?exchange=bse", "INE467B07015", "INE467B08013", "TCS-EQ", "NSE:TCS-BE"} {
+		if got := expectStatus(t, "/v1/logos/"+symbol+map[bool]string{true: "&", false: "?"}[strings.Contains(symbol, "?")]+"fallback=none", http.StatusOK); !bytes.Equal(got.body, logo.body) {
+			t.Errorf("%s returned a different image", symbol)
+		}
+	}
+	// A BSE-only listing keeps its own ticker, and the issuer code never reaches across
+	// companies or into government securities and fund units.
+	if got := expectStatus(t, "/v1/companies/BSE:A1L", http.StatusOK).data(t); got["id"] != "BSE:A1L" {
+		t.Errorf("BSE:A1L resolved to %v", got["id"])
+	}
+	for _, symbol := range []string{"INE467C01029", "IN2920250346", "INF174K01LS2", "BSE:NOTLISTED", "TCS-XX"} {
+		expectStatus(t, "/v1/logos/"+symbol+"?fallback=none", http.StatusNotFound)
+	}
 
 	// An unknown symbol gets the tile without asking, kept for a day and marked unknown;
 	// fallback=none keeps the old 404 for callers that want to detect a miss.
-	for _, path := range []string{"/v1/logos/NOTLISTED", "/v1/logos/NOTLISTED?fallback=monogram", "/v1/logos/TCS?exchange=bse"} {
+	for _, path := range []string{"/v1/logos/NOTLISTED", "/v1/logos/NOTLISTED?fallback=monogram", "/v1/logos/NOTLISTED?exchange=bse"} {
 		tile := expectStatus(t, path, http.StatusOK)
 		if tile.header.Get("X-Logo-Fallback") != "monogram" || tile.header.Get("X-Logo-Known") != "false" || tile.header.Get("Cache-Control") != cacheUnknownLogo {
 			t.Errorf("%s: headers %v", path, tile.header)
 		}
-		if path != "/v1/logos/TCS?exchange=bse" && !bytes.Contains(tile.body, []byte(">NO</text>")) {
+		if !bytes.Contains(tile.body, []byte(">NO</text>")) {
 			t.Errorf("%s: unexpected monogram: %s", path, tile.body)
 		}
 	}
@@ -1106,5 +1121,21 @@ func TestClientKey(t *testing.T) {
 	proxied := &Server{cfg: Config{TrustProxy: true}}
 	if key := proxied.clientKey(req); key != "198.51.100.7" {
 		t.Errorf("behind a trusted proxy the header is the client, got %q", key)
+	}
+}
+
+func TestHolidayMissingMessage(t *testing.T) {
+	available := []int{2024, 2026}
+	for _, c := range []struct {
+		year int
+		want string
+	}{
+		{2028, "for 2028 is not published yet"},
+		{2023, "the lists here start in 2024"},
+		{2025, "No NSE market holiday list for 2025. Years available: 2024, 2026."},
+	} {
+		if got := holidayMissingMessage("NSE market", c.year, available, 2026); !strings.Contains(got, c.want) {
+			t.Errorf("%d: %q, want %q", c.year, got, c.want)
+		}
 	}
 }

@@ -88,7 +88,7 @@ totals, pull-based updater with rollback.
 | Pincodes | `/v1/pincode/{pincode}` | All India Pincode Directory, Department of Posts (data.gov.in), GODL-India | Manual: the portal refuses scripted downloads |
 | IFSC and banks | `/v1/ifsc/{code}`, `/v1/banks` | `razorpay/ifsc` releases, compiled from RBI and NPCI lists | Moves to automatic, weekly |
 | RTO codes | `/v1/rto/{code}` | Wikipedia, CC BY-SA 4.0 | Moves to automatic, monthly, held back if many rows change at once |
-| Holidays | `/v1/holidays/{year}` | RBI holiday matrix; NSE trading holidays; DoPT memoranda | Bank and market move to automatic, monthly. Central government stays typed by hand |
+| Holidays | `/v1/holidays/{year}` | RBI holiday matrix; NSE trading holidays; DoPT memoranda | Bank and market move to automatic, weekly (so next year's list arrives within a week of publication). Central government stays typed by hand |
 | Number to words | `/v1/words/{number}` | Computed | None |
 | Format checks | `/v1/validate/{kind}/{value}` | Computed (GSTIN, PAN, IFSC) | None |
 | States | `/v1/states` | Fixed list in the code | With code changes |
@@ -742,8 +742,8 @@ server:  release/seed/<dataset>.db      replaced on every deploy
 |---|---|---|---|
 | IFSC | GitHub release of `razorpay/ifsc` | Weekly | Server |
 | RTO codes | Wikipedia API | Monthly | Server |
-| Bank holidays | rbi.org.in holiday matrix | Monthly, and next year's list from December | Server |
-| Market and clearing holidays | nseindia.com | Monthly | Server |
+| Bank holidays | rbi.org.in holiday matrix | Weekly, and next year's list from December | Server |
+| Market and clearing holidays | nseindia.com | Weekly | Server |
 | HSN and SAC | GST portal file | Monthly | Server |
 | IP database | download.db-ip.com | Checked weekly, new each month | Server (never in a release) |
 | Mutual fund NAV | AMFI `NAVAll.txt` | Every four hours | Server |

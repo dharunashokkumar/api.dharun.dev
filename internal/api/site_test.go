@@ -279,6 +279,27 @@ func TestDiscoveryDocuments(t *testing.T) {
 	if wellKnown := decode("/.well-known/mcp/server-card.json", "application/json"); wellKnown["endpoint"] != "/mcp" {
 		t.Errorf("well-known server card: %v", wellKnown)
 	}
+	for _, path := range []string{"/.well-known/mcp.json", "/.well-known/mcp"} {
+		if other := decode(path, "application/json"); other["endpoint"] != "/mcp" {
+			t.Errorf("%s: %v", path, other)
+		}
+	}
+	// No OAuth: the MCP server needs none, so its metadata stays absent.
+	expectStatus(t, "/.well-known/oauth-protected-resource", http.StatusNotFound)
+	expectStatus(t, "/.well-known/oauth-authorization-server", http.StatusNotFound)
+	for path, want := range map[string]string{
+		"/ocr":            "did you mean POST /v1/ocr?",
+		"/pdf/text":       "did you mean POST /v1/pdf/text?",
+		"/pincode/637001": "did you mean GET /v1/pincode/637001?",
+		"/api/mcp":        "The MCP endpoint is POST /mcp",
+		"/sse":            "The MCP endpoint is POST /mcp",
+		"/nothing":        "Not found. The API index",
+		"/pricing":        "Not found. The API index",
+	} {
+		if got := expectStatus(t, path, http.StatusNotFound); !strings.Contains(string(got.body), want) {
+			t.Errorf("%s: %s, want %q", path, got.body, want)
+		}
+	}
 	decode("/.well-known/ai-catalog.json", "application/json")
 	if catalog := decode("/.well-known/api-catalog", "application/linkset+json"); catalog["linkset"] == nil {
 		t.Error("API catalog has no linkset")

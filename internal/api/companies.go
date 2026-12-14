@@ -43,6 +43,7 @@ type companyIndex struct {
 	byExact    map[string][]*company
 	byLoose    map[string][]*company
 	byISIN     map[string][]*company
+	byIssuer   map[string][]*company // the first seven characters of an INE ISIN: one issuing company
 	byAlias    map[string][]*company // earlier tickers, exact and punctuation-insensitive
 	sectors    []string
 	indexNames []string
@@ -53,12 +54,14 @@ var (
 	isinPattern    = regexp.MustCompile(`^IN[A-Z0-9]{10}$`)
 	exchangePrefix = regexp.MustCompile(`^(NSE|BSE)[:_](.+)$`)
 	yahooSuffix    = regexp.MustCompile(`^(.+)\.(NS|BO)$`)
-	tokenSplit     = regexp.MustCompile(`[^a-z0-9&.]+`)
+	// An NSE series written after the ticker, as some terminals do: BAFNAPH-BE, GOLDKART-SM.
+	nseSeries  = regexp.MustCompile(`^(.+)-(EQ|BE|BZ|BL|SM|ST|SZ|IL|E1|X1|MT)$`)
+	tokenSplit = regexp.MustCompile(`[^a-z0-9&.]+`)
 )
 
 func newCompanyIndex() *companyIndex {
 	return &companyIndex{byExact: map[string][]*company{}, byLoose: map[string][]*company{}, byISIN: map[string][]*company{},
-		byAlias: map[string][]*company{}}
+		byIssuer: map[string][]*company{}, byAlias: map[string][]*company{}}
 }
 
 func loadCompanies(logos *handle) (*companyIndex, error) {
@@ -123,6 +126,9 @@ func loadCompanies(logos *handle) (*companyIndex, error) {
 		index.byLoose[looseKey(c.Ticker)] = append(index.byLoose[looseKey(c.Ticker)], entry)
 		if c.ISIN != "" {
 			index.byISIN[strings.ToUpper(c.ISIN)] = append(index.byISIN[strings.ToUpper(c.ISIN)], entry)
+			if issuer := isinIssuer(c.ISIN); issuer != "" {
+				index.byIssuer[issuer] = append(index.byIssuer[issuer], entry)
+			}
 		}
 		for _, alias := range c.Aliases {
 			index.byAlias[alias] = append(index.byAlias[alias], entry)
@@ -142,7 +148,7 @@ func loadCompanies(logos *handle) (*companyIndex, error) {
 	}
 
 	// Listed first, then NSE, then the larger company, so a bare ticker resolves the way most callers expect.
-	for _, group := range []map[string][]*company{index.byExact, index.byLoose, index.byISIN, index.byAlias} {
+	for _, group := range []map[string][]*company{index.byExact, index.byLoose, index.byISIN, index.byIssuer, index.byAlias} {
 		for _, matches := range group {
 			sort.SliceStable(matches, func(a, b int) bool { return preferred(matches[a], matches[b]) })
 		}
@@ -163,6 +169,11 @@ func preferred(a, b *company) bool {
 
 // resolve accepts TCS, NSE:TCS, NSE_TCS, TCS.NS / TCS.BO, an ISIN, an earlier ticker of a
 // renamed company, and punctuation variants such as M&M / MM or BAJAJ-AUTO / BAJAJ_AUTO.
+//
+// A company listed on both exchanges is kept once, under NSE, so BSE:TCS or TCS.BO find
+// it there when no BSE listing has that ticker. An ISIN of a company's bond, debenture or
+// a share it has since replaced (a split gives a new ISIN) finds the company by its issuer
+// code, and a ticker with an NSE series after it (BAFNAPH-BE) finds the plain ticker.
 func (index *companyIndex) resolve(symbol, exchangeHint string) (*company, error) {
 	ticker, exchange := parseSymbol(symbol)
 	if hint, err := parseExchange(exchangeHint); err != nil {
@@ -173,7 +184,34 @@ func (index *companyIndex) resolve(symbol, exchangeHint string) (*company, error
 	if ticker == "" {
 		return nil, nil
 	}
+	if c := index.find(ticker, exchange); c != nil {
+		return c, nil
+	}
+	if match := nseSeries.FindStringSubmatch(ticker); match != nil && exchange != "BSE" {
+		if c := index.find(match[1], exchange); c != nil {
+			return c, nil
+		}
+	}
+	if issuer := isinIssuer(ticker); issuer != "" {
+		if c := first(index.byIssuer[issuer], exchange); c != nil {
+			return c, nil
+		}
+	}
+	if exchange == "BSE" {
+		// Dual listings are stored under NSE. The BSE pass above went first, so a BSE-only
+		// company with the same ticker as an unrelated NSE one still wins.
+		if c := index.find(ticker, "NSE"); c != nil {
+			return c, nil
+		}
+		if issuer := isinIssuer(ticker); issuer != "" {
+			return first(index.byIssuer[issuer], "NSE"), nil
+		}
+	}
+	return nil, nil
+}
 
+// find looks up one ticker or ISIN on one exchange ("" for either).
+func (index *companyIndex) find(ticker, exchange string) *company {
 	// Exact spelling wins over an ISIN, then an earlier ticker, then the punctuation-insensitive
 	// matches, so a ticker in use today always beats a company's old name for it.
 	candidates := [][]*company{index.byExact[ticker]}
@@ -182,13 +220,32 @@ func (index *companyIndex) resolve(symbol, exchangeHint string) (*company, error
 	}
 	candidates = append(candidates, index.byAlias[ticker], index.byLoose[looseKey(ticker)], index.byAlias[looseKey(ticker)])
 	for _, list := range candidates {
-		for _, c := range list {
-			if exchange == "" || c.Exchange == exchange {
-				return c, nil
-			}
+		if c := first(list, exchange); c != nil {
+			return c
 		}
 	}
-	return nil, nil
+	return nil
+}
+
+func first(list []*company, exchange string) *company {
+	for _, c := range list {
+		if exchange == "" || c.Exchange == exchange {
+			return c
+		}
+	}
+	return nil
+}
+
+// isinIssuer is the issuer part of a company's Indian ISIN: INE, then four characters
+// the depository gives one company. Every security the company issues shares it; the
+// two characters after it say which kind (01 equity, 07 and 08 debentures, ...).
+// Government securities (IN0 to IN4) and mutual fund units (INF) have no company.
+func isinIssuer(isin string) string {
+	isin = strings.ToUpper(isin)
+	if len(isin) != 12 || !strings.HasPrefix(isin, "INE") || !isinPattern.MatchString(isin) {
+		return ""
+	}
+	return isin[:7]
 }
 
 func parseSymbol(input string) (ticker, exchange string) {

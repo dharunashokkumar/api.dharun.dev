@@ -156,6 +156,11 @@ func TestSatelliteLookup(t *testing.T) {
 	if got := expectStatus(t, "/v1/satellites/QO-100", http.StatusOK).data(t); got["number"].(float64) != 43700 {
 		t.Errorf("QO-100 is Es'hail 2: %v", got["number"])
 	}
+	for name, number := range map[string]float64{"AO-91": 43017, "PO-101": 43678, "po101": 43678} {
+		if got := expectStatus(t, "/v1/satellites/"+name, http.StatusOK).data(t); got["number"].(float64) != number {
+			t.Errorf("%s by its OSCAR number: %v", name, got["number"])
+		}
+	}
 	if got := expectStatus(t, "/v1/satellites/AO-7", http.StatusOK).data(t); got["number"].(float64) != 7530 {
 		t.Errorf("AO-7 by its bracketed designation: %v", got["number"])
 	}

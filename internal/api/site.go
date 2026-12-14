@@ -121,6 +121,9 @@ func (s *Server) registerSite() {
 	s.handle("docs", costFree, "GET /.well-known/api-catalog", s.handleAPICatalog)
 	s.handle("docs", costFree, "GET /.well-known/ai-catalog.json", s.handleAICatalog)
 	s.handle("docs", costFree, "GET /.well-known/mcp/server-card.json", s.handleServerCard)
+	// Clients that look for an MCP server at the other well-known names get the same card.
+	s.handle("docs", costFree, "GET /.well-known/mcp.json", s.handleServerCard)
+	s.handle("docs", costFree, "GET /.well-known/mcp", s.handleServerCard)
 	s.handle("docs", costFree, "GET /mcp/server-card", s.handleServerCard)
 	s.handle("docs", costFree, "GET /.well-known/agent-skills/index.json", s.handleSkillIndex)
 	s.handle("docs", costFree, "GET /.well-known/agent-skills/"+mcpName+"/{file...}", s.handleSkillFile)

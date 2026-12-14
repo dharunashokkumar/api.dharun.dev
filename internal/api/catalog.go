@@ -115,7 +115,7 @@ var baseCatalog = []apiGroup{
 		Category:  "money",
 		Title:     "Company logos",
 		Tagline:   "Logos and details for companies listed on NSE and BSE.",
-		Intro:     "Put a ticker in the URL and get the logo back as SVG or PNG. Every company listed on NSE, those listed only on BSE, and REITs and InvITs; a symbol that is not an Indian listing falls through to the brand, global stock and asset logo sets. A symbol can be a ticker (TCS), an exchange-qualified ticker (NSE:TCS, NSE_TCS), a Yahoo Finance symbol (TCS.NS, AAIL.BO), an ISIN, or the old ticker of a renamed company. A bare ticker prefers NSE. Delisted companies are kept and marked.",
+		Intro:     "Put a ticker in the URL and get the logo back as SVG or PNG. Every company listed on NSE, those listed only on BSE, and REITs and InvITs; a symbol that is not an Indian listing falls through to the brand, global stock and asset logo sets. A symbol can be a ticker (TCS), an exchange-qualified ticker (NSE:TCS, NSE_TCS), a Yahoo Finance symbol (TCS.NS, AAIL.BO), an ISIN (any security of the company, such as a bond or a share issued after a split, finds its logo), or the old ticker of a renamed company. A bare ticker prefers NSE; a company listed on both exchanges is kept once, so BSE:TCS and TCS.BO find it too. Delisted companies are kept and marked.",
 		SourceKey: "logos",
 		Endpoints: []endpoint{
 			{
@@ -127,7 +127,7 @@ var baseCatalog = []apiGroup{
 					{Name: "format", In: "query", Type: "string", Enum: []string{"svg", "png"}, Doc: "Image format. Default svg."},
 					{Name: "size", In: "query", Type: "integer", Doc: "PNG width and height in pixels, " + strconv.Itoa(pngMinSize) + " to " + strconv.Itoa(pngMaxSize) + ". Default " + strconv.Itoa(pngDefaultSize) + "."},
 					{Name: "fallback", In: "query", Type: "string", Enum: []string{"monogram", "none"}, Doc: "What an unknown symbol gets: monogram (the default, an initials tile) or none (404)."},
-					{Name: "exchange", In: "query", Type: "string", Enum: append([]string{"nse", "bse"}, lower(stockExchangeList)...), Doc: "Force an exchange: nse or bse for the Indian listing, or a global exchange for the global stocks."},
+					{Name: "exchange", In: "query", Type: "string", Enum: append([]string{"nse", "bse"}, lower(stockExchangeList)...), Doc: "Force an exchange: nse or bse for the Indian listing (a company on both is found under either), or a global exchange for the global stocks."},
 				},
 			},
 			{
@@ -136,7 +136,7 @@ var baseCatalog = []apiGroup{
 				Example: "/v1/companies/RELIANCE",
 				Params: []param{
 					{Name: "symbol", In: "path", Type: "string", Required: true, Doc: "Ticker, exchange-qualified ticker, Yahoo symbol, ISIN or earlier ticker."},
-					{Name: "exchange", In: "query", Type: "string", Enum: []string{"nse", "bse"}, Doc: "Force an exchange."},
+					{Name: "exchange", In: "query", Type: "string", Enum: []string{"nse", "bse"}, Doc: "Force an exchange. A company listed on both is kept under NSE and found under either."},
 				},
 			},
 			{
