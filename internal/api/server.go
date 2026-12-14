@@ -727,7 +727,6 @@ func (l *rateLimiter) allow(key string, cost, limit int) (int, bool) {
 	return l.counts[key], l.counts[key] <= limit
 }
 
-// reset is how many seconds are left in the current window.
 // failRateLimited answers a request over the per-minute allowance: when to try again
 // (also in Retry-After), and for a keyless caller where to get a free key.
 func (s *Server) failRateLimited(w http.ResponseWriter, r *http.Request, limit int, charge string) {
@@ -742,6 +741,7 @@ func (s *Server) failRateLimited(w http.ResponseWriter, r *http.Request, limit i
 	s.fail(w, r, http.StatusTooManyRequests, "rate_limited", message)
 }
 
+// reset is how many seconds are left in the current window.
 func (l *rateLimiter) reset() int {
 	l.mu.Lock()
 	defer l.mu.Unlock()
