@@ -59,6 +59,7 @@ func (s *Server) llmsIndex(origin string) []byte {
 	fmt.Fprintf(&out, "- [Privacy](%s/privacy.md): what is logged; IP addresses never are\n", origin)
 	fmt.Fprintf(&out, "- [Security](%s/security.md): reporting issues, verifying releases\n", origin)
 	fmt.Fprintf(&out, "- [About](%s/about.md): licences (code AGPL-3.0, examples MIT-0) and every data source\n", origin)
+	fmt.Fprintf(&out, "- [Film](%s%s): the API in thirty seconds (MP4, with sound)\n", origin, filmPath)
 	fmt.Fprintf(&out, "- [Source code](%s)\n", repoURL)
 	return []byte(out.String())
 }

@@ -116,6 +116,7 @@ func (s *Server) registerSite() {
 	s.handle("docs", costFree, "GET /favicon.svg", s.handleFavicon)
 	s.handle("docs", costFree, "GET /favicon.ico", s.handleFavicon)
 	s.handle("docs", costFree, "GET /fonts/{file}", s.handleFont)
+	s.handle("docs", costFree, "GET /film/{file}", s.handleFilm)
 	s.handle("docs", costFree, "GET /"+indexNowKey+".txt", s.handleIndexNowKey)
 	s.handle("docs", costFree, "GET /.well-known/security.txt", s.handleSecurityTxt)
 	s.handle("docs", costFree, "GET /.well-known/api-catalog", s.handleAPICatalog)
@@ -323,6 +324,8 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 				"availableChannel": map[string]any{"@type": "ServiceChannel", "serviceUrl": origin + "/v1"}},
 			map[string]any{"@type": "SoftwareSourceCode", "name": productName, "codeRepository": repoURL, "programmingLanguage": "Go",
 				"license": "https://www.gnu.org/licenses/agpl-3.0.html", "author": map[string]any{"@id": authorURL + "/#person"}},
+			map[string]any{"@type": "VideoObject", "name": "India API in thirty seconds", "description": filmDescription, "thumbnailUrl": origin + filmPoster,
+				"contentUrl": origin + filmPath, "uploadDate": filmPublished, "duration": "PT30S", "publisher": map[string]any{"@id": authorURL + "/#person"}},
 			map[string]any{"@type": "FAQPage", "mainEntity": faqItems},
 		)
 		return s.renderHTML("home", p)

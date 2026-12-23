@@ -202,6 +202,8 @@ keep the version first. It also lists every dataset with the copy in use.
   `/privacy`, `/security`, `/about`, which are written once as Markdown in `templates/`
   and rendered. Cool paper, code on graphite, one cobalt accent; the three fonts are
   served from the binary (`webfonts.go`, `internal/api/webfonts/` with `SHA256SUMS`).
+  The home page's film (`film.go`, `internal/api/film/`) is served from the binary too, in
+  byte ranges; its source is a separate project on Dharun's machine (`Desktop\india-api-film`).
   The one thing loaded from another host is the self-hosted Umami page counter
   (`analyticsTag` in `site_layout.go`, HTML pages only; Dharun, 2026-11-17).
 - A Markdown form of every page (`.md` address or `Accept: text/markdown`), `/llms.txt`,

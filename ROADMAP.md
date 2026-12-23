@@ -569,6 +569,7 @@ use. Decisions are in section 12 (2026-10-14). Built in this repository:
 | CI: build provenance attestation on each release, OpenSSF Scorecard, Dependabot (monthly, grouped), IndexNow ping when pages change | Live |
 | Scorecard round: actions pinned to commits, CodeQL (Go, workflows, Python), Go fuzz tests for the parsers that take caller text, the provenance attached to each release as `.intoto.jsonl`, no checkout of a `workflow_run` commit, `osv-scanner.toml` for an advisory on a package not used; OpenSSF Best Practices passing badge (project 15520) | Live |
 | README rework; GitHub description, website link and topics | Live |
+| Thirty-second film on the home page (`/film/india-api.mp4`) with a moving preview in the README, 2026-12-23. Its counts (81 APIs, 19,299 pincodes, 5,354 logos) are those of that day: render it again when they are far off | Built |
 | Docs check, 2026-10-15: MCP tools for every API group (QR codes, barcodes, link preview and code images, chunking, embeddings, Tamil encodings, states, image tools, PDF tools, noise removal: 75 tools in all), `/docs.md` and `/guides.md`, sitemap dates for the index pages, smoke checks for chunking, language, banks, zones, OCR, image info and convert, PDF text and the invoice | Live |
 
 Done by Dharun, outside the repository:

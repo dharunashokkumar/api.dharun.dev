@@ -16,6 +16,11 @@ const htmlPages = `
 </figure>
 </section>
 
+<section class="container film" id="film" aria-labelledby="film-title">
+<h2 id="film-title">See it in thirty seconds.</h2>
+<video controls playsinline preload="none" width="1920" height="1080" poster="` + filmPoster + `" src="` + filmPath + `" aria-label="` + filmDescription + `"></video>
+</section>
+
 <section class="container facts">
 <div><h2 class="t">No key to start</h2><p>Call it from your server or straight from a browser. CORS is open, and every answer has the same <code>{ data, meta }</code> shape. A <a href="/keys">free key</a> raises the limits.</p></div>
 <div><h2 class="t">Open source</h2><p>The code is on GitHub under AGPL-3.0. Every response names its data source, its version and its licence.</p></div>

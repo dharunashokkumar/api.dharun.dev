@@ -3,9 +3,13 @@
 **Free, open source APIs for Indian data.** Pincodes, IFSC and bank branches, GSTIN and PAN
 checks, bank and market holidays, RTO codes, company logos, UPI QR codes, numbers in lakh
 and crore, GST invoices as PDF, OCR in Indian languages, PDF and image tools, translation,
-speech to text and text to speech, money calculators and more: 48 APIs behind one consistent JSON shape. No API key
+speech to text and text to speech, money calculators and more: 81 APIs behind one consistent JSON shape. No API key
 needed for most endpoints (a free key raises the limits), open CORS, free tool pages, a playground, and an MCP server
 so AI assistants can use it too.
+
+[![India API in thirty seconds: pincode 637001 narrows 19,299 pincodes to one town, then its number plate, station, name in nine scripts and bank, 5,354 company logos, a GST invoice from JSON, and an AI assistant checking a holiday](docs/media/india-api-film.webp)](https://api.dharun.dev/#film)
+
+[Watch the film with sound](https://api.dharun.dev/#film) (30 seconds).
 
 [![CI](https://github.com/dharunashokkumar/api.dharun.dev/actions/workflows/ci.yml/badge.svg)](https://github.com/dharunashokkumar/api.dharun.dev/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dharunashokkumar/api.dharun.dev/badge)](https://scorecard.dev/viewer/?uri=github.com/dharunashokkumar/api.dharun.dev)

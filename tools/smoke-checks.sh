@@ -66,6 +66,7 @@ post_json() {
 
 check /healthz application/json
 check / text/html "Free APIs for India."
+check /film/india-api-poster.webp image/webp
 check /docs text/html "API reference"
 check /docs/pincode text/html "Department of Posts"
 check /docs/pincode.md text/markdown '"district"'

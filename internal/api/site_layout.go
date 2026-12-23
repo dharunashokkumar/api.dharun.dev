@@ -132,6 +132,9 @@ pre :focus-visible, pre:focus-visible { outline-color: var(--color-accent-2); }
 .console .codebox + .codebox { border-top: 1px solid var(--color-graphite-glyph-1); }
 .console pre.sample { max-height: calc(15lh + var(--space-md)); }
 
+.film { display: grid; gap: var(--space-xl); padding-bottom: var(--section-gap-s); }
+.film video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-card); background: var(--color-graphite); }
+
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: var(--space-2xl) var(--space-xl); border-top: 1px solid var(--color-rule-2); }
 .facts > div { padding-inline: var(--space-lg); border-left: 1px solid var(--color-rule); }
 .facts > div:first-child { padding-left: 0; border-left: 0; }
