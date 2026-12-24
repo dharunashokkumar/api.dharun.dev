@@ -1,8 +1,20 @@
-# The website's fonts, from the npm packages @fontsource/familjen-grotesk, @fontsource/ibm-plex-sans
-# and @fontsource/jetbrains-mono, version 5.3.0: files/<file>, Latin subset. SIL Open Font License 1.1,
-# texts in OFL-*.txt. To change a font, replace the file and its line here; the tests check every file.
-490e3a95d21896ee66c4d7888b1f8e2e4413c1e910a97f197ad1690491ef5f40 familjen-grotesk-latin-500-normal.woff2
-4becdcd6d182685a5bc7f961e49f8991538cd42acabf4ffbba72654f26743620 familjen-grotesk-latin-600-normal.woff2
-3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e ibm-plex-sans-latin-400-normal.woff2
-0717336fb31fcdcde4b8deb3675bb4a0f7f6d484864afcd6751ac29975962203 ibm-plex-sans-latin-500-normal.woff2
-14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb jetbrains-mono-latin-400-normal.woff2
+# The website's fonts: Anek by Ek Type (https://github.com/EkType/Anek) and Red Hat Mono
+# (https://github.com/RedHatOfficial/RedHatFont), from the variable woff2 files of Fontsource.
+# SIL Open Font License 1.1, text in OFL.txt. poster-* are weight 800 cut to the glyphs that the
+# number words need (internal/words), digits-* to a script's digits, the rupee grouping and its own
+# name. To change a font, replace the file and its line here; the tests check every file.
+6c15ea773d6cc0ed45ebf2cdd6ab60d7c83cf82ab44771dd14a8a10f8abeee4c anek-latin.woff2
+be92aed2ea17e70b939b8bb1faa89d24b734c43eb65606722fc79a50f836e449 digits-bangla.woff2
+fd5c2c2722fc97b0dea1ad37d60cc3b40656ae6d41913658eddc317da6a7880a digits-devanagari.woff2
+a37c167973d5e3989c30b16efa55cb5027c45f2a2b306c2a080ff5d8bc311df1 digits-gujarati.woff2
+e181c3a9874b70af14fcd7f7e8f3dcbb96e7a6cd055bd538dc65a3d32eeca067 digits-gurmukhi.woff2
+99f384cccabb3fd72957d352b2091316a1c6e95befa38efbfc9a94ee8b2e274f digits-kannada.woff2
+1cd09de813d0181af29bb0e39dab17a838f32082566d1a813c7bea9a5d7ffc54 digits-malayalam.woff2
+c9b003def0c35a38ba377e7acd304a469bf911a7a93ac0b341f5910a4c139c02 digits-odia.woff2
+7a8c5fe79c714797cd5cadc317e660f6bb6d38c73f5885da25ada0f104c96027 digits-tamil.woff2
+9f853f0a7294635fbe8364aaf9402a4f61c93c7ae8475fa961b906f9bb9d91a9 digits-telugu.woff2
+82d42034400b143db696a34a04e3cf8aca4c3feb24d3d2e3e7d35c5b0bb8c84a poster-devanagari.woff2
+2f4ccf8152c7daf9fb47d2e3bb72f6a9787d3da0e28f859d89d48a8ec8635e8a poster-tamil.woff2
+f4bef0a36dbd4f8a34ce60ba67af24babb1334de1637c0f2680e2e18c112c2b3 red-hat-mono.woff2
+21b0b09d4ec7999399e40ccb8e10926fb397a8d5c1da56df1ff79b0120ea2e9b text-devanagari.woff2
+11e483f9884abbcf336266c714326925ba19d12d5cc5f51c8ca4baff158539b2 text-tamil.woff2

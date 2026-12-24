@@ -149,6 +149,26 @@ type page struct {
 
 func (p page) Canonical() string { return p.Origin + p.Path }
 
+// Field is the class of the colour field a page opens on: pink for the home page and the
+// things to try, ink for AI, citron for everything that is read.
+func (p page) Field() string {
+	switch {
+	case p.Path == "/" || p.Nav == "tools" || p.Nav == "play" || strings.HasPrefix(p.Path, "/demos"):
+		return "f-pink"
+	case p.Nav == "ai":
+		return "f-ink"
+	}
+	return "f-citron"
+}
+
+// ThemeColor is that field's colour, for the browser's own bar and the share card.
+func (p page) ThemeColor() string {
+	if p.Field() == "f-pink" {
+		return "#ff8aba"
+	}
+	return "#e9e42b"
+}
+
 // OGImage is a share card drawn by our own /v1/og-image.
 func (p page) OGImage() string {
 	values := url.Values{}
@@ -157,9 +177,9 @@ func (p page) OGImage() string {
 	values.Set("site", siteName)
 	values.Set("tag", productName)
 	values.Set("theme", "light")
-	values.Set("bg", "f8fbfe")
-	values.Set("fg", "111825")
-	values.Set("accent", "0462d3")
+	values.Set("bg", strings.TrimPrefix(p.ThemeColor(), "#"))
+	values.Set("fg", "05302f")
+	values.Set("accent", "05302f")
 	return p.Origin + "/v1/og-image?" + values.Encode()
 }
 
@@ -680,6 +700,6 @@ var templateFuncs = map[string]any{
 var markdownFiles embed.FS
 
 var (
-	siteTemplates     = template.Must(template.New("site").Funcs(templateFuncs).Parse(htmlLayout + htmlPages + htmlApp))
+	siteTemplates     = template.Must(template.New("site").Funcs(templateFuncs).Parse(htmlLayout + htmlHome + htmlDocs + htmlText + htmlApp))
 	markdownTemplates = textTemplate.Must(textTemplate.New("md").Funcs(templateFuncs).ParseFS(markdownFiles, "templates/*.md"))
 )

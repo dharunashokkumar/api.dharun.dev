@@ -54,12 +54,12 @@ func pageData(value any) template.JS {
 
 const htmlApp = `
 {{define "app"}}{{template "top" .}}{{with .Body}}
-<div class="container page{{if .Wide}} wide{{end}}">
-<header class="pagehead">
+<header class="pagehead {{$.Field}} field-bg">
 <p class="crumbs"><a href="/">` + productName + `</a>{{range .Crumbs}} / <a href="{{index . 1}}">{{index . 0}}</a>{{end}}</p>
 <h1>{{.Heading}}</h1>
 {{with .Lead}}<p class="lead">{{.}}</p>{{end}}
 </header>
+<div class="container page{{if .Wide}} wide{{end}}">
 {{.HTML}}
 {{if .Data}}<script type="application/json" id="page-data">{{.Data}}</script>{{end}}
 {{range .Scripts}}<script src="/assets/{{.}}" defer></script>
