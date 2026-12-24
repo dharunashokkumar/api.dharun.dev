@@ -310,10 +310,8 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 	// Where agents find the API's description, documentation and catalog (RFC 8288).
 	w.Header().Set("Link", `</.well-known/api-catalog>; rel="api-catalog", </openapi.json>; rel="service-desc"; type="application/openapi+json", </docs>; rel="service-doc", </llms.txt>; rel="describedby"; type="text/plain"`)
 	s.sendPage(w, r, "home", func(origin string) []byte {
-		pincode, _ := groupByID("pincode")
-		faqs := s.faqs()
 		var faqItems []any
-		for _, f := range faqs {
+		for _, f := range s.faqs() {
 			faqItems = append(faqItems, map[string]any{"@type": "Question", "name": f.Question,
 				"acceptedAnswer": map[string]any{"@type": "Answer", "text": f.Answer}})
 		}
@@ -323,16 +321,7 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 			Heading:     "Free APIs for India",
 			Description: fmt.Sprintf("Free, open source JSON APIs for Indian data: pincode, IFSC, GSTIN and PAN checks, holidays, RTO codes, UPI QR and %d more. No key needed for most. MCP server for AI.", max(len(catalog)-6, 1)),
 			Markdown:    "/index.md",
-			Body: map[string]any{
-				"Categories": categorised(),
-				"Count":      len(catalog),
-				"Example":    traffic.Tag(origin+pincode.Endpoints[0].Example, "home"),
-				"Sample":     s.sample(strings.TrimPrefix(strings.TrimPrefix(origin, "https://"), "http://"), pincode.Endpoints[0]),
-				"Guides":     guides,
-				"FAQs":       faqs,
-				"Limit":      s.cfg.RateLimitPerMinute,
-				"Repo":       repoSlug,
-			},
+			Body:        s.homeData(origin),
 		}
 		p.JSONLD = jsonLD(
 			map[string]any{"@type": "WebSite", "@id": origin + "/#site", "name": productName, "alternateName": siteName, "url": origin + "/",
