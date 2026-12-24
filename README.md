@@ -134,8 +134,9 @@ JavaScript and Python.
   (speech, speech to text, translation, background removal, denoise) 30. Embeddings,
   reranking and moderation count as CPU work. The `RateLimit-*` headers say what is left.
 - The model endpoints (OCR, speech, translation, embeddings, reranking, moderation, Roman
-  typing, background removal, denoise, name detection) will need a free key after a notice
-  period; until then their answers carry an `X-Key-Notice` header. Send a key as
+  typing, background removal, denoise, name detection), document reading and a few
+  other heavy ones need a free key and answer `401 key_required` without one
+  ([the list](https://api.dharun.dev/keys)). Send a key as
   `Authorization: Bearer <key>` or `X-API-Key`.
 - Text endpoints take `?text=`, or a POST body as `text/plain` or JSON `{"text": "..."}`.
 - Image endpoints return the image itself, ready for an `<img>` tag; PDF and audio

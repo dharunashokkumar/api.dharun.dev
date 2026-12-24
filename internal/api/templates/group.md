@@ -4,7 +4,7 @@
 
 {{.Intro}}
 
-Base URL `{{.Origin}}`. No API key needed for most endpoints; a free key ({{.Origin}}/keys) raises the limits, and the model endpoints marked below will need one. Answers are JSON, `{ "data": ..., "meta": { ... } }`, and errors are `{ "error": { "code", "message" } }` with a matching HTTP status. Rate limit: {{.Limit}} units a minute per address without a key, {{.KeyLimit}} per key; the `RateLimit-*` headers say what is left.
+Base URL `{{.Origin}}`. No API key needed for most endpoints; a free key ({{.Origin}}/keys) raises the limits, and the endpoints marked below need one. Answers are JSON, `{ "data": ..., "meta": { ... } }`, and errors are `{ "error": { "code", "message" } }` with a matching HTTP status. Rate limit: {{.Limit}} units a minute per address without a key, {{.KeyLimit}} per key; the `RateLimit-*` headers say what is left.
 {{range .Endpoints}}
 ## {{.Summary}}
 
@@ -26,7 +26,7 @@ Send: {{.Accepts}}{{if not .JSON}} Post the file as the request body, or as `mul
 Needs a free API key (sent as `Authorization: Bearer <key>` or `X-API-Key`), from the start. With a key: {{$.Quota}} model requests and {{$.LLMTokens}} tokens a day.
 {{- else if .Key}}
 
-Model endpoint: it will need a free API key (sent as `Authorization: Bearer <key>` or `X-API-Key`). Until the date on {{$.Origin}}/keys it answers without one and says so in the `X-Key-Notice` header. With a key: {{$.Quota}} model requests a day.
+Needs a free API key ({{$.Origin}}/signup), sent as `Authorization: Bearer <key>` or `X-API-Key`; without one the answer is `401 key_required`. With a key: {{$.Quota}} model requests a day.
 {{- end}}
 {{- if .Private}}
 

@@ -86,7 +86,7 @@ func (s *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
 		Returns string   `json:"returns"`
 		Summary string   `json:"summary"`
 		Example string   `json:"example"`
-		// Key marks an endpoint that will need a free API key.
+		// Key marks an endpoint that needs a free API key.
 		Key bool `json:"key,omitempty"`
 	}
 	type groupView struct {
@@ -171,7 +171,7 @@ func (s *Server) handleOpenAPI(w http.ResponseWriter, r *http.Request) {
 						"description": e.Doc,
 						"parameters":  parameters,
 						"responses":   map[string]any{"200": success, "400": errorResponse, "401": errorResponse, "404": errorResponse, "429": errorResponse},
-						// A key is optional everywhere: it raises the limits.
+						// A key is optional on most endpoints: it raises the limits.
 						"security": []any{map[string]any{}, map[string]any{"bearerKey": []string{}}, map[string]any{"headerKey": []string{}}},
 					}
 					if e.KeyOnly {
@@ -179,10 +179,13 @@ func (s *Server) handleOpenAPI(w http.ResponseWriter, r *http.Request) {
 						op["security"] = []any{map[string]any{"bearerKey": []string{}}, map[string]any{"headerKey": []string{}}}
 						op["description"] = e.Doc + " Needs a free API key from the start: " + origin + "/signup"
 					} else if e.Key {
-						// Until the notice date a key-less call still works, so the empty
-						// requirement stays; x-key-required says where this is heading.
+						// The empty requirement stays only on a server that still answers
+						// without a key (KEY_REQUIRED_FROM).
 						op["x-key-required"] = true
-						op["description"] = e.Doc + " Model endpoint: it will need a free API key from the date on " + origin + "/keys; until then a keyless call works and carries an X-Key-Notice header."
+						if s.keyRequired() {
+							op["security"] = []any{map[string]any{"bearerKey": []string{}}, map[string]any{"headerKey": []string{}}}
+						}
+						op["description"] = e.Doc + " Needs a free API key (" + origin + "/signup); without one the answer is 401 key_required."
 					}
 					return op
 				}

@@ -4,6 +4,8 @@ What changed for the people and programs calling India API, newest first. The co
 
 ## December 2026
 
+- **24 December 2026: a new design for this site.** Every page has a new layout and new type. The addresses, the API and its answers stay as they were.
+- **15 December 2026: the model endpoints need a key,** as announced in November. OCR, speech, translation, embeddings and the others listed on [API keys]({{.Origin}}/keys) answer `401 key_required` without a [free key]({{.Origin}}/signup).
 - **More company logos found.** A BSE symbol of a company listed on both exchanges (`BSE:TCS`, `TCS.BO`), an ISIN of any of the company's securities (a bond, or a share issued after a split) and an NSE series suffix (`TCS-EQ`, `-BE`, `-SM`) now find the company. Crypto pairs with an exchange (`CRYPTO:BTCUSD`, `BINANCE:BTCUSDT`) find the coin.
 - **Satellite passes** take the AMSAT names AO-91 and PO-101.
 - **Holidays:** asking for a year whose list is not published yet says so plainly. The bank and market lists are checked weekly, so next year's list arrives within a week of its publication.

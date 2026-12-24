@@ -113,7 +113,7 @@ func init() {
 		},
 		mcpTool{
 			Name:        "read_web_page",
-			Description: "Fetch one web page and return its main content as clean Markdown, with its title. Respects robots.txt. Needs a key once keys are required.",
+			Description: "Fetch one web page and return its main content as clean Markdown, with its title. Respects robots.txt. Needs a free API key.",
 			InputSchema: schema([]string{"url"}, map[string]any{"url": text("The page's address."), "full": map[string]any{"type": "boolean", "description": "Keep navigation, headers and footers."}}),
 			path: func(args map[string]any) (string, error) {
 				u, err := required(args, "url")

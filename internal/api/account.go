@@ -385,7 +385,7 @@ func (s *Server) handleSiteToken(w http.ResponseWriter, r *http.Request) {
 	}
 	token, expires := s.newSiteToken(s.clientKey(r))
 	s.ok(w, r, map[string]any{"token": token, "expires": expires.Format(time.RFC3339), "dailyAllowance": s.cfg.SiteTokenAllowance,
-		"note": "Send it as X-Site-Token. Once keys are required it allows a few model requests a day from this address; a free key allows " + strconv.Itoa(s.cfg.ModelQuotaPerDay) + "."}, meta{}, cacheNone)
+		"note": "Send it as X-Site-Token. It allows a few model requests a day from this address; a free key allows " + strconv.Itoa(s.cfg.ModelQuotaPerDay) + "."}, meta{}, cacheNone)
 }
 
 // ---- usage for the account page ----

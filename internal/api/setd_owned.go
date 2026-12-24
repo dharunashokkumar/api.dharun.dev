@@ -1,9 +1,10 @@
 package api
 
 // Set D tools that hold something for their caller or fetch a page for them: request
-// bins, throwaway databases, link previews and web pages as Markdown. Making a bin or a database goes through the key gate (catalog Key), so after
-// KEY_REQUIRED_FROM it needs a key; what is made is read back with the secret it was
-// given, never by anyone else. Everything is kept for a day at most.
+// bins, throwaway databases, link previews and web pages as Markdown. Making a bin or a
+// database goes through the key gate (catalog Key), so it needs a key; what is made is
+// read back with the secret it was given, never by anyone else. Everything is kept for a
+// day at most.
 
 import (
 	"bufio"

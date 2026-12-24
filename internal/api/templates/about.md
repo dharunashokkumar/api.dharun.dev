@@ -10,7 +10,7 @@ Every Indian app needs the same lookups: a pincode's district, a branch's IFSC, 
 
 ## How it works
 
-- **One service, plain addresses.** Every API is a path under `/v1`, answering JSON over HTTPS with open CORS. Most need no key; a [free key]({{.Origin}}/signup) raises the limits, and the model endpoints need one.
+- **One service, plain addresses.** Every API is a path under `/v1`, answering JSON over HTTPS with open CORS. Most need no key; a [free key]({{.Origin}}/signup) raises the limits, and the model endpoints and a few other heavy ones need one.
 - **Data kept fresh by the service itself.** Each dataset is rebuilt from its source on a schedule (IFSC weekly, mutual fund NAVs daily, rates every few hours), checked against the copy in use, and swapped in without a restart. A source that changes shape is refused rather than served half-read.
 - **Models run here.** OCR, speech, translation, embeddings and the small language model run on this service; what you send is not passed to another company and not used to train anything.
 - **Written for programs and for people.** The same catalogue makes the documentation, the OpenAPI file, `llms.txt`, an [MCP server]({{.Origin}}/ai) for AI assistants, the [playground]({{.Origin}}/play) and the [free tools]({{.Origin}}/tools).
@@ -38,6 +38,6 @@ Issues and data corrections: [GitHub]({{.Repo}}/issues). Security problems: see 
 | Source | Licence | Retrieved |
 |---|---|---|
 {{- range .Sources}}
-| [{{.Name}}]({{.URL}}) | {{.Licence}} | {{.Retrieved}} |
+| [{{.Name}}]({{.URL}}) | {{.Licence}} | {{printf "%.10s" .Retrieved}} |
 {{- end}}
 {{end}}

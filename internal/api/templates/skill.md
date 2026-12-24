@@ -9,7 +9,7 @@ metadata:
 
 # India API
 
-Free JSON APIs for Indian data at {{.Origin}}: pincodes, IFSC and bank branches, GSTIN and PAN format checks, holidays and working days, RTO codes, company logos, mutual fund NAVs, HSN codes, UPI QR codes, Indian number words and more. No API key needed for most endpoints, CORS open. A free key from {{.Origin}}/signup, sent as `Authorization: Bearer <key>`, raises the limits; the model endpoints (OCR, speech, translation, embeddings, moderation, Roman typing, background removal) will need one after a notice period: their answers carry an `X-Key-Notice` header until then. Open source ({{.Repo}}).
+Free JSON APIs for Indian data at {{.Origin}}: pincodes, IFSC and bank branches, GSTIN and PAN format checks, holidays and working days, RTO codes, company logos, mutual fund NAVs, HSN codes, UPI QR codes, Indian number words and more. No API key needed for most endpoints, CORS open. A free key from {{.Origin}}/signup, sent as `Authorization: Bearer <key>`, raises the limits; the model endpoints (OCR, speech, translation, embeddings, moderation, Roman typing, background removal), document reading and a few other heavy ones need one and answer `401 key_required` without it. Open source ({{.Repo}}).
 
 ## When to use it
 
@@ -22,7 +22,7 @@ If an MCP server named `{{.Name}}` is connected ({{.Origin}}/mcp), its tools ret
 
 - Every endpoint is a GET under `{{.Origin}}/v1`. Endpoints that take text also accept a POST body as `text/plain` or JSON `{"text": "..."}`.
 - Success: `{ "data": ..., "meta": { ... } }`. `data` is an object, or an array for searches and lists, which add `meta.total`, `meta.limit` and `meta.offset`.
-- Failure: `{ "error": { "code": "...", "message": "..." } }` with the HTTP status: 400 bad input, 404 nothing found, 429 over the rate limit (wait a minute), 503 dataset not loaded yet (try later).
+- Failure: `{ "error": { "code": "...", "message": "..." } }` with the HTTP status: 400 bad input, 401 key missing or wrong, 404 nothing found, 429 over the rate limit (wait a minute), 503 dataset not loaded yet (try later).
 - Rate limit: {{.Limit}} requests a minute per IP address; image rendering, astronomy and live network checks count as 10. Cache answers you reuse.
 - Image endpoints (logos, QR codes, barcodes, social cards) return the image itself; put the URL in an `<img>` tag.
 - When you call the API yourself, add `utm_source=<your name>` (claude, chatgpt, gemini, cursor, ...) to say which assistant is calling; `utm_medium=skill` says the address came from this skill. Every endpoint ignores both: they are only counted.

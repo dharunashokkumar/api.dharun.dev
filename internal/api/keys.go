@@ -5,10 +5,11 @@ package api
 // Light endpoints keep working without a key, charged per address as before. A key,
 // sent as "Authorization: Bearer india_live_..." or "X-API-Key: ...", is charged per
 // key with a larger allowance, so apps behind one shared address stop sharing one
-// allowance. The model endpoints (marked Key in the catalog) will need a key from the
-// date set in KEY_REQUIRED_FROM; until then they answer as before and say so in the
-// X-Key-Notice header. With a key they count against a daily quota and run one at a
-// time per key.
+// allowance. The endpoints marked Key in the catalog (the models and a few other heavy
+// ones) need a key from the date set in KEY_REQUIRED_FROM: on api.dharun.dev that is 15
+// December 2026. Before the date, or on a server that sets none, they answer without one
+// and say so in the X-Key-Notice header. With a key they count against a daily quota and
+// run one at a time per key.
 //
 // Checking a key costs no network call: the table of key hashes is read from the
 // accounts database (read-only) every 15 seconds, with one direct lookup when an
@@ -245,7 +246,7 @@ func (s *Server) keyNotice(r *http.Request) string {
 }
 
 // keyGate decides a request to a key route: a key within its quota, a site token
-// within its small allowance, or (during the notice period) no key at all. It answers
+// within its small allowance, or (before KEY_REQUIRED_FROM) no key at all. It answers
 // the refusal itself; otherwise it returns the function that ends the request's turn.
 func (s *Server) keyGate(w http.ResponseWriter, r *http.Request) (func(), bool) {
 	details := info(r)
@@ -549,7 +550,7 @@ func (s *Server) sign(body string) string {
 	return hex.EncodeToString(mac.Sum(nil))[:32]
 }
 
-// keyPaths holds the catalog paths of the endpoints that will need a key.
+// keyPaths holds the catalog paths of the endpoints that need a key.
 var keyPaths = func() map[string]bool {
 	paths := map[string]bool{}
 	for _, group := range catalog {

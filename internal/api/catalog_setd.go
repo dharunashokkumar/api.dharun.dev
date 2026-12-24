@@ -5,7 +5,7 @@ package api
 const (
 	csvNote   = "An XLSX workbook or a CSV file, up to 10 MB."
 	mediaNote = "Audio or video ffmpeg can read (MP3, WAV, M4A, OGG, FLAC, MP4, MOV, WebM, MKV...), up to 10 MB; the first 10 minutes are used."
-	keyNote   = " Needs a free API key once keys are required (see /keys)."
+	keyNote   = " Needs a free API key (see /keys)."
 	ownNote   = " Each caller may hold 5 bins and databases at a time; each lasts a day, in memory or a temporary file, and is gone after a restart."
 )
 

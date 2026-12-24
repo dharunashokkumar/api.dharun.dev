@@ -5,7 +5,7 @@ apis: translate
 published: 2026-11-12
 ---
 
-India API runs IndicTrans2 (AI4Bharat's open model) on its own server: English to and from 22 Indian languages, and between two Indian languages through English. Nothing you send is logged or kept. It is a model endpoint: from 15 December 2026 it needs a [free API key](https://api.dharun.dev/signup).
+India API runs IndicTrans2 (AI4Bharat's open model) on its own server: English to and from 22 Indian languages, and between two Indian languages through English. Nothing you send is logged or kept. It is a model endpoint, so it needs a [free API key](https://api.dharun.dev/signup).
 
 ## The languages
 
