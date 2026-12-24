@@ -350,7 +350,8 @@ func (s *Server) handleDocsIndex(w http.ResponseWriter, r *http.Request) {
 			Title:       "API reference: every endpoint | " + productName,
 			Heading:     "API reference",
 			Description: fmt.Sprintf("All %d APIs of %s with their endpoints: pincodes, IFSC, GSTIN, holidays, RTO codes, logos, UPI QR and more. Free, no key.", len(catalog), productName),
-			Body:        map[string]any{"Categories": categorised(), "Limit": s.cfg.RateLimitPerMinute},
+			Body: map[string]any{"Categories": categorised(), "Limit": s.cfg.RateLimitPerMinute, "KeyLimit": s.cfg.KeyRateLimitPerMinute,
+				"Count": len(catalog), "EndpointCount": endpointCount(), "Mast": layTitle("API reference")},
 		}
 		p.JSONLD = jsonLD(breadcrumbs(origin, [2]string{"Docs", "/docs"}))
 		return s.renderHTML("docs", p)
@@ -389,8 +390,28 @@ type docEndpoint struct {
 	Sample     *sample
 	PathParams []param
 	Query      []param
-	// TryIt is the panel that sends the request from the visitor's browser.
-	TryIt template.HTML
+	// TryIt is the table of parameters as a form, which sends the request from the
+	// visitor's browser; Cost is what a request counts against the limit.
+	TryIt *tryForm
+	Cost  int
+}
+
+// NoSample says why the page shows no answer, for the endpoints that have none to show.
+func (d docEndpoint) NoSample() string {
+	kind := d.Kind()
+	switch {
+	case d.Output == "openai":
+		return "The answer has the shape of OpenAI's own API."
+	case kind != "":
+		article := "a "
+		if strings.ContainsAny(kind[:1], "aeiou") {
+			article = "an "
+		}
+		return "The answer is " + article + kind + " file."
+	case d.Live:
+		return "The answer depends on the moment or the caller, so there is no saved one to show."
+	}
+	return "There is no saved answer to show here."
 }
 
 type codeSample struct{ Lang, Label, Code string }
@@ -408,14 +429,58 @@ type docGroup struct {
 	LLMTokens     string
 	BodyLimit     string
 	Origin        string
+	SiteAllowance int
+	// Mast is the name as the page sets it; Previous and Next are the neighbours in the
+	// order of the directory; Count is how many APIs there are.
+	Mast           mastTitle
+	Previous, Next *apiGroup
+	Count          int
 }
+
+// KeyNeed says how many endpoints of an API need a key: "", "some" or "all".
+func (g docGroup) KeyNeed() string {
+	keyed := 0
+	for _, e := range g.Endpoints {
+		if e.Key {
+			keyed++
+		}
+	}
+	switch keyed {
+	case 0:
+		return ""
+	case len(g.Endpoints):
+		return "all"
+	}
+	return "some"
+}
+
+// ReturnsFiles is true when some answer is a picture, a PDF or another file.
+func (g docGroup) ReturnsFiles() bool {
+	return slices.ContainsFunc(g.Endpoints, func(e docEndpoint) bool { return e.Kind() != "" })
+}
+
+// IntroOnField is true when the introduction is short enough to stand beside the tagline.
+func (g docGroup) IntroOnField() bool { return len([]rune(g.Intro)) <= 260 }
 
 // staticDocGroup is the part of an API's page that depends only on the catalog: what
 // the skill's reference files are made from. medium tags the example addresses with
 // where they were read (docs, docs-md, llms, skill).
 func staticDocGroup(origin string, group apiGroup, medium string) docGroup {
 	view := docGroup{apiGroup: group, CategoryTitle: categoryTitle(group.Category), Categories: categorised(),
-		Limit: defaultRateLimit, KeyLimit: defaultKeyRateLimit, Quota: defaultModelQuota, LLMTokens: "100,000", BodyLimit: byteSize(defaultBodyBytes), Origin: origin}
+		Limit: defaultRateLimit, KeyLimit: defaultKeyRateLimit, Quota: defaultModelQuota, LLMTokens: "100,000", BodyLimit: byteSize(defaultBodyBytes), Origin: origin,
+		SiteAllowance: defaultSiteAllow, Mast: layTitle(group.Title), Count: len(catalog)}
+	var all []apiGroup
+	for _, category := range view.Categories {
+		all = append(all, category.Groups...)
+	}
+	if i := slices.IndexFunc(all, func(g apiGroup) bool { return g.ID == group.ID }); i >= 0 {
+		if i > 0 {
+			view.Previous = &all[i-1]
+		}
+		if i < len(all)-1 {
+			view.Next = &all[i+1]
+		}
+	}
 	for _, e := range group.Endpoints {
 		d := docEndpoint{endpoint: e, Anchor: anchor(e.Summary), URL: traffic.Tag(origin+e.Example, medium),
 			Preview: traffic.Tag(origin+e.Example, "docs-preview")}
@@ -427,6 +492,9 @@ func staticDocGroup(origin string, group apiGroup, medium string) docGroup {
 			}
 		}
 		d.Samples = codeSamples(e, d.URL)
+		if e.Key {
+			d.Samples = keyedSamples(d.Samples)
+		}
 		view.Endpoints = append(view.Endpoints, d)
 	}
 	for _, g := range guides {
@@ -442,10 +510,11 @@ func staticDocGroup(origin string, group apiGroup, medium string) docGroup {
 func (s *Server) docGroup(origin string, group apiGroup, samples bool, medium string) docGroup {
 	view := staticDocGroup(origin, group, medium)
 	view.Limit, view.BodyLimit = s.cfg.RateLimitPerMinute, byteSize(s.cfg.MaxBodyBytes)
-	view.KeyLimit, view.Quota = s.cfg.KeyRateLimitPerMinute, s.cfg.ModelQuotaPerDay
+	view.KeyLimit, view.Quota, view.SiteAllowance = s.cfg.KeyRateLimitPerMinute, s.cfg.ModelQuotaPerDay, s.cfg.SiteTokenAllowance
 	if samples {
 		for i := range view.Endpoints {
-			view.Endpoints[i].TryIt = s.tryItPanel(group, view.Endpoints[i].endpoint)
+			view.Endpoints[i].TryIt = s.tryForm(group, view.Endpoints[i].endpoint)
+			view.Endpoints[i].Cost = s.costs[strings.TrimSuffix(view.Endpoints[i].Path, ".ics")]
 		}
 		host := strings.TrimPrefix(strings.TrimPrefix(origin, "https://"), "http://")
 		for i := range view.Endpoints {
@@ -508,6 +577,39 @@ func codeSamples(e endpoint, address string) []codeSample {
 		{"js", "JavaScript", fmt.Sprintf("const response = await fetch(\"%s\");\nconst body = await response.json();\nif (!response.ok) throw new Error(body.error.message);\nconsole.log(body.data);", address)},
 		{"python", "Python", fmt.Sprintf("import requests\n\nresponse = requests.get(\"%s\", timeout=10)\nbody = response.json()\nif not response.ok:\n    raise RuntimeError(body[\"error\"][\"message\"])\nprint(body[\"data\"])", address)},
 	}
+}
+
+// keyedSamples adds the key to the calls of an endpoint that needs one. The sample that
+// uses an HTML element is left out: an element cannot send a header.
+func keyedSamples(samples []codeSample) []codeSample {
+	var out []codeSample
+	for _, sample := range samples {
+		code := sample.Code
+		put := func(old, new string) bool {
+			if !strings.Contains(code, old) {
+				return false
+			}
+			code = strings.Replace(code, old, new, 1)
+			return true
+		}
+		switch sample.Lang {
+		case "curl":
+			if !put("\ncurl ", "\ncurl -H \"X-API-Key: YOUR_KEY\" ") {
+				put("curl ", "curl -H \"X-API-Key: YOUR_KEY\" ")
+			}
+		case "js":
+			_ = put(`headers: { `, `headers: { "X-API-Key": "YOUR_KEY", `) ||
+				put(`{ method: "POST", `, `{ method: "POST", headers: { "X-API-Key": "YOUR_KEY" }, `) ||
+				put(`");`, `", { headers: { "X-API-Key": "YOUR_KEY" } });`)
+		case "python":
+			_ = put(`headers={`, `headers={"X-API-Key": "YOUR_KEY", `) ||
+				put(`, timeout=`, `, headers={"X-API-Key": "YOUR_KEY"}, timeout=`)
+		default:
+			continue
+		}
+		out = append(out, codeSample{sample.Lang, sample.Label, code})
+	}
+	return out
 }
 
 func (s *Server) handleGroupPage(w http.ResponseWriter, r *http.Request) {

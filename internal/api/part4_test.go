@@ -173,10 +173,10 @@ func TestInteractivePages(t *testing.T) {
 			t.Errorf("%s: no route registered for its cost", spec.Path)
 		}
 	}
-	// Every API page has a try-it panel per endpoint.
+	// Every API page has a form per endpoint that sends the request.
 	pincode := string(get(t, "/docs/pincode").body)
-	if strings.Count(pincode, `class="tryit"`) != 3 || !strings.Contains(pincode, "/assets/try.js") {
-		t.Errorf("pincode page panels: %d", strings.Count(pincode, `class="tryit"`))
+	if strings.Count(pincode, `class="send-form"`) != 3 || !strings.Contains(pincode, "/assets/try.js") {
+		t.Errorf("pincode page forms: %d", strings.Count(pincode, `class="send-form"`))
 	}
 	if samples := get(t, "/play/samples.json"); samples.status != http.StatusOK || !json.Valid(samples.body) {
 		t.Errorf("samples = %d", samples.status)
@@ -187,7 +187,7 @@ func TestInteractivePages(t *testing.T) {
 	}
 	expectStatus(t, "/logos/NOSUCHCOMPANY", http.StatusNotFound)
 	expectStatus(t, "/tools/nothing", http.StatusNotFound)
-	for _, file := range []string{"try.js", "play.js", "tools.js", "demos.js", "logos.js"} {
+	for _, file := range []string{"try.js", "play.js", "tools.js", "demos.js", "logos.js", "docs.js"} {
 		if got := get(t, "/assets/"+file); got.status != http.StatusOK {
 			t.Errorf("%s = %d", file, got.status)
 		}
