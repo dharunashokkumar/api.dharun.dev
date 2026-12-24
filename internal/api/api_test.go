@@ -680,7 +680,7 @@ func TestStates(t *testing.T) {
 
 func TestDocuments(t *testing.T) {
 	home := expectStatus(t, "/", http.StatusOK)
-	if !strings.Contains(string(home.body), "Free APIs for India.") || !strings.Contains(string(home.body), testOrigin+"/v1/pincode/637001") {
+	if !strings.Contains(string(home.body), "free APIs for Indian data and languages") || !strings.Contains(string(home.body), testOrigin+"/v1/pincode/637001") {
 		t.Error("home page is missing its headline or example")
 	}
 	page := expectStatus(t, "/docs/pincode", http.StatusOK)
