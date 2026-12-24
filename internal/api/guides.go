@@ -40,8 +40,8 @@ type guide struct {
 	APIs        []string
 	Published   string
 	Updated     string
-	Markdown    string // the body, without the header
-	HTML        template.HTML
+	Markdown    string  // the body, without the header
+	Article     article // the body rendered, with its contents list
 }
 
 var guides = loadGuides()
@@ -67,7 +67,7 @@ func loadGuides() []guide {
 		if err := guideRenderer.Convert([]byte(g.Markdown), &html); err != nil {
 			panic(entry.Name() + ": " + err.Error())
 		}
-		g.HTML = template.HTML(html.String()) // goldmark drops raw HTML unless told otherwise
+		g.Article = articleFrom(html.String()) // goldmark drops raw HTML unless told otherwise
 		out = append(out, g)
 	}
 	// Newest first, then by title.
@@ -78,6 +78,75 @@ func loadGuides() []guide {
 		return out[i].Title < out[j].Title
 	})
 	return out
+}
+
+// article is rendered Markdown cut into the parts a reading page puts in different
+// places: the title and opening paragraph (trust pages carry both in their Markdown) go
+// on the colour field, the headings make the contents list, the rest is the text.
+type article struct {
+	TitleID  string
+	Title    template.HTML
+	Lead     template.HTML
+	Contents []contentsEntry
+	HTML     template.HTML
+}
+
+type contentsEntry struct {
+	ID    string
+	Title template.HTML
+}
+
+var (
+	articleTitle   = regexp.MustCompile(`(?s)^\s*<h1(?: id="([^"]*)")?>(.*?)</h1>\s*(?:<p>(.*?)</p>)?`)
+	articleHeading = regexp.MustCompile(`<h2 id="([^"]*)">(.*?)</h2>`)
+	articleTable   = regexp.MustCompile(`(?s)<table>.*?</table>`)
+	articleRow     = regexp.MustCompile(`(?s)<tr>.*?</tr>`)
+	articleCell    = regexp.MustCompile(`(?s)<t[hd]([^>]*)>(.*?)</t[hd]>`)
+	articleList    = regexp.MustCompile(`(?s)<ul>\n(?:<li><code>[^\n]*</li>\n){8,}</ul>`)
+	htmlTag        = regexp.MustCompile(`<[^>]*>`)
+)
+
+func articleFrom(html string) article {
+	var a article
+	if at := articleTitle.FindStringSubmatch(html); at != nil {
+		a.TitleID, a.Title, a.Lead = at[1], template.HTML(at[2]), template.HTML(at[3])
+		html = html[len(at[0]):]
+	}
+	for _, heading := range articleHeading.FindAllStringSubmatch(html, -1) {
+		a.Contents = append(a.Contents, contentsEntry{heading[1], template.HTML(htmlTag.ReplaceAllString(heading[2], ""))})
+	}
+	html = articleTable.ReplaceAllStringFunc(html, labelCells)
+	// A long list of addresses is set in columns.
+	html = articleList.ReplaceAllStringFunc(html, func(list string) string {
+		return strings.Replace(list, "<ul>", `<ul class="paths">`, 1)
+	})
+	a.HTML = template.HTML(html)
+	return a
+}
+
+// labelCells gives each cell its column's name, which a phone shows beside the value
+// when the table becomes a list of rows. Laid out that way a table loses its meaning to
+// screen readers unless the roles are written out.
+func labelCells(table string) string {
+	var columns []string
+	table = articleRow.ReplaceAllStringFunc(table, func(row string) string {
+		head, column := strings.Contains(row, "<th"), -1
+		return articleCell.ReplaceAllStringFunc(row, func(cell string) string {
+			parts := articleCell.FindStringSubmatch(cell)
+			column++
+			if head {
+				columns = append(columns, htmlTag.ReplaceAllString(parts[2], ""))
+				return `<th role="columnheader"` + parts[1] + `>` + parts[2] + `</th>`
+			}
+			label := ""
+			if column > 0 && column < len(columns) && columns[column] != "" {
+				label = ` data-label="` + columns[column] + `"`
+			}
+			return `<td role="cell"` + label + parts[1] + `>` + parts[2] + `</td>`
+		})
+	})
+	return strings.NewReplacer("<table>", `<table role="table">`, "<thead>", `<thead role="rowgroup">`,
+		"<tbody>", `<tbody role="rowgroup">`, "<tr>", `<tr role="row">`).Replace(table)
 }
 
 func parseGuide(slug, raw string) guide {

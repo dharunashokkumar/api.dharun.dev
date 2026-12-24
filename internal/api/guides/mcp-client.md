@@ -32,7 +32,7 @@ No key is needed for most tools.
 
 ## Add your key
 
-A [free key](https://api.dharun.dev/signup) raises the limits, and the model tools (OCR, speech, translation and the others) need one from 15 December 2026. Send it as a header from the client, never in the URL:
+A [free key](https://api.dharun.dev/signup) raises the limits, and the model tools (OCR, speech, translation and the others) need one. Send it as a header from the client, never in the URL:
 
 ```sh
 claude mcp add --transport http india-api https://api.dharun.dev/mcp \
@@ -90,7 +90,7 @@ curl -X POST https://api.dharun.dev/mcp \
 |---|---|
 | The client lists no tools | It is set up for a local (stdio) server: choose HTTP or Streamable HTTP, with the URL ending in `/mcp` |
 | `405` when opening the URL in a browser | Expected: MCP uses POST. A browser's GET is not a client |
-| A tool answers `key_required` | It is a model tool after 15 December 2026: add the `Authorization` header |
+| A tool answers `key_required` | It is a model tool: add the `Authorization` header |
 | `invalid_key` | The key was copied wrongly or revoked; copy it again from your account page |
 | `rate_limited` | Too many calls a minute; a key raises the limit from 600 to 3,000 units |
 | The assistant answers from memory | Ask it to use the india-api tools, or name the tool; check the server is enabled in the client |

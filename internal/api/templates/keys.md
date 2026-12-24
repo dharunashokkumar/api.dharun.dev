@@ -1,6 +1,6 @@
 {{define "keys"}}# API keys
 
-India API keys are free. Most endpoints keep working without one; a key gives you your own, larger allowance, and the model endpoints will need one.
+India API keys are free. Most endpoints keep working without one; a key gives you your own, larger allowance, and the model endpoints need one.
 
 ## What a key gives you
 
@@ -8,7 +8,7 @@ India API keys are free. Most endpoints keep working without one; a key gives yo
 |---|---|---|
 | Counted per | IP address | Key, so apps on a shared address stop sharing one allowance |
 | Per minute | {{.Limit}} units | {{.KeyLimit}} units |
-| Model endpoints | {{if .KeyDate}}Until {{.KeyDate}} only{{else}}For now, until a date announced here{{end}} | {{.Quota}} requests a day in all, one at a time per key |
+| Model endpoints | {{if .KeyRequired}}No, they answer 401{{else if .KeyDate}}Until {{.KeyDate}} only{{else}}Open on this server{{end}} | {{.Quota}} requests a day in all, one at a time per key |
 
 A unit is what a request costs: a lookup is 1, real CPU work (pictures, astronomy, live network checks) 10, a file worked on 15, a traceroute 20, a model run 30. Every answer says where you stand in the `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset` headers, keyed or not. A logo already in the cache costs nothing.
 
@@ -32,12 +32,12 @@ A web page cannot keep a key secret, and an `<img>` tag cannot send a header: us
 
 ## The model endpoints
 
-These run a neural network for each request, so they will need a key:
+These run a model for each request, do other heavy work, or hold something for you, so they need a key:
 
 {{range .Keyed}}- `{{.}}`
 {{end}}- `/v1/text/redact` with `names=true` (plain redaction stays keyless)
 
-{{if .KeyDate}}From **{{.KeyDate}}** (midnight India time) a keyless call to them answers `401` with the error code `key_required`.{{else}}The date from which they need a key will be announced here at least 30 days ahead.{{end}} Until then they answer as before, with an `X-Key-Notice` header saying so. With a key, `X-Quota-Limit` and `X-Quota-Remaining` show the day's quota; it resets at midnight India time. Over it, the answer is `429 quota_exceeded`.
+{{if .KeyRequired}}Since **{{.KeyDate}}** a call to them without a key answers `401` with the error code `key_required`.{{else if .KeyDate}}From **{{.KeyDate}}** (midnight India time) a call to them without a key answers `401` with the error code `key_required`. Until then they answer without one, with an `X-Key-Notice` header saying so.{{else}}This server does not ask for a key yet: they answer without one, with an `X-Key-Notice` header.{{end}} With a key, `X-Quota-Limit` and `X-Quota-Remaining` show the day's quota; it resets at midnight India time. Over it, the answer is `429 quota_exceeded`.
 
 The free tool pages on this site (such as [image to text]({{.Origin}}/tools/image-to-text)) use a short-lived token of their own, which allows {{.SiteAllowance}} model requests a day per address.
 

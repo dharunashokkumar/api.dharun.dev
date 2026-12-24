@@ -61,11 +61,11 @@ type endpoint struct {
 	// Output names what an endpoint returns when it is not JSON and not an image: "pdf",
 	// "audio" or "calendar".
 	Output string
-	// Key marks an endpoint that will need a free API key (keys.go): a model endpoint.
-	// Until KEY_REQUIRED_FROM it answers without one, with a notice header.
+	// Key marks an endpoint that needs a free API key (keys.go): a model, or other heavy
+	// work. Only a server before its KEY_REQUIRED_FROM, or without one, answers keyless.
 	Key bool
 	// KeyOnly marks an endpoint that has needed a key from the start (the LLM): it never
-	// answers without one, notice period or not. It implies Key.
+	// answers without one, on any server. It implies Key.
 	KeyOnly bool
 }
 

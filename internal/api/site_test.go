@@ -132,6 +132,53 @@ func TestSitePages(t *testing.T) {
 	}
 }
 
+// The guides and the trust pages are Markdown: their title moves to the colour field and
+// stays the page's only h1, every heading is linked from the contents, and a table's
+// cells carry their column's name for phones.
+func TestReadingPages(t *testing.T) {
+	paths := []string{"/privacy", "/security", "/about", "/keys", "/changelog"}
+	for _, g := range guides {
+		paths = append(paths, "/guides/"+g.Slug)
+	}
+	heading := regexp.MustCompile(`<h2 id="([^"]+)"`)
+	for _, path := range paths {
+		body := string(get(t, path).body)
+		field, text, _ := strings.Cut(body, "</header>\n<div class=\"container reading\">")
+		if strings.Count(body, "<h1") != 1 || !strings.Contains(field, "<h1") {
+			t.Errorf("%s: %d h1, or not on the field", path, strings.Count(body, "<h1"))
+		}
+		for _, id := range heading.FindAllStringSubmatch(text, -1) {
+			if id[1] != "contents" && strings.Contains(text, `class="contents"`) && !strings.Contains(text, `<a href="#`+id[1]+`">`) {
+				t.Errorf("%s: %s is not in the contents", path, id[1])
+			}
+		}
+		if strings.Contains(text, "<table>") || strings.Contains(text, "<td>") {
+			t.Errorf("%s has a table without roles", path)
+		}
+	}
+	if about := string(get(t, "/about").body); !strings.Contains(about, `<td role="cell" data-label="Licence">`) {
+		t.Error("the source table's cells do not name their column")
+	}
+}
+
+// The model endpoints have needed a key since 15 December 2026: nothing that people or
+// agents read may still announce it (the changelog keeps its old entries).
+func TestTextsSayKeysAreNeeded(t *testing.T) {
+	for _, path := range []string{"/llms.txt", "/llms-full.txt", "/openapi.json", "/keys.md", "/ai.md", "/about.md", "/docs/ocr.md", "/.well-known/agent-skills/" + mcpName + "/SKILL.md"} {
+		text := string(get(t, path).body)
+		for _, old := range []string{"will need one", "will need a", "will be needed", "notice period", "once keys are required"} {
+			if strings.Contains(text, old) {
+				t.Errorf("%s still says %q", path, old)
+			}
+		}
+	}
+	for _, f := range testServer.faqs() {
+		if strings.Contains(f.Answer, "will need") {
+			t.Errorf("FAQ %q still announces keys", f.Question)
+		}
+	}
+}
+
 // varyTokens lists the tokens of every Vary header, in lower case.
 func varyTokens(header http.Header) map[string]bool {
 	tokens := map[string]bool{}

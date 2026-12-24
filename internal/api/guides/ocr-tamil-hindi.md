@@ -7,7 +7,7 @@ published: 2026-11-12
 
 India API runs Tesseract on its own server for Indian scripts: English, Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, Gujarati, Punjabi, Odia and Marathi. You POST a picture or a PDF and get the text back. Nothing you send is logged or kept.
 
-The OCR endpoint is a model endpoint: from 15 December 2026 it needs a [free API key](https://api.dharun.dev/signup).
+The OCR endpoint is a model endpoint, so it needs a [free API key](https://api.dharun.dev/signup).
 
 ## Read a receipt
 

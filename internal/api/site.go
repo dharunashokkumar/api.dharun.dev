@@ -295,14 +295,14 @@ type faq struct{ Question, Answer string }
 
 func (s *Server) faqs() []faq {
 	return []faq{
-		{"Is it free?", fmt.Sprintf("Yes, and there is no paid plan. Most endpoints need no key: each address gets %d units a minute, and a few endpoints that do heavy work count as more than one. A free API key raises that to %d a minute per key, and the model endpoints (OCR, speech, translation, embeddings and the like) will need one after a notice period.", s.cfg.RateLimitPerMinute, s.cfg.KeyRateLimitPerMinute)},
-		{"Do I need an API key?", "Not for most endpoints. A free key gives you your own, larger allowance; get one at /signup with just your email address (we mail you a code; no password). Send it as Authorization: Bearer <key>. The model endpoints will need a key from the date on /keys."},
+		{"Is it free?", fmt.Sprintf("Yes, and there is no paid plan. Most endpoints need no key: each address gets %d units a minute, and a few endpoints that do heavy work count as more than one. A free API key raises that to %d a minute per key, and the model endpoints (OCR, speech, translation, embeddings and the like) need one.", s.cfg.RateLimitPerMinute, s.cfg.KeyRateLimitPerMinute)},
+		{"Do I need an API key?", "Not for most endpoints. The model endpoints (OCR, speech, translation, embeddings and the like) and a few other heavy ones need a free key; the full list is on /keys. A key also gives you your own, larger allowance everywhere else. Get one at /signup with just your email address (we mail you a code; no password) and send it as Authorization: Bearer <key>."},
 		{"Can I use it in a commercial app?", "Yes. Calling the API puts no licence on your app. The data keeps the licence of its source, named in every response under meta.source; a few sources ask for a credit line. The code examples on this site are MIT-0, so you can paste them anywhere."},
 		{"Where does the data come from?", "From official publications such as the Reserve Bank of India, India Post, NSE and the GST council, and from open datasets such as OurAirports and Wikipedia. Every response says which source it used, its version and when it was retrieved."},
 		{"What do you log?", "One line per request with the path, the status, the time taken and roughly where it came from (country, state, city and internet provider, looked up from the address). IP addresses are never written to the log, and endpoints that take personal values (phone numbers, email addresses, text you send) leave their input out of the log entirely."},
 		{"Is my text sent to an AI company?", "No. Translation, speech to text, moderation, name detection, embeddings and the other model-based APIs run open models on this server itself. What you send is not passed to any other service, not kept and not used to train anything."},
 		{"Can I run it myself?", "Yes. The whole service is open source under AGPL-3.0: one Go program and its datasets. The README explains how to build and run it."},
-		{"Does it work with AI assistants?", "Yes. There is an MCP server at /mcp with no authentication, an Agent Skill, a Claude Code plugin, an OpenAPI description and llms.txt."},
+		{"Does it work with AI assistants?", "Yes. There is an MCP server at /mcp with no login (the model tools need a free API key), an Agent Skill, a Claude Code plugin, an OpenAPI description and llms.txt."},
 	}
 }
 
@@ -582,11 +582,50 @@ func aiClients(origin string) []aiClient {
 	}
 }
 
+// aiClientFiles says where each client's snippet goes, for the strip over its code box.
+var aiClientFiles = map[string]string{
+	"Claude Code": "Terminal", "VS Code (GitHub Copilot)": ".vscode/mcp.json", "Cursor": "~/.cursor/mcp.json",
+	"Windsurf": "mcp_config.json", "Gemini CLI": "~/.gemini/settings.json", "OpenAI Codex": "~/.codex/config.toml",
+}
+
+// toolSetTitles names the tool sets of /mcp?tools= in the order the AI page lists them.
+var toolSetTitles = []struct{ ID, Title string }{
+	{"money", "Money and business"}, {"places", "Places and everything else"}, {"dates", "Dates and calendars"},
+	{"text", "Language and text"}, {"files", "Files and documents"}, {"network", "Network"},
+}
+
 func (s *Server) aiPageData(origin string) map[string]any {
+	type client struct {
+		aiClient
+		ID, File string
+	}
+	var clients []client
+	for _, c := range aiClients(origin) {
+		file := aiClientFiles[c.Name]
+		if file == "" {
+			file = "Address"
+		}
+		clients = append(clients, client{c, anchor(c.Name), file})
+	}
+	type tools struct {
+		ID, Title string
+		Tools     []mcpTool
+	}
+	var sets []tools
+	for _, set := range toolSetTitles {
+		group := tools{ID: set.ID, Title: set.Title}
+		for _, tool := range mcpTools {
+			if toolSet(tool.Name) == set.ID {
+				group.Tools = append(group.Tools, tool)
+			}
+		}
+		sets = append(sets, group)
+	}
 	return map[string]any{
 		"Endpoint": origin + "/mcp",
-		"Clients":  aiClients(origin),
+		"Clients":  clients,
 		"Tools":    mcpTools,
+		"Sets":     sets,
 		"Origin":   origin,
 		"Repo":     repoSlug,
 		"Name":     mcpName,
@@ -648,19 +687,20 @@ func (s *Server) staticPageData(origin string) map[string]any {
 	}
 	return map[string]any{"Origin": origin, "Repo": repoURL, "RepoSlug": repoSlug, "Sources": sources, "Private": private,
 		"Limit": s.cfg.RateLimitPerMinute, "BodyLimit": byteSize(s.cfg.MaxBodyBytes), "Author": authorName, "AuthorURL": authorURL,
-		"KeyLimit": s.cfg.KeyRateLimitPerMinute, "Quota": s.cfg.ModelQuotaPerDay, "Keyed": keyed, "KeyDate": keyDate, "SiteAllowance": s.cfg.SiteTokenAllowance}
+		"KeyLimit": s.cfg.KeyRateLimitPerMinute, "Quota": s.cfg.ModelQuotaPerDay, "Keyed": keyed, "KeyDate": keyDate, "KeyRequired": s.keyRequired(), "SiteAllowance": s.cfg.SiteTokenAllowance}
 }
 
 var staticPages = map[string]struct{ Title, Heading, Description string }{
 	"privacy":   {"Privacy: what " + productName + " logs and keeps", "Privacy", "What India API logs, what it never logs, and what happens to the values you send. No cookies, cookieless page counts only, no IP addresses in logs."},
 	"security":  {"Security: reporting issues and verifying releases | " + productName, "Security", "How to report a vulnerability in India API, how the service limits what it does, and how to verify that a release came from the public source."},
 	"about":     {"About " + productName + ": who builds it, licences and data sources", "About", "Who builds India API, why, the licences of the code and the examples, and every data source with its licence."},
-	"keys":      {"Free API keys: limits, quotas and how to send a key | " + productName, "API keys", "India API keys are free. A key raises the limit on every endpoint and will be needed for the model endpoints. How to get one, send it and what changes when."},
+	"keys":      {"Free API keys: limits, quotas and how to send a key | " + productName, "API keys", "India API keys are free. A key raises the limit on every endpoint, and the model endpoints need one. How to get a key, how to send it and what it allows."},
 	"changelog": {"Changelog: what changed for callers | " + productName, "Changelog", "What changed in India API for the people and programs calling it, newest first: new endpoints, new limits and contract changes."},
 }
 
 // handleStaticPage serves privacy, security and about. Each is written once, as a
-// Markdown template; the HTML page is that Markdown rendered.
+// Markdown template; the HTML page is that Markdown rendered, with its title and opening
+// paragraph on the page's field.
 func (s *Server) handleStaticPage(w http.ResponseWriter, r *http.Request) {
 	name := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/"), ".md")
 	meta := staticPages[name]
@@ -671,7 +711,7 @@ func (s *Server) handleStaticPage(w http.ResponseWriter, r *http.Request) {
 			return []byte("markdown error: " + err.Error())
 		}
 		p := page{Origin: origin, Path: "/" + name, Title: meta.Title, Heading: meta.Heading, Description: meta.Description,
-			Markdown: "/" + name + ".md", Body: template.HTML(html.String())}
+			Markdown: "/" + name + ".md", Body: articleFrom(html.String())}
 		p.JSONLD = jsonLD(breadcrumbs(origin, [2]string{meta.Heading, "/" + name}))
 		return s.renderHTML("prose", p)
 	}, markdown)

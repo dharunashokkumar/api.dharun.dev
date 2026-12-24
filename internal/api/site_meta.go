@@ -28,8 +28,8 @@ const utmNote = "Optional, for AI agents: when you call the API, add `utm_source
 func (s *Server) llmsIntro(origin string) string {
 	var out strings.Builder
 	fmt.Fprintf(&out, "# %s (%s)\n\n> %s\n\n", productName, siteName, siteSummary)
-	fmt.Fprintf(&out, "Base URL: %s. Every endpoint is under `/v1`. Lookups are plain GETs; endpoints that take text also accept it as a POST body (text/plain, or JSON `{\"text\": ...}`); endpoints that take a file or a JSON document (OCR, image, PDF and audio tools, speech to text, the GST invoice) are POST only. No API key needed for most endpoints; a free key (%s/keys) raises the limits, and the model endpoints will need one. CORS is open, so browsers can call it directly.\n\n", origin, origin)
-	out.WriteString("JSON responses share one shape: `{ \"data\": ..., \"meta\": { ... } }`. `meta.source` names the dataset, its licence, version and the credit it asks for. Lists add `meta.total`, `meta.limit` and `meta.offset`. Errors are `{ \"error\": { \"code\", \"message\" } }` with a matching HTTP status: 400 for bad input, 404 when nothing matches, 429 over the rate limit, 503 while a dataset is not loaded.\n\n")
+	fmt.Fprintf(&out, "Base URL: %s. Every endpoint is under `/v1`. Lookups are plain GETs; endpoints that take text also accept it as a POST body (text/plain, or JSON `{\"text\": ...}`); endpoints that take a file or a JSON document (OCR, image, PDF and audio tools, speech to text, the GST invoice) are POST only. No API key needed for most endpoints; a free key (%s/keys) raises the limits. The model endpoints (OCR, speech, translation, embeddings and the like) and a few other heavy ones need that key and answer 401 `key_required` without it. CORS is open, so browsers can call it directly.\n\n", origin, origin)
+	out.WriteString("JSON responses share one shape: `{ \"data\": ..., \"meta\": { ... } }`. `meta.source` names the dataset, its licence, version and the credit it asks for. Lists add `meta.total`, `meta.limit` and `meta.offset`. Errors are `{ \"error\": { \"code\", \"message\" } }` with a matching HTTP status: 400 for bad input, 401 for a missing or wrong key, 404 when nothing matches, 429 over the rate limit, 503 while a dataset is not loaded.\n\n")
 	fmt.Fprintf(&out, "Rate limit: %d requests per minute per client; endpoints that do heavy work (images, astronomy, live DNS) count as 10, file uploads as 15 and neural-network jobs (text to speech, speech to text, translation, background removal, denoise) as 30. Image, PDF and audio endpoints return the file itself. Uploads are POSTed as the body or as multipart/form-data, up to 10 MB a file (25 MB in all for a PDF merge).\n\n", s.cfg.RateLimitPerMinute)
 	out.WriteString(utmNote + "\n\n")
 	return out.String()
@@ -50,7 +50,7 @@ func (s *Server) llmsIndex(origin string) []byte {
 		fmt.Fprintf(&out, "- [%s](%s/guides/%s.md): %s\n", g.Title, origin, g.Slug, g.Description)
 	}
 	out.WriteString("\n## For AI agents\n\n")
-	fmt.Fprintf(&out, "- [MCP server](%s/mcp): Streamable HTTP, stateless, no authentication; %d tools that return exactly what the REST endpoints return. Setup for each client: [AI tools](%s/ai.md)\n", origin, len(mcpTools), origin)
+	fmt.Fprintf(&out, "- [MCP server](%s/mcp): Streamable HTTP, stateless, no login (the model tools need a free API key in the `Authorization` header); %d tools that return exactly what the REST endpoints return. Setup for each client: [AI tools](%s/ai.md)\n", origin, len(mcpTools), origin)
 	fmt.Fprintf(&out, "- [Agent Skill](%s/.well-known/agent-skills/%s/SKILL.md): teaches a coding agent the API; `npx skills add %s`\n", origin, mcpName, repoSlug)
 	fmt.Fprintf(&out, "- [OpenAPI 3.1 description](%s/openapi.json)\n", origin)
 	fmt.Fprintf(&out, "- [Machine-readable index of every API](%s/v1)\n", origin)
