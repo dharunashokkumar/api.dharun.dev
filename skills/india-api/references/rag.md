@@ -2,9 +2,9 @@
 
 > Upload documents, ask a question, get the best passages back: retrieval for your own AI app.
 
-Make a collection, add documents (plain text or Markdown; take a PDF's text with POST /v1/pdf/text first), and query it: the documents are cut into passages, embedded with the multilingual model on this server, and each query's nearest passages are reranked by the cross-encoder. Collections are private to their secret, kept in memory for a day, up to 1,000 passages. The collection demo (secret demo) holds a few facts about India, for trying. Needs a free API key once keys are required (see /keys).
+Make a collection, add documents (plain text or Markdown; take a PDF's text with POST /v1/pdf/text first), and query it: the documents are cut into passages, embedded with the multilingual model on this server, and each query's nearest passages are reranked by the cross-encoder. Collections are private to their secret, kept in memory for a day, up to 1,000 passages. The collection demo (secret demo) holds a few facts about India, for trying. Needs a free API key (see /keys).
 
-Base URL `https://api.dharun.dev`. No API key needed for most endpoints; a free key (https://api.dharun.dev/keys) raises the limits, and the model endpoints marked below will need one. Answers are JSON, `{ "data": ..., "meta": { ... } }`, and errors are `{ "error": { "code", "message" } }` with a matching HTTP status. Rate limit: 600 units a minute per address without a key, 3000 per key; the `RateLimit-*` headers say what is left.
+Base URL `https://api.dharun.dev`. No API key needed for most endpoints; a free key (https://api.dharun.dev/keys) raises the limits, and the endpoints marked below need one. Answers are JSON, `{ "data": ..., "meta": { ... } }`, and errors are `{ "error": { "code", "message" } }` with a matching HTTP status. Rate limit: 600 units a minute per address without a key, 3000 per key; the `RateLimit-*` headers say what is left.
 
 ## Make a collection
 
@@ -12,7 +12,7 @@ Base URL `https://api.dharun.dev`. No API key needed for most endpoints; a free 
 
 Send: Nothing, or {} .
 
-Model endpoint: it will need a free API key (sent as `Authorization: Bearer <key>` or `X-API-Key`). Until the date on https://api.dharun.dev/keys it answers without one and says so in the `X-Key-Notice` header. With a key: 500 model requests a day.
+Needs a free API key (https://api.dharun.dev/signup), sent as `Authorization: Bearer <key>` or `X-API-Key`; without one the answer is `401 key_required`. With a key: 500 model requests a day.
 
 What you send is never written to the log, and the answer is not cached.
 
@@ -30,7 +30,7 @@ Example body (invoice.json):
 
 Send: JSON {"documents": [{"name": "...", "text": "..."}], "size": 800}: up to 2 MB of text.
 
-Model endpoint: it will need a free API key (sent as `Authorization: Bearer <key>` or `X-API-Key`). Until the date on https://api.dharun.dev/keys it answers without one and says so in the `X-Key-Notice` header. With a key: 500 model requests a day.
+Needs a free API key (https://api.dharun.dev/signup), sent as `Authorization: Bearer <key>` or `X-API-Key`; without one the answer is `401 key_required`. With a key: 500 model requests a day.
 
 What you send is never written to the log, and the answer is not cached.
 
@@ -48,7 +48,7 @@ Example body (invoice.json):
 
 Send: JSON {"query": "...", "top": 5, "rerank": true}.
 
-Model endpoint: it will need a free API key (sent as `Authorization: Bearer <key>` or `X-API-Key`). Until the date on https://api.dharun.dev/keys it answers without one and says so in the `X-Key-Notice` header. With a key: 500 model requests a day.
+Needs a free API key (https://api.dharun.dev/signup), sent as `Authorization: Bearer <key>` or `X-API-Key`; without one the answer is `401 key_required`. With a key: 500 model requests a day.
 
 What you send is never written to the log, and the answer is not cached.
 

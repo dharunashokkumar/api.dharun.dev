@@ -1,43 +1,43 @@
 {
   "/demos/day-length": {
-    "hash": "8acfe396ac46a5ac",
-    "date": "2026-11-11"
+    "hash": "6deda11238a4a767",
+    "date": "2026-12-24"
   },
   "/demos/invoice-live": {
-    "hash": "83df68dac5ce3819",
-    "date": "2026-11-11"
+    "hash": "12445ed19960d8d4",
+    "date": "2026-12-24"
   },
   "/demos/logo-wall": {
-    "hash": "b4cf74cd35c06c32",
-    "date": "2026-11-11"
+    "hash": "e0970274b1aed117",
+    "date": "2026-12-24"
   },
   "/demos/market-clock": {
-    "hash": "6591446e6fef8a13",
-    "date": "2026-11-11"
+    "hash": "d68bd71953ada686",
+    "date": "2026-12-24"
   },
   "/demos/panchang-dial": {
-    "hash": "ef125b0d922178cd",
-    "date": "2026-11-11"
+    "hash": "d291af9c69b0b65b",
+    "date": "2026-12-24"
   },
   "/demos/path-from-india": {
-    "hash": "ebda1934495739c2",
-    "date": "2026-11-11"
+    "hash": "08aaca5f925cdb9b",
+    "date": "2026-12-24"
   },
   "/demos/radio-weather": {
-    "hash": "0a271da2d9e6503e",
-    "date": "2026-11-11"
+    "hash": "b294ae4cfc4138a4",
+    "date": "2026-12-24"
   },
   "/demos/satellite-tracker": {
-    "hash": "1dd5eddd5e2dbcc4",
-    "date": "2026-11-11"
+    "hash": "a93d747fd223b1f4",
+    "date": "2026-12-24"
   },
   "/demos/script-switcher": {
-    "hash": "f0dbe4943ea9ee0d",
-    "date": "2026-11-11"
+    "hash": "aaed97963d939d98",
+    "date": "2026-12-24"
   },
   "/demos/under-the-hood": {
-    "hash": "d7980149d7fe2a35",
-    "date": "2026-11-11"
+    "hash": "58df13527639edbc",
+    "date": "2026-12-24"
   },
   "/docs/address": {
     "hash": "19b7ac863387ec56",
@@ -100,8 +100,8 @@
     "date": "2026-11-12"
   },
   "/docs/db": {
-    "hash": "2b8247a02d02981e",
-    "date": "2026-11-12"
+    "hash": "3543ee6ffc309fc4",
+    "date": "2026-12-24"
   },
   "/docs/dev-utils": {
     "hash": "251ccaad48b07c4b",
@@ -112,8 +112,8 @@
     "date": "2026-11-12"
   },
   "/docs/documents": {
-    "hash": "95f05955594c52ce",
-    "date": "2026-11-12"
+    "hash": "69f8700ed8cb0c56",
+    "date": "2026-12-24"
   },
   "/docs/email": {
     "hash": "5d85b3c58cdedfa8",
@@ -148,8 +148,8 @@
     "date": "2026-11-12"
   },
   "/docs/hooks": {
-    "hash": "4067020cf578174c",
-    "date": "2026-11-12"
+    "hash": "a86516c42e3e89a3",
+    "date": "2026-12-24"
   },
   "/docs/hospitals": {
     "hash": "4de59e6e9216b7ca",
@@ -196,8 +196,8 @@
     "date": "2026-11-12"
   },
   "/docs/kv": {
-    "hash": "d957f64561ed3591",
-    "date": "2026-11-12"
+    "hash": "cdc21cca4fb25a2c",
+    "date": "2026-12-24"
   },
   "/docs/law": {
     "hash": "af2658406daaa113",
@@ -224,8 +224,8 @@
     "date": "2026-11-12"
   },
   "/docs/media": {
-    "hash": "9b34536993e54ff0",
-    "date": "2026-11-12"
+    "hash": "86b9ace92e97c100",
+    "date": "2026-12-24"
   },
   "/docs/mtr": {
     "hash": "fedf474e78ef39b4",
@@ -264,8 +264,8 @@
     "date": "2026-11-12"
   },
   "/docs/rag": {
-    "hash": "bc551947997019af",
-    "date": "2026-11-12"
+    "hash": "a49842fd715673a7",
+    "date": "2026-12-24"
   },
   "/docs/rates": {
     "hash": "e4c6bb8fc16954ff",
@@ -344,8 +344,8 @@
     "date": "2026-11-12"
   },
   "/docs/web": {
-    "hash": "a4d7f1ab25774d45",
-    "date": "2026-11-12"
+    "hash": "1215fc640b6dd5e6",
+    "date": "2026-12-24"
   },
   "/docs/whois": {
     "hash": "7812b132e8593410",
@@ -364,127 +364,127 @@
     "date": "2026-11-12"
   },
   "/tools/air-quality": {
-    "hash": "58a96cd149fac57f",
-    "date": "2026-11-11"
+    "hash": "0fba57bd478997b8",
+    "date": "2026-12-24"
   },
   "/tools/amount-in-words": {
-    "hash": "84ff6c0e03255619",
-    "date": "2026-11-11"
+    "hash": "14556699d3fe4342",
+    "date": "2026-12-24"
   },
   "/tools/bank-holidays": {
-    "hash": "567bd5e181e83b0c",
-    "date": "2026-11-11"
+    "hash": "9a5f99e7c54fea89",
+    "date": "2026-12-24"
   },
   "/tools/emi-calculator": {
-    "hash": "8a45fc4d4204510a",
-    "date": "2026-11-11"
+    "hash": "0b5611f9af2d225e",
+    "date": "2026-12-24"
   },
   "/tools/festivals": {
-    "hash": "c58c5dc2f506ad3c",
-    "date": "2026-11-11"
+    "hash": "aa13d93d85b61cc9",
+    "date": "2026-12-24"
   },
   "/tools/gold-rate": {
-    "hash": "ab9e325c100d25c3",
-    "date": "2026-11-11"
+    "hash": "6f761e347650ffb9",
+    "date": "2026-12-24"
   },
   "/tools/gratuity-calculator": {
-    "hash": "b8a1ab729364b0e1",
-    "date": "2026-11-11"
+    "hash": "7ada0f68d130cee5",
+    "date": "2026-12-24"
   },
   "/tools/gst-calculator": {
-    "hash": "c553f73cce1761f2",
-    "date": "2026-11-11"
+    "hash": "14ecbfa59e83c139",
+    "date": "2026-12-24"
   },
   "/tools/gst-invoice": {
-    "hash": "9b0e2ae54f8ef0a2",
-    "date": "2026-11-11"
+    "hash": "718bb28fa75eea6f",
+    "date": "2026-12-24"
   },
   "/tools/gstin-checker": {
-    "hash": "af4c1473c7029f59",
-    "date": "2026-11-11"
+    "hash": "a3cf187c8c1e7524",
+    "date": "2026-12-24"
   },
   "/tools/hospital-finder": {
-    "hash": "87cf6618ba69124f",
-    "date": "2026-11-11"
+    "hash": "f1751a78822ca7b6",
+    "date": "2026-12-24"
   },
   "/tools/hra-calculator": {
-    "hash": "f1be4f4cb6472e45",
-    "date": "2026-11-11"
+    "hash": "2267c4bd383dce95",
+    "date": "2026-12-24"
   },
   "/tools/hsn-code-finder": {
-    "hash": "5aed346798ea1d06",
-    "date": "2026-11-11"
+    "hash": "86843276941904e1",
+    "date": "2026-12-24"
   },
   "/tools/ifsc": {
-    "hash": "e0ca9c9bfac58954",
-    "date": "2026-11-11"
+    "hash": "8c66eba073bdfeba",
+    "date": "2026-12-24"
   },
   "/tools/image-to-text": {
-    "hash": "567d8cb3183bd177",
-    "date": "2026-11-11"
+    "hash": "d6507213b711ed14",
+    "date": "2026-12-24"
   },
   "/tools/income-tax-calculator": {
-    "hash": "9be6412f9efde044",
-    "date": "2026-11-11"
+    "hash": "f5e3046a5716c9ad",
+    "date": "2026-12-24"
   },
   "/tools/indian-language-typing": {
-    "hash": "b1c72568c83bfb9e",
-    "date": "2026-11-11"
+    "hash": "4011601714395b37",
+    "date": "2026-12-24"
   },
   "/tools/ipc-to-bns": {
-    "hash": "fcbc66cbfe9f6970",
-    "date": "2026-11-11"
+    "hash": "3e9c48ea4a9fd6de",
+    "date": "2026-12-24"
   },
   "/tools/mandi-prices": {
-    "hash": "65fe4e93de315407",
-    "date": "2026-11-11"
+    "hash": "d44b8730d14e7ed8",
+    "date": "2026-12-24"
   },
   "/tools/mutual-fund-nav": {
-    "hash": "869c945563b013f9",
-    "date": "2026-11-11"
+    "hash": "30bf27acd04727fd",
+    "date": "2026-12-24"
   },
   "/tools/pan-checker": {
-    "hash": "03d745e0b2c8b042",
-    "date": "2026-11-11"
+    "hash": "b37f75ccb1e93c9b",
+    "date": "2026-12-24"
   },
   "/tools/panchang": {
-    "hash": "651fef78797b7820",
-    "date": "2026-11-11"
+    "hash": "eac584690d2c1290",
+    "date": "2026-12-24"
   },
   "/tools/pdf": {
-    "hash": "a509cdc87c8c2cc8",
-    "date": "2026-11-11"
+    "hash": "6a29a1a282378fcf",
+    "date": "2026-12-24"
   },
   "/tools/pincode": {
-    "hash": "1600ca340d771e2d",
-    "date": "2026-11-11"
+    "hash": "0f299865a9ac1a21",
+    "date": "2026-12-24"
   },
   "/tools/ppf-calculator": {
-    "hash": "06048cc6256b7fb4",
-    "date": "2026-11-11"
+    "hash": "b1650490b642dacf",
+    "date": "2026-12-24"
   },
   "/tools/qr-code-generator": {
-    "hash": "3ff2eea96e951e5b",
-    "date": "2026-11-11"
+    "hash": "77c9f4972937c18f",
+    "date": "2026-12-24"
   },
   "/tools/rto-code-finder": {
-    "hash": "260419a0d7d2a762",
-    "date": "2026-11-11"
+    "hash": "65db1361fa913651",
+    "date": "2026-12-24"
   },
   "/tools/sip-calculator": {
-    "hash": "ad735980629e8d41",
-    "date": "2026-11-11"
+    "hash": "cdc8f1edf50d38e7",
+    "date": "2026-12-24"
   },
   "/tools/thirukkural": {
-    "hash": "cdf203d9803937b4",
-    "date": "2026-11-11"
+    "hash": "82777fe9af92f01c",
+    "date": "2026-12-24"
   },
   "/tools/upi-qr": {
-    "hash": "d51eb63cbbb31529",
-    "date": "2026-11-11"
+    "hash": "edf7c3a051e31179",
+    "date": "2026-12-24"
   },
   "/tools/village-finder": {
-    "hash": "04689b689b53fd29",
-    "date": "2026-11-11"
+    "hash": "95330a666d1a48b8",
+    "date": "2026-12-24"
   }
 }

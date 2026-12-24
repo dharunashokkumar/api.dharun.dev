@@ -429,7 +429,6 @@ type docGroup struct {
 	LLMTokens     string
 	BodyLimit     string
 	Origin        string
-	SiteAllowance int
 	// Mast is the name as the page sets it; Previous and Next are the neighbours in the
 	// order of the directory; Count is how many APIs there are.
 	Mast           mastTitle
@@ -468,7 +467,7 @@ func (g docGroup) IntroOnField() bool { return len([]rune(g.Intro)) <= 260 }
 func staticDocGroup(origin string, group apiGroup, medium string) docGroup {
 	view := docGroup{apiGroup: group, CategoryTitle: categoryTitle(group.Category), Categories: categorised(),
 		Limit: defaultRateLimit, KeyLimit: defaultKeyRateLimit, Quota: defaultModelQuota, LLMTokens: "100,000", BodyLimit: byteSize(defaultBodyBytes), Origin: origin,
-		SiteAllowance: defaultSiteAllow, Mast: layTitle(group.Title), Count: len(catalog)}
+		Mast: layTitle(group.Title), Count: len(catalog)}
 	var all []apiGroup
 	for _, category := range view.Categories {
 		all = append(all, category.Groups...)
@@ -510,7 +509,7 @@ func staticDocGroup(origin string, group apiGroup, medium string) docGroup {
 func (s *Server) docGroup(origin string, group apiGroup, samples bool, medium string) docGroup {
 	view := staticDocGroup(origin, group, medium)
 	view.Limit, view.BodyLimit = s.cfg.RateLimitPerMinute, byteSize(s.cfg.MaxBodyBytes)
-	view.KeyLimit, view.Quota, view.SiteAllowance = s.cfg.KeyRateLimitPerMinute, s.cfg.ModelQuotaPerDay, s.cfg.SiteTokenAllowance
+	view.KeyLimit, view.Quota = s.cfg.KeyRateLimitPerMinute, s.cfg.ModelQuotaPerDay
 	if samples {
 		for i := range view.Endpoints {
 			view.Endpoints[i].TryIt = s.tryForm(group, view.Endpoints[i].endpoint)

@@ -206,7 +206,8 @@ keep the version first. It also lists every dataset with the copy in use.
   no shadows or cards. The type is Anek (Ek Type), one family across the Indian scripts,
   with Red Hat Mono for code, served from the binary (`webfonts.go`, `internal/api/webfonts/`
   with `SHA256SUMS`). `site_layout.go` holds the tokens and shared parts; the styles for one
-  kind of page sit beside its template. The home page sets a rupee amount in Tamil, Hindi
+  kind of page sit beside its template. The names on the API pages are fitted on the server
+  from a table of letter widths (`docs_title.go`; measure again if the Anek font changes). The home page sets a rupee amount in Tamil, Hindi
   and English (`assets/home.js`); its two poster fonts are cut to the glyphs of the number
   words, so a new word in `internal/words` means cutting them again (a test says so).
   The home page's film (`film.go`, `internal/api/film/`) is served from the binary too, in

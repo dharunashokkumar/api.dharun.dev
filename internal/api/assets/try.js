@@ -370,7 +370,7 @@
       try {
         var req;
         try { req = await form.request(true); } catch (e) { state.classList.add("error"); state.textContent = "The sample file did not load: " + e.message + "."; return; }
-        var answer = await send(spec, req, out, { status: state, siteToken: true });
+        var answer = await send(spec, req, out, { status: state });
         if (!answer) return;
         which.textContent = "live, from the API";
         copyAnswer.hidden = !answer.json;

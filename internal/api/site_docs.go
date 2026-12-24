@@ -243,7 +243,7 @@ const htmlDocs = `
 <p class="route"><span class="method">{{.Method}}</span>{{if .Post}}<span class="method">POST</span>{{end}} <code>{{.Path}}</code></p>
 {{if .Doc}}<p>{{.Doc}}</p>{{end}}
 {{if .Returns}}<p>It {{.Returns}}; errors are JSON as everywhere else.</p>{{end}}
-{{if .Key}}<p class="aside">Needs a <a href="/signup">free API key</a>, sent as <code>X-API-Key</code> or <code>Authorization: Bearer &lt;key&gt;</code>. A key gives {{$.Body.Quota}} model requests{{if .KeyOnly}} and {{$.Body.LLMTokens}} tokens{{end}} a day.<span class="if-js" data-key-note>{{if .KeyOnly}} Save one in this browser at <a href="/account">your account</a> and this page sends it too.{{else}} Without one, this page itself may send {{$.Body.SiteAllowance}} a day, to try it.{{end}}</span></p>{{end}}
+{{if .Key}}<p class="aside">Needs a <a href="/signup">free API key</a>, sent as <code>X-API-Key</code> or <code>Authorization: Bearer &lt;key&gt;</code>. A key gives {{$.Body.Quota}} model requests{{if .KeyOnly}} and {{$.Body.LLMTokens}} tokens{{end}} a day.<span class="if-js" data-key-note> Save one in this browser at <a href="/account">your account</a> and this page sends it too.</span></p>{{end}}
 {{template "tryform" .}}
 {{if .Private}}<p class="quiet">What you send here is never written to the log, and the answer is not cached.</p>{{end}}
 {{if gt .Cost 1}}<p class="quiet">One request counts as {{.Cost}} units.</p>{{end}}
