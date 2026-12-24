@@ -10,14 +10,14 @@ import (
 )
 
 type toolField struct {
-	Name, Label, Value, Type string // Type: text (default), number, date, select, check
+	Name, Label, Value, Type string // Type: text (default), number, date, select, check, hidden
 	Options                  []string
 }
 
 // genericForm writes a tool's form: get is the address, with {name} for path parts.
 func genericForm(get string, fields []toolField, button string, extra string) string {
 	var b strings.Builder
-	b.WriteString(`<form class="card form" data-tool="generic" data-get="` + template.HTMLEscapeString(get) + `"` + extra + `><div class="fields">`)
+	b.WriteString(`<form class="form" data-tool="generic" data-get="` + template.HTMLEscapeString(get) + `"` + extra + `><div class="fields">`)
 	for _, f := range fields {
 		name, label, value := template.HTMLEscapeString(f.Name), template.HTMLEscapeString(f.Label), template.HTMLEscapeString(f.Value)
 		switch f.Type {
@@ -40,7 +40,9 @@ func genericForm(get string, fields []toolField, button string, extra string) st
 			if f.Value == "true" {
 				checked = " checked"
 			}
-			b.WriteString(`<label class="field"><span>` + label + `</span><input type="checkbox" name="` + name + `"` + checked + `></label>`)
+			b.WriteString(`<label class="check"><input type="checkbox" name="` + name + `"` + checked + `><span>` + label + `</span></label>`)
+		case "hidden":
+			b.WriteString(`<input type="hidden" name="` + name + `" value="` + value + `">`)
 		default:
 			kind := `type="text"`
 			switch f.Type {
@@ -64,7 +66,7 @@ func init() {
 			Description: "Free GST calculator for India: add GST to an amount or remove GST from an inclusive price, at 5%, 12%, 18% or 28%, with the CGST, SGST and IGST split.",
 			About: []string{"GST inclusive means the price already has the tax in it: the tax is the price times rate over (100 plus rate). Exclusive means the tax is added on top.",
 				"Within a state the tax is split equally into CGST and SGST; between states it is charged whole as IGST."},
-			FAQ:  []faq{{"Which GST rate applies to my product?", "It depends on the HSN or SAC code. Look the code up with the HSN code finder, which shows the rate for most goods and services."}},
+			FAQ:  []faq{{"Which GST rate applies to my product?", "It depends on the HSN or SAC code. Find the code with the HSN code finder, then look its rate up in the CBIC's rate schedules."}},
 			Uses: []string{"calculators"}, Calls: []string{"GET /v1/calc/gst"},
 			UI: genericForm("/v1/calc/gst", []toolField{{Name: "amount", Label: "Amount in rupees", Value: "1180", Type: "number"},
 				{Name: "rate", Label: "GST rate", Value: "18", Type: "select", Options: []string{"0.25=0.25%", "3=3%", "5=5%", "12=12%", "18=18%", "28=28%", "40=40%"}},
@@ -128,15 +130,15 @@ func init() {
 			About: []string{"A GSTIN is 15 characters: a two-digit state code, the holder's PAN, an entity number, the letter Z and a check character worked out from the rest. A typing mistake almost always breaks the check character.",
 				"This checks the number's structure only. Whether it is registered and active is shown on the GST portal's taxpayer search."},
 			Uses: []string{"validate"}, Calls: []string{"GET /v1/validate/gstin/{value}"},
-			UI: genericForm("/v1/validate/{kind}/{value}", []toolField{{Name: "kind", Label: "Kind", Value: "gstin", Type: "select", Options: []string{"gstin=GSTIN"}}, {Name: "value", Label: "GSTIN", Value: "33AABCS1429B1Z1"}}, "Check", "")},
+			UI: genericForm("/v1/validate/{kind}/{value}", []toolField{{Name: "kind", Label: "Kind", Value: "gstin", Type: "hidden"}, {Name: "value", Label: "GSTIN", Value: "33AABCS1429B1Z1"}}, "Check", "")},
 		tool{Slug: "pan-checker", Title: "PAN format checker: check a PAN card number", Heading: "PAN checker",
 			Lead:        "Check that a PAN is well formed and see what kind of holder it is for.",
 			Description: "Free PAN checker: verify the format of a Permanent Account Number and see the holder type (person, company, firm, trust and so on).",
 			About: []string{"A PAN is ten characters: five letters, four digits, a letter. The fourth letter tells the kind of holder: P for a person, C for a company, F for a firm, and so on.",
 				"This checks the structure only, not that the PAN was issued."},
 			Uses: []string{"validate"}, Calls: []string{"GET /v1/validate/pan/{value}"},
-			UI: genericForm("/v1/validate/{kind}/{value}", []toolField{{Name: "kind", Label: "Kind", Value: "pan", Type: "select", Options: []string{"pan=PAN"}}, {Name: "value", Label: "PAN", Value: "ABCPS1234D"}}, "Check", "")},
-		tool{Slug: "hsn-code-finder", Title: "HSN and SAC code finder with GST rates", Heading: "HSN code finder",
+			UI: genericForm("/v1/validate/{kind}/{value}", []toolField{{Name: "kind", Label: "Kind", Value: "pan", Type: "hidden"}, {Name: "value", Label: "PAN", Value: "ABCPS1234D"}}, "Check", "")},
+		tool{Slug: "hsn-code-finder", Title: "HSN and SAC code finder for GST invoices", Heading: "HSN code finder",
 			Lead:        "Find the HSN code of goods or the SAC code of a service by its name.",
 			Description: "Free HSN and SAC code finder: search goods and services by name and get the HSN or SAC code and description for GST invoices and returns.",
 			About:       []string{"Invoices above a turnover limit must show HSN codes (goods) or SAC codes (services). Search by a plain word such as tea, steel or repair."},

@@ -97,7 +97,7 @@
       $("new-key-value").textContent = value;
       try { localStorage.setItem("india-api-key", value); } catch (e) {}
     }
-    $("copy-key").addEventListener("click", function () { navigator.clipboard && navigator.clipboard.writeText($("new-key-value").textContent); this.textContent = "Copied"; });
+    $("copy-key").addEventListener("click", function () { navigator.clipboard && navigator.clipboard.writeText($("new-key-value").textContent); var b = this; b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy the key"; }, 1500); });
     async function load() {
       try {
         me = await call("GET", "india/me", null, true);
@@ -122,6 +122,7 @@
         usage.keys.forEach(function (k) {
           var part = document.createElement("div"), share = Math.min(100, Math.round(100 * k.modelRequestsToday / Math.max(k.modelQuota, 1)));
           var groups = Object.keys(k.month).sort(function (a, b) { return k.month[b] - k.month[a]; });
+          part.className = "usage-key";
           part.innerHTML = "<h3></h3><p class=\"note\"></p><div class=\"meter\"><span></span></div><p class=\"note\"></p>";
           part.querySelector("h3").textContent = k.name;
           part.querySelectorAll(".note")[0].textContent = "Model requests today: " + k.modelRequestsToday + " of " + k.modelQuota + ".";
