@@ -31,6 +31,22 @@ func TestToolPagesPointAtRealEndpoints(t *testing.T) {
 			t.Errorf("tool %s page lacks its heading", tl.Slug)
 		}
 	}
+	// The list at /tools shows each of them once, in one group.
+	listed := map[string]int{}
+	for _, group := range toolGroups {
+		for _, slug := range group.Slugs {
+			listed[slug]++
+			if _, ok := toolBySlug(slug); !ok {
+				t.Errorf("group %s lists %s, which is not a tool", group.Title, slug)
+			}
+		}
+	}
+	index := string(expectStatus(t, "/tools", http.StatusOK).body)
+	for _, tl := range tools {
+		if listed[tl.Slug] != 1 || strings.Count(index, `href="/tools/`+tl.Slug+`"`) != 1 {
+			t.Errorf("tool %s is in %d groups of /tools", tl.Slug, listed[tl.Slug])
+		}
+	}
 	if len(tools) < 30 {
 		t.Errorf("%d tools", len(tools))
 	}

@@ -14,11 +14,11 @@
     (data.data || []).forEach(function (c) {
       var figure = document.createElement("figure"), link = document.createElement("a"), img = document.createElement("img"), caption = document.createElement("figcaption");
       link.href = "/logos/" + (c.exchange === "NSE" ? encodeURIComponent(c.ticker) : c.id);
-      img.src = c.logo.svg; img.alt = c.company + " logo"; img.width = 48; img.height = 48; img.loading = "lazy";
+      img.src = c.logo.svg; img.alt = c.company + " logo"; img.width = 80; img.height = 80; img.loading = "lazy";
       caption.textContent = c.ticker;
       link.appendChild(img); figure.appendChild(link); figure.appendChild(caption); wall.appendChild(figure);
     });
-    if (!wall.children.length) { var none = document.createElement("p"); none.className = "note"; none.textContent = "No listed company matches."; out.appendChild(none); }
-    out.appendChild(wall);
+    if (!wall.children.length) { var none = document.createElement("p"); none.className = "status"; none.textContent = "No listed company matches."; out.appendChild(none); }
+    if (wall.children.length) { wall.style.marginTop = "var(--space-lg)"; out.appendChild(wall); }
   });
 })();
