@@ -560,7 +560,7 @@ use. Decisions are in section 12 (2026-10-14). Built in this repository:
 |---|---|
 | Licence: code AGPL-3.0; examples, guides' code, skill and plugin MIT-0; data keeps its sources' licences | Live |
 | SECURITY.md, `/.well-known/security.txt` (GitHub private reporting, me@dharun.dev, dharun.dak@gmail.com), CONTRIBUTING.md (issues only, no pull requests), issue forms | Live |
-| Site split into pages, minimal design (redesigned 2026-10-25, see decisions): short landing page, `/docs` directory, one page per API with real sample responses and curl / JavaScript / Python, `/ai`, `/guides`, `/privacy`, `/security`, `/about` | Live |
+| Site split into pages (redesigned 2026-10-25 and 2026-12-24, see decisions): short landing page, `/docs` directory, one page per API with real sample responses and curl / JavaScript / Python, `/ai`, `/guides`, `/privacy`, `/security`, `/about` | Live |
 | Name "India API by dharun.dev" in titles, OpenAPI, MCP (`india-api`, was `india-data`) | Live |
 | JSON-LD, share images from our own `/v1/og-image`, sitemap with dates, a Markdown copy of every page, short `llms.txt` plus `llms-full.txt`, robots.txt content signals | Live |
 | Guides, first set of eight (pincode autofill, IFSC, GSTIN and PAN, working days, logos, amount in words, UPI QR, redaction before an LLM); every request in them tested | Live |
@@ -878,3 +878,4 @@ Live since 2026-10-14 (set up from the private homelab repository). Steps:
 | 2026-11-11 | Accounts log in and sign up only with a code mailed by Amazon SES from `no-reply@api.dharun.dev`; no passwords; Google and GitHub logins move to a later part. Replaces "any SMTP service" and the password and OAuth logins of the same day |
 | 2026-11-11 | Part 3: the site gives tool page visitors a short-lived token with a small daily allowance for model tools; company logo pages are built now. Replaces "documentation-only website" (2026-10-13) |
 | 2026-11-11 | Part 4: all the money calculators, income tax included, with a yearly review of the rules |
+| 2026-12-24 | Full redesign of every page, "Scripts", picked by Dharun from six working demos: a home page that sets a rupee amount in huge Tamil, Hindi and English type, one flat colour field per page (pink, citron, ink) and ink on white below it; Anek and Red Hat Mono from the binary (OFL). Replaces the cobalt design of 2026-10-25 |

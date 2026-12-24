@@ -10,7 +10,7 @@ OCR, PDF, image and speech tools, money calculators, Census 2011, STD codes, a s
 same service serves the website (with try-it panels, a playground, tool pages and demos),
 the guides and the files for AI agents. Light endpoints need no key and are limited per IP;
 a free API key (accounts on PocketBase, `cmd/accounts`) raises the limits, and the model
-endpoints will need one after a notice period. Code AGPL-3.0-only; examples, guides' code,
+endpoints have needed one since 2026-12-15. Code AGPL-3.0-only; examples, guides' code,
 skill and plugin MIT-0.
 
 `ROADMAP.md` tracks what is implemented, what is planned and what was rejected, with the
@@ -196,12 +196,19 @@ keep the version first. It also lists every dataset with the copy in use.
 `catalog.go` describes every endpoint once, and each group names its `Category` (one of
 `siteCategories` in `site.go`). Everything people and agents read is generated from it:
 
-- The website (`site.go`, `site_layout.go`, `site_pages.go`): a short landing page, `/docs`,
+- The website (`site.go`, `site_layout.go`, `site_home.go`, `site_docs.go`, `site_text.go`): the home page, `/docs`,
   one page per group with a real sample response (`samples.go` runs the `Example` through
   the router in memory; endpoints marked `Live` are never run), `/ai`, `/guides`, and
   `/privacy`, `/security`, `/about`, which are written once as Markdown in `templates/`
-  and rendered. Cool paper, code on graphite, one cobalt accent; the three fonts are
-  served from the binary (`webfonts.go`, `internal/api/webfonts/` with `SHA256SUMS`).
+  and rendered. The design is "Scripts" (Dharun, 2026-12-24): one dark ink on white, each
+  page opening on one flat field with a very large title (`page.Field`: pink for the home
+  page and things to try, citron for reading, ink for AI), square corners and 2 px frames,
+  no shadows or cards. The type is Anek (Ek Type), one family across the Indian scripts,
+  with Red Hat Mono for code, served from the binary (`webfonts.go`, `internal/api/webfonts/`
+  with `SHA256SUMS`). `site_layout.go` holds the tokens and shared parts; the styles for one
+  kind of page sit beside its template. The home page sets a rupee amount in Tamil, Hindi
+  and English (`assets/home.js`); its two poster fonts are cut to the glyphs of the number
+  words, so a new word in `internal/words` means cutting them again (a test says so).
   The home page's film (`film.go`, `internal/api/film/`) is served from the binary too, in
   byte ranges; its source is a separate project on Dharun's machine (`Desktop\india-api-film`).
   The one thing loaded from another host is the self-hosted Umami page counter
