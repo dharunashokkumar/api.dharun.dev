@@ -456,6 +456,7 @@ but not all. Check each line:
 | What | Where | How |
 |---|---|---|
 | API pages, `/docs`, sitemap, `llms.txt`, `llms-full.txt`, OpenAPI, `/v1` index, Markdown pages | `catalog.go` | Generated; just keep the catalog right |
+| Search title and description of the API's page | `seo.go` | By hand, for every API: what people search for, only claims that are true; `TestSEOTexts` checks that it exists and its length |
 | Agent Skill, Claude Code plugin (README, version), MCP Registry `server.json` | `skill.go`, `templates/` | `go test ./internal/api -run TestGeneratedFilesAreCurrent -update`, commit the files |
 | MCP tool, its test arguments, the server `instructions`, open-world or changing hints | `mcp.go`, the API's file | By hand. Removing an API removes its tool and `mcpTestCalls` entry |
 | Skill `description` and `skillDescription`, MCP `registryDescription` | `skill.go`, `site_meta.go` | By hand when a headline API comes or goes (limits: 1024 and 100 characters) |
