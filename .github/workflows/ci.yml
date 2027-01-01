@@ -80,7 +80,10 @@ jobs:
         run: go test -race ./internal/...
 
   release:
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: whisper-cli, llama-server and onnx-run are compiled here and need
+    # a C library no newer than the server's (Debian 13, glibc 2.41). Built on Ubuntu 26.04
+    # they do not start there. install-test.sh checks it.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
       version: ${{ steps.version.outputs.version }}

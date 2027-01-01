@@ -59,6 +59,10 @@ bash tools/smoke-test.sh dist/dharun-api-linux-amd64.tar.gz   # route checks: to
 bash tools/install-test.sh dist            # needs Docker: installs on a fresh Debian 13 with systemd
 ```
 
+The `release` job builds on `ubuntu-24.04`, not `ubuntu-latest`: what it compiles (whisper,
+llama.cpp, onnx-run) must start with the server's C library (Debian 13), and a build on a
+newer Ubuntu does not. `install-test.sh` checks this.
+
 Workflow actions are pinned to a commit SHA with the version in a comment (Dependabot
 updates both); pin any new one the same way. `codeql.yml` scans Go, the workflows and the
 Python tools. Code that parses caller text has a Go fuzz test (`fuzz_test.go`); `go test`

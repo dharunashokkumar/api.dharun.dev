@@ -87,6 +87,16 @@ if run 'systemd-run --quiet --wait --pipe -p User=dharun-api -p ProtectSystem=st
 fi
 echo "ok   release is read-only to the service"
 
+# The bundled programs and libraries start with this system's C library. One built on a
+# newer system than the server's stops at once, which the API can only report as a file it
+# could not read (speech to text and the LLM, November and December 2026).
+newer="$(run 'find /opt/dharun-api/current/ -type f \( -perm -u+x -o -name "*.so*" \) -exec ldd {} + 2>&1 | grep "version .* not found" | sort -u || true')"
+[ -z "$newer" ] || fail "bundled programs need a newer system than Debian 13: $newer"
+for program in whisper/whisper-cli llama/llama-server onnx-run; do
+  run "test -x /opt/dharun-api/current/$program" || fail "the bundle has no $program"
+done
+echo "ok   bundled programs match the system's C library"
+
 # An image is rendered: resvg runs inside the sandbox.
 run 'curl -fsS -o /tmp/og.png "http://127.0.0.1:8080/v1/og-image?title=Install%20test" && head -c 8 /tmp/og.png | grep -q PNG' || fail "PNG rendering does not work in the service"
 echo "ok   renders PNG"

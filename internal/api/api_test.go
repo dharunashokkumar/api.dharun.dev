@@ -15,6 +15,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/dharunashokkumar/api.dharun.dev/internal/dataset"
 )
@@ -183,6 +184,11 @@ func noRenderer(e endpoint, got result) bool {
 }
 
 func TestEveryDocumentedExampleWorks(t *testing.T) {
+	// Some examples are about today. The fixtures hold the exchange's holidays of 2026 only,
+	// so the clock stands still on a day they cover and a new year does not fail the test.
+	datesClock = func() time.Time { return time.Date(2026, 11, 12, 11, 0, 0, 0, indiaTime) }
+	defer func() { datesClock = time.Now }()
+
 	documented := map[string]bool{}
 	for _, group := range catalog {
 		for _, e := range group.Endpoints {

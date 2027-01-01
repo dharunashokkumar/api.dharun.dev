@@ -438,7 +438,7 @@ type marketStatusView struct {
 }
 
 func (s *Server) handleMarketStatus(w http.ResponseWriter, r *http.Request) {
-	at := time.Now()
+	at := datesClock()
 	if raw := r.URL.Query().Get("at"); raw != "" {
 		parsed, err := time.Parse(time.RFC3339, raw)
 		if err != nil {

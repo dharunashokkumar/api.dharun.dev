@@ -8,18 +8,24 @@ description: >-
 runs:
   using: composite
   steps:
+    # Packages and compiled programs belong to one Ubuntu release: what a newer one built
+    # does not start on an older one, so each keeps its own cache.
+    - id: image
+      shell: bash
+      run: echo "os=$ImageOS" >> "$GITHUB_OUTPUT"
+
     - name: Restore the Debian packages
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/apt-archives
         # Raise the number when the package list below changes.
-        key: apt-${{ runner.os }}-2
+        key: apt-${{ steps.image.outputs.os }}-2
 
     - name: Restore the downloaded and built tools
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/ci-tools
-        key: tools-${{ runner.os }}-${{ hashFiles('tools/fetch-tools.sh') }}
+        key: tools-${{ steps.image.outputs.os }}-${{ hashFiles('tools/fetch-tools.sh') }}
 
     - name: Install
       shell: bash

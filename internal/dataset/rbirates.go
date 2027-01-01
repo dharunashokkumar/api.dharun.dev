@@ -1,9 +1,10 @@
 package dataset
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
-	"html"
+	"fmt"
 	"os"
 	"regexp"
 	"sort"
@@ -65,92 +66,99 @@ func buildRBIRates(b *Builder) error {
 }
 
 var (
-	rbiTags     = regexp.MustCompile(`(?s)<[^>]+>`)
-	rbiPair     = regexp.MustCompile(`^(.+?)\s*:\s*(.+)$`)
-	rbiAsAt     = regexp.MustCompile(`(?i)as at[^A-Za-z]*\d+\.\d+\s*[ap]m of\s*([A-Z][a-z]+ \d{1,2}, \d{4})`)
-	rbiNumber   = regexp.MustCompile(`-?\d+(?:\.\d+)?`)
-	rbiSections = []struct{ heading, kind string }{
-		{"Policy Rates", "policy"}, {"Reserve Ratios", "ratio"}, {"Exchange Rates", "fx"}, {"Lending / Deposit Rates", "lending"},
-		{"Money Market", "money"}, {"Government Securities Market", "bond"}, {"Capital Market", "stop"},
+	rbiNumber = regexp.MustCompile(`-?\d+(?:\.\d+)?`)
+	rbiDate   = regexp.MustCompile(`[A-Z][a-z]+ \d{1,2}, \d{4}`)
+	// The page spells out the two facilities' short names since January 2027; the names
+	// stay as they were, so each figure keeps one history.
+	rbiNames = strings.NewReplacer(" (SDF)", "", " (MSF)", "")
+	// rbiKinds sorts the box's tabs, and the groups inside Market Trends, by their heading
+	// without spaces. Anything else, the Capital Market's share indices included, is left out.
+	rbiKinds = map[string]string{
+		"PolicyRates": "policy", "ReserveRatios": "ratio", "ExchangeRates": "fx", "Lending/DepositRates": "lending",
+		"MoneyMarket": "money", "GovernmentSecuritiesMarket": "bond",
 	}
 )
 
-// ParseRBIRates reads the box from the home page. today is the date given to figures
-// whose own date the page does not state.
+// rbiGroup is a tab of the box, or a group of figures inside one.
+type rbiGroup struct {
+	Label string `json:"label"`
+	Stamp struct {
+		LastUpdated string `json:"lastUpdated"` // "1.00pm of January 1, 2027"
+	} `json:"stamp"`
+	Notes []string `json:"notes"` // "# as on January 1, 2027": the date of the figures so marked
+	Rows  []struct {
+		Label string `json:"label"`
+		Value string `json:"value"`
+		Mark  string `json:"mark"`
+	} `json:"rows"`
+	Groups []rbiGroup `json:"groups"`
+}
+
+// ParseRBIRates reads the box from the home page, which carries its figures as JSON for
+// the page's own scripts (since January 2027; the HTML shows only the first tab). today
+// is the date given to figures whose own date the page does not state.
 func ParseRBIRates(page []byte, today string) ([]RBIRate, error) {
-	text := string(page)
-	start := strings.Index(text, "Policy Repo Rate")
-	if start < 0 {
-		return nil, errors.New("the page has no Policy Repo Rate")
+	_, rest, found := bytes.Cut(page, []byte(`"widget":"current_rates","data":`))
+	if !found {
+		return nil, errors.New("the page has no current rates box: it may have changed")
 	}
-	text = text[max(0, start-2000):min(len(text), start+20000)]
-	text = rbiTags.ReplaceAllString(text, "|")
-	text = strings.ReplaceAll(html.UnescapeString(text), " ", " ")
-	var tokens []string
-	for _, t := range strings.Split(text, "|") {
-		t = strings.Join(strings.Fields(t), " ")
-		if t != "" {
-			tokens = append(tokens, t)
-		}
+	var box struct {
+		Tabs []rbiGroup `json:"tabs"`
 	}
-	// Join "Label" "|:" "value" into "Label : value".
-	var lines []string
-	for i := 0; i < len(tokens); i++ {
-		t := tokens[i]
-		if i+1 < len(tokens) && strings.HasPrefix(tokens[i+1], ":") {
-			t += " " + tokens[i+1]
-			i++
-		}
-		lines = append(lines, t)
+	// The decoder stops at the end of the box; the rest of the page follows it.
+	if err := json.NewDecoder(bytes.NewReader(rest)).Decode(&box); err != nil {
+		return nil, fmt.Errorf("the current rates box cannot be read: %w", err)
 	}
-	kind := ""
 	var out []RBIRate
-	// Figures carry a mark (none, * or #) saying which "as at" note dates them.
-	pending := map[string][]int{}
-	assign := func(mark, date string) {
-		if d, err := time.Parse("January 2, 2006", date); err == nil {
-			for _, i := range pending[mark] {
-				out[i].Date = d.Format(time.DateOnly)
-			}
+	for _, tab := range box.Tabs {
+		for _, group := range append([]rbiGroup{tab}, tab.Groups...) {
+			out = append(out, group.rates(today)...)
 		}
-		delete(pending, mark)
 	}
-	for i, line := range lines {
-		for _, s := range rbiSections {
-			if strings.EqualFold(strings.Join(strings.Fields(line), " "), s.heading) {
-				kind = s.kind
+	if len(out) < 8 {
+		return nil, errors.New("the rates box has fewer figures than usual: the page may have changed")
+	}
+	return out, nil
+}
+
+func (g rbiGroup) rates(today string) []RBIRate {
+	kind := rbiKinds[strings.Join(strings.Fields(g.Label), "")]
+	if kind == "" {
+		return nil
+	}
+	// Figures carry a mark (none, * or #) saying which note dates them.
+	dates := map[string]string{}
+	note := func(mark, text string) {
+		if d, err := time.Parse("January 2, 2006", rbiDate.FindString(text)); err == nil {
+			dates[mark] = d.Format(time.DateOnly)
+		}
+	}
+	note("", g.Stamp.LastUpdated)
+	for _, text := range g.Notes {
+		text = strings.TrimSpace(text)
+		mark := ""
+		if strings.HasPrefix(text, "*") || strings.HasPrefix(text, "#") {
+			mark = text[:1]
+		}
+		note(mark, text)
+	}
+	var out []RBIRate
+	for _, row := range g.Rows {
+		label, value, mark := strings.TrimSpace(row.Label), strings.TrimSpace(row.Value), strings.TrimSpace(row.Mark)
+		for _, m := range []string{"*", "#"} {
+			if mark == "" && (strings.HasSuffix(label, m) || strings.HasSuffix(value, m)) {
+				mark = m
 			}
 		}
-		if kind == "stop" {
-			break
-		}
-		if m := rbiAsAt.FindStringSubmatch(line); m != nil { // "(As at 1.00pm of November 11, 2026)"
-			mark := ""
-			if strings.HasPrefix(line, "*") {
-				mark = "*"
-			}
-			assign(mark, m[1])
-			continue
-		}
-		if strings.EqualFold(line, "as on") && i+1 < len(lines) { // "#", "as on", "November 09, 2026"
-			mark := ""
-			if i > 0 && (lines[i-1] == "*" || lines[i-1] == "#") {
-				mark = lines[i-1]
-			}
-			assign(mark, lines[i+1])
-			continue
-		}
-		m := rbiPair.FindStringSubmatch(line)
-		if m == nil || kind == "" {
-			continue
-		}
-		name := strings.TrimSpace(strings.TrimSuffix(m[1], "*"))
-		rawValue := strings.TrimSpace(m[2])
-		value := strings.TrimSpace(strings.TrimRight(rawValue, " *#"))
-		if value == "" || value == "-%" || value == "-" {
+		name := rbiNames.Replace(strings.Join(strings.Fields(strings.TrimRight(label, " *#")), " "))
+		value = strings.TrimRight(value, " *#")
+		if name == "" || value == "" || value == "-%" || value == "-" {
 			continue
 		}
 		r := RBIRate{Date: today, Kind: kind, Name: name, Value: value}
+		if date := dates[mark]; date != "" {
+			r.Date = date
+		}
 		if strings.Contains(name, "T-bill") {
 			r.Kind = "tbill" // the cut-off yield at the last auction: undated on the page
 		}
@@ -160,21 +168,8 @@ func ParseRBIRates(page []byte, today string) ([]RBIRate, error) {
 			}
 		}
 		out = append(out, r)
-		if r.Kind == "fx" || r.Kind == "money" || r.Kind == "bond" {
-			mark := ""
-			switch {
-			case strings.HasSuffix(rawValue, "#") || strings.HasSuffix(m[1], "#"):
-				mark = "#"
-			case strings.HasSuffix(rawValue, "*") || strings.HasSuffix(m[1], "*"):
-				mark = "*"
-			}
-			pending[mark] = append(pending[mark], len(out)-1)
-		}
 	}
-	if len(out) < 8 {
-		return nil, errors.New("the rates box has fewer figures than usual: the page may have changed")
-	}
-	return out, nil
+	return out
 }
 
 func importRBIRates(im *Importer) (Source, error) {
