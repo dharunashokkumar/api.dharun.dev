@@ -4,7 +4,7 @@ India API is built to know as little about you as possible.
 
 ## What is logged
 
-One line per request: the time, the method, the path with its query, the status, how long it took, the browser or program name (user agent), the referring page, and roughly where the request came from: country, state or region, city with that city's coordinates, and the network (internet provider) the address belongs to. The place is looked up from your IP address in DB-IP's free database on this server, before the address is dropped; it is the city of the address range, often not where you are. This is used to find faults and abuse and to see where the API is used. Logs are deleted on a rolling basis.
+One line per request: the time, the method, the path with its query, the status, how long it took, the browser or program name (user agent), the referring page, and roughly where the request came from: country, state or region, city with that city's coordinates, and the network (internet provider) the address belongs to. The place is looked up from your IP address in DB-IP's free database on this server, before the address is dropped; it is the city of the address range, often not where you are. This is used to find faults and abuse, and to see where the API is used and how that changes over the years. These lines are kept for up to 10 years, then deleted.
 
 Each line also gets three labels that say how the request arrived, worked out from that same line and nothing else: the kind of client (a person's browser, a program, an AI assistant, a crawler, another bot), who sent it or led to it (for example claude, chatgpt, googlebot or curl), and which of this site's links it followed. They come from the user agent, the referring site, the name an MCP client gives itself, and two optional query parameters, `utm_source` and `utm_medium`, which the example addresses on this site carry and which AI agents are asked to fill in with their own name. No endpoint reads them. Counts of requests by these labels are kept, with only names from a fixed list; anything else is counted as "other". For the endpoints listed below, only names from that list are logged.
 
@@ -25,7 +25,7 @@ An account is optional: most endpoints need none. If you make one, it holds your
 
 There are no passwords: you log in with a six-digit code mailed to you, which works once for 10 minutes. Asking for a code runs a short proof-of-work check in your browser (it works out a small sum, nothing is loaded from another site), and the number of new accounts per IP address and of codes per email address each day are counted in memory, by keyed hashes. Throwaway email domains are refused.
 
-Delete your account on the account page: the account, its keys and their usage counts go at once.
+Delete your account on the account page: the account, its keys and their usage counts go at once. Log lines already written for endpoints that need a key keep the key's id (never your email address) until they are deleted with the rest of the log.
 
 ## Cookies and page counts
 

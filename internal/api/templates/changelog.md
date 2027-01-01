@@ -2,6 +2,10 @@
 
 What changed for the people and programs calling India API, newest first. The code's full history is in the [repository]({{.Repo}}/commits/main).
 
+## January 2027
+
+- **1 January 2027: request log lines are kept for up to 10 years,** to see how use of the API changes over time. What a line holds is the same as before: never an IP address, and never the values sent to the private endpoints. See [privacy]({{.Origin}}/privacy).
+
 ## December 2026
 
 - **24 December 2026: a new design for this site.** Every page has a new layout and new type. The addresses, the API and its answers stay as they were.
