@@ -85,6 +85,9 @@ const cssPage = `
 .key--danger { border-color: var(--color-error); color: var(--color-error); }
 .key--danger:hover { background: var(--color-error); color: #fff; }
 .key:disabled, .copy:disabled { opacity: 0.55; cursor: not-allowed; }
+.key[aria-busy=true] { opacity: 1; cursor: progress; }
+.key[aria-busy=true]::before { content: ""; width: 1em; height: 1em; margin-right: 10px; border: 2px solid; border-right-color: transparent; border-radius: 50%; animation: key-busy 0.8s linear infinite; }
+@keyframes key-busy { to { transform: rotate(1turn); } }
 .actions, .row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
 
 /* code: ink on white in an ink frame; answers on the tint */

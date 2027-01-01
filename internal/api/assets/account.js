@@ -28,6 +28,12 @@
   }
   function form(el) { var out = {}; new FormData(el).forEach(function (v, k) { out[k] = v; }); return out; }
   function busy(el, on) { el.querySelectorAll("button").forEach(function (b) { b.disabled = on; }); }
+  // Shows on the button itself that its request is running; returns what puts the button back.
+  function working(button, text) {
+    var before = button.textContent;
+    button.disabled = true; button.setAttribute("aria-busy", "true"); button.textContent = text;
+    return function () { button.disabled = false; button.removeAttribute("aria-busy"); button.textContent = before; };
+  }
 
   if (view === "code") {
     if (token()) { location.href = "/account"; return; }
@@ -80,11 +86,14 @@
           button.type = "button"; button.className = "key key--small" + (pair[1] === "revoke" ? " key--danger" : ""); button.textContent = pair[0];
           button.addEventListener("click", async function () {
             if (pair[1] === "revoke" && !confirm("Revoke " + key.name + "? Programs using it stop working within a minute.")) return;
+            var done = working(button, pair[1] === "revoke" ? "Revoking…" : "Rotating…");
+            busy(actions, true);
             try {
               var answer = await call("POST", "india/keys/" + key.id + "/" + pair[1], null, true);
               if (answer.key) showKey(answer.key);
-              load();
+              await load(); // draws the list again, with new buttons
             } catch (e) { say("account-status", e.message, "error"); }
+            done(); busy(actions, false);
           });
           actions.appendChild(button);
         });
@@ -135,24 +144,29 @@
     }
     $("key-form").addEventListener("submit", async function (event) {
       event.preventDefault();
+      var done = working(event.target.querySelector("button[type=submit]"), "Making your key…");
       try {
         var answer = await call("POST", "india/keys", { name: form(event.target).name }, true);
         showKey(answer.key); event.target.reset(); load();
       } catch (e) { say("account-status", e.message, "error"); }
+      done();
     });
     $("logout").addEventListener("click", function () { setToken(""); location.href = "/login"; });
     $("logout-all").addEventListener("click", async function () {
+      working(this, "Logging out…"); // until the login page opens
       try { await call("POST", "india/logout-all", null, true); } catch (e) {}
       setToken(""); location.href = "/login";
     });
     $("delete-form").addEventListener("submit", async function (event) {
       event.preventDefault();
+      var done = working(event.target.querySelector("button[type=submit]"), "Deleting…");
       try {
         await call("POST", "india/delete-account", form(event.target), true);
         setToken("");
         try { localStorage.removeItem("india-api-key"); } catch (e) {}
         root.innerHTML = '<p class="status good">Your account, keys and usage counts are deleted.</p>';
       } catch (e) { say("account-status", e.message, "error"); }
+      done();
     });
     load();
   }
