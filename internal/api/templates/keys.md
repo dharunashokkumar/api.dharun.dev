@@ -43,5 +43,5 @@ The free tool pages on this site (such as [image to text]({{.Origin}}/tools/imag
 
 ## What we keep
 
-An account holds your email address, the hashes of your keys (never the keys), when they were made, and how many requests each key made per day and API group. The log line of a request to a model endpoint holds the key's id, so abuse can be traced and stopped; other requests log nothing about keys. Deleting your account on the account page removes all of it at once. See [privacy]({{.Origin}}/privacy).
+An account holds your email address, the hashes of your keys (never the keys), when they were made, and how many requests each key made per day and API group. The log line of a request to a model endpoint holds the key's id, so abuse can be traced and stopped; other requests log nothing about keys. Deleting your account on the account page removes the account, its keys and their counts at once; log lines already written keep the key's id, never your email address. See [privacy]({{.Origin}}/privacy).
 {{end}}

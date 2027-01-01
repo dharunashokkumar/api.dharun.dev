@@ -879,3 +879,4 @@ Live since 2026-10-14 (set up from the private homelab repository). Steps:
 | 2026-11-11 | Part 3: the site gives tool page visitors a short-lived token with a small daily allowance for model tools; company logo pages are built now. Replaces "documentation-only website" (2026-10-13) |
 | 2026-11-11 | Part 4: all the money calculators, income tax included, with a yearly review of the rules |
 | 2026-12-24 | Full redesign of every page, "Scripts", picked by Dharun from six working demos: a home page that sets a rupee amount in huge Tamil, Hindi and English type, one flat colour field per page (pink, citron, ink) and ink on white below it; Anek and Red Hat Mono from the binary (OFL). Replaces the cobalt design of 2026-10-25 |
+| 2027-01-01 | The API's own request log lines and metrics are kept for 10 years (were 30 and 90 days), to see how use changes over time. What a line holds is unchanged; `/privacy`, `/keys` and the changelog say so |
