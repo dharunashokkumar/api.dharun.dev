@@ -334,7 +334,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "sum by (route) (rate(api_http_requests_total{job=\"dharun-api\",route!~\"health|preflight\"}[5m]))",
+     "expr": "sum by (route) (rate(api_http_requests_total{job=\"dharun-api\",route!~\"health|preflight\"}[$__rate_interval]))",
      "legendFormat": "{{route}}",
      "datasource": {
       "type": "prometheus",
@@ -380,7 +380,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "sum by (status) (rate(api_http_requests_total{job=\"dharun-api\",route!~\"health|preflight\"}[5m]))",
+     "expr": "sum by (status) (rate(api_http_requests_total{job=\"dharun-api\",route!~\"health|preflight\"}[$__rate_interval]))",
      "legendFormat": "{{status}}",
      "datasource": {
       "type": "prometheus",
@@ -426,7 +426,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "histogram_quantile(0.95, sum by (le, route) (rate(api_http_request_duration_seconds_bucket{job=\"dharun-api\",route!~\"health|preflight\"}[5m])))",
+     "expr": "histogram_quantile(0.95, sum by (le, route) (rate(api_http_request_duration_seconds_bucket{job=\"dharun-api\",route!~\"health|preflight\"}[$__rate_interval])))",
      "legendFormat": "{{route}}",
      "datasource": {
       "type": "prometheus",
@@ -472,7 +472,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "sum by (format, result) (rate(api_logo_requests_total{job=\"dharun-api\"}[5m]))",
+     "expr": "sum by (format, result) (rate(api_logo_requests_total{job=\"dharun-api\"}[$__rate_interval]))",
      "legendFormat": "{{format}} {{result}}",
      "datasource": {
       "type": "prometheus",
@@ -573,7 +573,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "rate(api_rate_limited_total{job=\"dharun-api\"}[5m])",
+     "expr": "rate(api_rate_limited_total{job=\"dharun-api\"}[$__rate_interval])",
      "legendFormat": "rejected",
      "datasource": {
       "type": "prometheus",
@@ -1555,7 +1555,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "topk(8, sum by (country) (rate(api_requests_by_country_total{job=\"dharun-api\"}[5m])))",
+     "expr": "topk(8, sum by (country) (rate(api_requests_by_country_total{job=\"dharun-api\"}[$__rate_interval])))",
      "legendFormat": "{{country}}",
      "datasource": {
       "type": "prometheus",
@@ -1967,7 +1967,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "sum by (kind) (rate(api_requests_by_origin_total{job=\"dharun-api\"}[5m]))",
+     "expr": "sum by (kind) (rate(api_requests_by_origin_total{job=\"dharun-api\"}[$__rate_interval]))",
      "legendFormat": "{{kind}}",
      "datasource": {
       "type": "prometheus",
