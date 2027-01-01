@@ -110,7 +110,7 @@ func TestLogosFallThrough(t *testing.T) {
 	if !bytes.Equal(expectStatus(t, "/v1/logos/CRYPTO:BTCUSD", http.StatusOK).body, expectStatus(t, "/v1/logos/BTC", http.StatusOK).body) {
 		t.Error("CRYPTO:BTCUSD differs from BTC")
 	}
-	for _, path := range []string{"/v1/logos/CRYPTO:AAPL?fallback=none", "/v1/logos/CRYPTO:BTCEUR?fallback=none", "/v1/logos/MOON:BTCUSD?fallback=none"} {
+	for _, path := range []string{"/v1/logos/CRYPTO:AAPL?fallback=none", "/v1/logos/CRYPTO:BTCXYZ?fallback=none", "/v1/logos/MOON:BTCUSD?fallback=none"} {
 		expectStatus(t, path, http.StatusNotFound)
 	}
 }

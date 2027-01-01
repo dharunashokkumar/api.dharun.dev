@@ -40,328 +40,332 @@
     "date": "2026-12-24"
   },
   "/docs/address": {
-    "hash": "19b7ac863387ec56",
-    "date": "2026-11-12"
+    "hash": "9a688c7af5f28893",
+    "date": "2027-01-02"
   },
   "/docs/air-quality": {
-    "hash": "8eb624cf5f690ac9",
-    "date": "2026-11-12"
+    "hash": "864fad065646a43e",
+    "date": "2027-01-02"
   },
   "/docs/airports": {
-    "hash": "a18ea511042b5796",
-    "date": "2026-11-12"
+    "hash": "e4b9c574d2bbd68a",
+    "date": "2027-01-02"
   },
   "/docs/badges": {
-    "hash": "ea34379eeb3caa97",
-    "date": "2026-12-14"
+    "hash": "abbed829828ed861",
+    "date": "2027-01-02"
   },
   "/docs/batch": {
-    "hash": "6a60a2c29edd76c1",
-    "date": "2026-11-12"
+    "hash": "88475d7d0de6a036",
+    "date": "2027-01-02"
   },
   "/docs/bin": {
-    "hash": "626882d51cdc7ccf",
-    "date": "2026-11-12"
+    "hash": "6583d3eb0524c1ab",
+    "date": "2027-01-02"
   },
   "/docs/bullion": {
-    "hash": "f7bdade7fd07ca6f",
-    "date": "2026-11-12"
+    "hash": "dab390fb0860e15a",
+    "date": "2027-01-02"
   },
   "/docs/calculators": {
-    "hash": "4b1edc75e9d952e2",
-    "date": "2026-11-12"
+    "hash": "dcf7e922af1c9d91",
+    "date": "2027-01-02"
   },
   "/docs/census": {
-    "hash": "6c9775d730102e91",
-    "date": "2026-11-12"
+    "hash": "7a2a3569f6d6df65",
+    "date": "2027-01-02"
   },
   "/docs/classics": {
-    "hash": "285cda5d07d2e378",
-    "date": "2026-11-12"
+    "hash": "987ec1ccd7d14963",
+    "date": "2027-01-02"
   },
   "/docs/codes": {
-    "hash": "17c40a6f895cf4ec",
-    "date": "2026-11-12"
+    "hash": "903435ff5f18155f",
+    "date": "2027-01-02"
   },
   "/docs/colors": {
-    "hash": "4198827eb335b368",
-    "date": "2026-11-12"
+    "hash": "c42c83e17b802761",
+    "date": "2027-01-02"
   },
   "/docs/constituency": {
-    "hash": "7208ebcf9cc9dedb",
-    "date": "2026-11-12"
+    "hash": "241a91e518de8895",
+    "date": "2027-01-02"
   },
   "/docs/data-tools": {
-    "hash": "8f0b5556fdda6d6d",
-    "date": "2026-11-12"
+    "hash": "547941df586bfe49",
+    "date": "2027-01-02"
   },
   "/docs/dates": {
-    "hash": "11190395278d8edf",
-    "date": "2026-11-12"
+    "hash": "b4f4f6abe52d3054",
+    "date": "2027-01-02"
   },
   "/docs/db": {
-    "hash": "3543ee6ffc309fc4",
-    "date": "2026-12-24"
+    "hash": "7744134bcb1dace8",
+    "date": "2027-01-02"
   },
   "/docs/dev-utils": {
-    "hash": "251ccaad48b07c4b",
-    "date": "2026-11-12"
+    "hash": "24eb4cd1a991deed",
+    "date": "2027-01-02"
   },
   "/docs/dns": {
-    "hash": "9198fef6ea942aba",
-    "date": "2026-11-12"
+    "hash": "85d649005ace95cb",
+    "date": "2027-01-02"
   },
   "/docs/documents": {
-    "hash": "69f8700ed8cb0c56",
-    "date": "2026-12-24"
+    "hash": "45fdc0ce71693489",
+    "date": "2027-01-02"
   },
   "/docs/email": {
-    "hash": "5d85b3c58cdedfa8",
-    "date": "2026-11-12"
+    "hash": "5e8c72da0eb5a6dc",
+    "date": "2027-01-02"
   },
   "/docs/embeddings": {
-    "hash": "21aaec65413d06cd",
-    "date": "2026-11-12"
+    "hash": "10129e5f15677c0d",
+    "date": "2027-01-02"
   },
   "/docs/expiries": {
-    "hash": "3d9b48719a5e4c77",
-    "date": "2026-11-12"
+    "hash": "4fa35d5633b335b8",
+    "date": "2027-01-02"
   },
   "/docs/fake": {
-    "hash": "2fde8523f77916fc",
-    "date": "2026-11-12"
+    "hash": "fc5090efb34260a0",
+    "date": "2027-01-02"
   },
   "/docs/festivals": {
-    "hash": "948370aac4d05b3a",
-    "date": "2026-11-12"
+    "hash": "492fa5dc79f38bad",
+    "date": "2027-01-02"
   },
   "/docs/format": {
-    "hash": "dfd9631fc3e92771",
-    "date": "2026-11-12"
+    "hash": "a856566adaa7223c",
+    "date": "2027-01-02"
   },
   "/docs/helplines": {
-    "hash": "d01257b877bfcb93",
-    "date": "2026-11-12"
+    "hash": "5566662ca4b4c13d",
+    "date": "2027-01-02"
   },
   "/docs/holidays": {
-    "hash": "b7a2ae71d9b50034",
-    "date": "2026-11-12"
+    "hash": "0d63b0fe5ac2d48d",
+    "date": "2027-01-02"
   },
   "/docs/hooks": {
-    "hash": "a86516c42e3e89a3",
-    "date": "2026-12-24"
+    "hash": "7a493a04fb560907",
+    "date": "2027-01-02"
   },
   "/docs/hospitals": {
-    "hash": "4de59e6e9216b7ca",
-    "date": "2026-11-12"
+    "hash": "46f8a6b5c39675a6",
+    "date": "2027-01-02"
   },
   "/docs/hsn": {
-    "hash": "012541b29fd78b75",
-    "date": "2026-11-12"
+    "hash": "1b46ae3e306edb6e",
+    "date": "2027-01-02"
   },
   "/docs/icon": {
-    "hash": "2a11de4a7aba1adc",
-    "date": "2026-11-12"
+    "hash": "8fdf798f41d1b4ef",
+    "date": "2027-01-02"
   },
   "/docs/ifsc": {
-    "hash": "8beb18ce5713fbb1",
-    "date": "2026-11-12"
+    "hash": "24b7b5442816f89f",
+    "date": "2027-01-02"
   },
   "/docs/image-tools": {
-    "hash": "e26337de8e6b2765",
-    "date": "2026-11-12"
+    "hash": "5326004aa603b79e",
+    "date": "2027-01-02"
   },
   "/docs/images": {
-    "hash": "623f6da9481b97f7",
-    "date": "2026-11-12"
+    "hash": "e4fb52079adb1498",
+    "date": "2027-01-02"
   },
   "/docs/indic": {
-    "hash": "c17eebea67f950fc",
-    "date": "2026-11-12"
+    "hash": "0f1a647d3cd8423f",
+    "date": "2027-01-02"
   },
   "/docs/indices": {
-    "hash": "4b5092d2edbf69e8",
-    "date": "2026-11-12"
+    "hash": "a6830daf9921a93a",
+    "date": "2027-01-02"
   },
   "/docs/invoice": {
-    "hash": "46be9582ec1f3a07",
-    "date": "2026-11-12"
+    "hash": "c3a4f4a7813c230b",
+    "date": "2027-01-02"
   },
   "/docs/ip": {
-    "hash": "e89474caea43aca3",
-    "date": "2026-11-12"
+    "hash": "86912a6008e3fc52",
+    "date": "2027-01-02"
   },
   "/docs/ipv6": {
-    "hash": "3539c5984e1bb1ee",
-    "date": "2026-11-12"
+    "hash": "cd68fff08aae8791",
+    "date": "2027-01-02"
   },
   "/docs/kv": {
-    "hash": "cdc21cca4fb25a2c",
-    "date": "2026-12-24"
+    "hash": "34b507231ec32159",
+    "date": "2027-01-02"
   },
   "/docs/law": {
-    "hash": "af2658406daaa113",
-    "date": "2026-11-12"
+    "hash": "5d18430597e09b08",
+    "date": "2027-01-02"
   },
   "/docs/lgd": {
-    "hash": "fd592eb64cbdb4f3",
-    "date": "2026-11-12"
+    "hash": "71cf219c59d97677",
+    "date": "2027-01-02"
   },
   "/docs/llm": {
-    "hash": "528bd4c7bc0d54d8",
-    "date": "2026-11-12"
+    "hash": "1346e8939878cb94",
+    "date": "2027-01-02"
   },
   "/docs/logos": {
-    "hash": "8635049c0e353950",
-    "date": "2026-12-14"
+    "hash": "73c7f264e64323e9",
+    "date": "2027-01-02"
   },
   "/docs/mandi": {
-    "hash": "0f85307a844bd60c",
-    "date": "2026-11-12"
+    "hash": "721b9e0b35c669b8",
+    "date": "2027-01-02"
   },
   "/docs/mcp-tools": {
-    "hash": "d3a8fe2baa2f35b5",
-    "date": "2026-11-12"
+    "hash": "968ca47e9a636572",
+    "date": "2027-01-02"
   },
   "/docs/media": {
-    "hash": "86b9ace92e97c100",
-    "date": "2026-12-24"
+    "hash": "4643461011baddcc",
+    "date": "2027-01-02"
   },
   "/docs/mtr": {
-    "hash": "fedf474e78ef39b4",
-    "date": "2026-11-12"
+    "hash": "fa0e0710c6ebf8a3",
+    "date": "2027-01-02"
+  },
+  "/docs/muhurat": {
+    "hash": "2bae2cfd8e58dde0",
+    "date": "2027-01-02"
   },
   "/docs/mutual-funds": {
-    "hash": "cda54c94c763bc4b",
-    "date": "2026-11-12"
+    "hash": "e9fc3a4545934963",
+    "date": "2027-01-02"
   },
   "/docs/ocr": {
-    "hash": "a95c1f91b66d2ac7",
-    "date": "2026-11-12"
+    "hash": "0c5d89459e280ee1",
+    "date": "2027-01-02"
   },
   "/docs/panchang": {
-    "hash": "6939e8aac6c146b5",
-    "date": "2026-11-12"
+    "hash": "3914573bf351d37a",
+    "date": "2027-01-02"
   },
   "/docs/pdf": {
-    "hash": "59c339508e3d58b9",
-    "date": "2026-11-12"
+    "hash": "83ae16afa49591a1",
+    "date": "2027-01-02"
   },
   "/docs/phone": {
-    "hash": "6f8ca0e280936cd7",
-    "date": "2026-11-12"
+    "hash": "7bdad0788232e17d",
+    "date": "2027-01-02"
   },
   "/docs/pincode": {
-    "hash": "a305e874805ae8c0",
-    "date": "2026-11-12"
+    "hash": "3923ff7c257612dc",
+    "date": "2027-01-02"
   },
   "/docs/probe": {
-    "hash": "a93de3ef33b01f3d",
-    "date": "2026-11-12"
+    "hash": "bf894afaee7bc4fd",
+    "date": "2027-01-02"
   },
   "/docs/propagation": {
-    "hash": "8f651d4802749724",
-    "date": "2026-11-12"
+    "hash": "c658e962a517d8c5",
+    "date": "2027-01-02"
   },
   "/docs/rag": {
-    "hash": "a49842fd715673a7",
-    "date": "2026-12-24"
+    "hash": "55388f2dc881f897",
+    "date": "2027-01-02"
   },
   "/docs/rates": {
-    "hash": "e4c6bb8fc16954ff",
-    "date": "2026-11-12"
+    "hash": "e07ecaf26671d407",
+    "date": "2027-01-02"
   },
   "/docs/regex": {
-    "hash": "1684a255149ec9a0",
-    "date": "2026-11-12"
+    "hash": "7a64f614e1e9c422",
+    "date": "2027-01-02"
   },
   "/docs/rto": {
-    "hash": "1fc3902b854a6347",
-    "date": "2026-11-12"
+    "hash": "ca267a200906028b",
+    "date": "2027-01-02"
   },
   "/docs/satellites": {
-    "hash": "7350b65d143224cf",
-    "date": "2026-11-12"
+    "hash": "ded766506df13cbb",
+    "date": "2027-01-02"
   },
   "/docs/speech": {
-    "hash": "6ef89279e8df0ab1",
-    "date": "2026-11-12"
+    "hash": "415e6c1b2ec09211",
+    "date": "2027-01-02"
   },
   "/docs/states": {
-    "hash": "bbef5eba095dea85",
-    "date": "2026-11-12"
+    "hash": "7fc93cfd0f028e1b",
+    "date": "2027-01-02"
   },
   "/docs/stations": {
-    "hash": "51eeeae47195bc16",
-    "date": "2026-11-12"
+    "hash": "02e2f839025a3d8e",
+    "date": "2027-01-02"
   },
   "/docs/std-codes": {
-    "hash": "4fc0c38e45f30f24",
-    "date": "2026-11-12"
+    "hash": "909a7397148d5218",
+    "date": "2027-01-02"
   },
   "/docs/sun-moon": {
-    "hash": "4019daa3709d026c",
-    "date": "2026-11-12"
+    "hash": "863925dc61859fd0",
+    "date": "2027-01-02"
   },
   "/docs/tamil-font": {
-    "hash": "24a07980fa889354",
-    "date": "2026-11-12"
+    "hash": "ce5cf03ec09c5c97",
+    "date": "2027-01-02"
   },
   "/docs/text": {
-    "hash": "7b56041a8fabe218",
-    "date": "2026-11-12"
+    "hash": "69d67b2c35382610",
+    "date": "2027-01-02"
   },
   "/docs/thirukkural": {
-    "hash": "68d98a926cef2722",
-    "date": "2026-11-12"
+    "hash": "010da49190970c08",
+    "date": "2027-01-02"
   },
   "/docs/tls": {
-    "hash": "47446f5a008a91cf",
-    "date": "2026-11-12"
+    "hash": "b7ac600eabc04901",
+    "date": "2027-01-02"
   },
   "/docs/today": {
-    "hash": "fe2c6163c81823eb",
-    "date": "2026-11-12"
+    "hash": "cc2e14b83abc6978",
+    "date": "2027-01-02"
   },
   "/docs/translate": {
-    "hash": "4ee3683c63aaefe2",
-    "date": "2026-11-12"
+    "hash": "726d8a6f97a01dde",
+    "date": "2027-01-02"
   },
   "/docs/transliterate": {
-    "hash": "3c114032ab44ebdd",
-    "date": "2026-11-12"
+    "hash": "8c5d1aa3736f0153",
+    "date": "2027-01-02"
   },
   "/docs/typst": {
-    "hash": "96b2c696291ee5e3",
-    "date": "2026-11-12"
+    "hash": "21427af290860f44",
+    "date": "2027-01-02"
   },
   "/docs/upi": {
-    "hash": "8a0b9d18ebe20d7b",
-    "date": "2026-11-12"
+    "hash": "d2dfc0b3573e863d",
+    "date": "2027-01-02"
   },
   "/docs/validate": {
-    "hash": "94e42856f723b712",
-    "date": "2026-11-12"
+    "hash": "2f2798d24b19976e",
+    "date": "2027-01-02"
   },
   "/docs/web": {
-    "hash": "1215fc640b6dd5e6",
-    "date": "2026-12-24"
+    "hash": "b970e9e63032691c",
+    "date": "2027-01-02"
   },
   "/docs/whois": {
-    "hash": "7812b132e8593410",
-    "date": "2026-11-12"
+    "hash": "c883c9f2a82006b9",
+    "date": "2027-01-02"
   },
   "/docs/words": {
-    "hash": "ed7bc2508a9bb80a",
-    "date": "2026-11-12"
+    "hash": "0522f5bb0208989f",
+    "date": "2027-01-02"
   },
   "/docs/working-days": {
-    "hash": "851fb17dad9e54dc",
-    "date": "2026-11-12"
+    "hash": "b39e836ba9ea02da",
+    "date": "2027-01-02"
   },
   "/docs/world-logos": {
-    "hash": "a74a18e00b2f1b11",
-    "date": "2026-11-12"
+    "hash": "223b1529728908ad",
+    "date": "2027-01-02"
   },
   "/tools/air-quality": {
     "hash": "0fba57bd478997b8",

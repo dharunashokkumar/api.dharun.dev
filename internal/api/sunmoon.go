@@ -4,8 +4,6 @@ import (
 	"errors"
 	"net/http"
 	"net/url"
-	"strings"
-	"time"
 
 	"github.com/dharunashokkumar/api.dharun.dev/internal/panchang"
 )
@@ -22,24 +20,9 @@ func (s *Server) handleSunMoon(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	raw := strings.ToLower(strings.TrimSpace(r.PathValue("date")))
-	info(r).subject = raw
-	var date time.Time
-	cache := cacheLong
-	if raw == "today" {
-		date = time.Now().In(place.Zone)
-		cache = "public, max-age=600"
-	} else {
-		parsed, err := parseDay(raw)
-		if err != nil {
-			s.badRequest(w, r, err.Error()+", or today.")
-			return
-		}
-		if parsed.Year() < 1900 || parsed.Year() > 2100 {
-			s.badRequest(w, r, "Dates from 1900 to 2100 are supported.")
-			return
-		}
-		date = parsed
+	date, cache, ok := s.almanacDate(w, r, place.Zone, ", or today.")
+	if !ok {
+		return
 	}
 	day, err := panchang.ComputeSunMoon(date, place)
 	if errors.Is(err, panchang.ErrNoSunrise) {

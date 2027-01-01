@@ -71,14 +71,18 @@ func withSetB(groups []apiGroup) []apiGroup {
 		apiGroup{
 			ID: "bullion", Category: "money", Title: "Gold and silver rates",
 			Tagline:   "Today's gold (24K, 22K, 18K...), silver and platinum rates from IBJA, and their history.",
-			Intro:     "The India Bullion and Jewellers Association's benchmark rates, published each working day in two sessions, checked every two hours. Before GST and making charges. Gold and platinum per 10 grams, silver per kilogram, with the price per gram.",
+			Intro:     "The India Bullion and Jewellers Association's benchmark rates, published each working day in two sessions, checked every two hours. Before GST and making charges. Gold and platinum per 10 grams, silver per kilogram, with the price per gram, per 8 and 10 grams or per kilogram, and the same with 3% GST. Every rate since November 2026 is kept.",
 			SourceKey: "bullion",
 			Endpoints: []endpoint{
-				{Path: "/v1/bullion", Summary: "Today's rates", Live: true, Example: "/v1/bullion"},
+				{Path: "/v1/bullion", Summary: "Today's rates", Live: true, Example: "/v1/bullion",
+					Doc: "The last session's rate of every metal and purity, with its change from the session before. lastChecked is when this server last read IBJA's page; next says which session comes next and when to expect it here (an estimate), so a program need not ask before expectedAt."},
 				{Path: "/v1/bullion/history", Summary: "Rates over time", Live: true, Example: "/v1/bullion/history?metal=gold&purity=916&days=30",
+					Doc: "Both sessions of each day, for the last days or for a range of dates. The record starts on 2026-11-11 and nothing is dropped from it.",
 					Params: []param{{Name: "metal", In: "query", Type: "string", Enum: []string{"gold", "silver", "platinum"}, Doc: "Default gold."},
 						{Name: "purity", In: "query", Type: "string", Enum: []string{"999", "995", "916", "750", "585"}, Doc: "Default 999."},
-						{Name: "days", In: "query", Type: "integer", Doc: "1 to 3650. Default 30."}}},
+						{Name: "days", In: "query", Type: "integer", Doc: "1 to 3650. Default 30. Not used with from."},
+						{Name: "from", In: "query", Type: "string", Doc: "YYYY-MM-DD: the first day."}, {Name: "to", In: "query", Type: "string", Doc: "YYYY-MM-DD: the last day. Default the latest."},
+						{Name: "format", In: "query", Type: "string", Enum: []string{"json", "csv"}, Doc: "Default json."}}},
 			},
 		},
 		apiGroup{

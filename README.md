@@ -3,7 +3,7 @@
 **Free, open source APIs for Indian data.** Pincodes, IFSC and bank branches, GSTIN and PAN
 checks, bank and market holidays, RTO codes, company logos, UPI QR codes, numbers in lakh
 and crore, GST invoices as PDF, OCR in Indian languages, PDF and image tools, translation,
-speech to text and text to speech, money calculators and more: 81 APIs behind one consistent JSON shape. No API key
+speech to text and text to speech, money calculators and more: 77 APIs behind one consistent JSON shape. No API key
 needed for most endpoints (a free key raises the limits), open CORS, free tool pages, a playground, and an MCP server
 so AI assistants can use it too.
 
@@ -37,8 +37,8 @@ JavaScript and Python.
 
 | API | Example | What you get |
 |---|---|---|
-| [Company logos](https://api.dharun.dev/docs/logos) | `/v1/logos/TCS`, `/v1/companies/RELIANCE` | SVG or PNG logo of an NSE or BSE listed company, REITs and InvITs included; an unknown symbol gets an initials tile, never a broken image, after the brand, global stock and asset sets are tried; sector, ISIN, market cap, indexes; old tickers still work |
-| [Brand, stock and asset logos](https://api.dharun.dev/docs/world-logos) | `/v1/brand-logos/phonepe`, `/v1/stock-logos/AAPL`, `/v1/asset-logos/BTC` | Logos of unlisted Indian brands (payments, fintech, insurers, mutual fund houses, apps, government services), global stocks (US and nine major markets) and crypto, indices, ETFs and commodities; `/v1/logos` falls through to them |
+| [Company logos](https://api.dharun.dev/docs/logos) | `/v1/logos/TCS`, `/v1/companies/RELIANCE` | SVG or PNG logo of an NSE or BSE listed company, REITs and InvITs included; an unknown symbol gets an initials tile, never a broken image, after the brand, global stock and asset sets are tried; sector, ISIN, market cap, indexes, NSE listing date and face value, CIN, incorporation date, capital and registered office; old tickers still work |
+| [Brand, stock and asset logos](https://api.dharun.dev/docs/world-logos) | `/v1/brand-logos/phonepe`, `/v1/stock-logos/AAPL`, `/v1/asset-logos/BTC` | Logos of 489 brands Indian apps show (payments, fintech, insurers, mutual fund houses, apps, government services), global stocks (US and nine major markets) and crypto, indices, ETFs and commodities; `/v1/logos` falls through to them |
 | [Pincodes](https://api.dharun.dev/docs/pincode) | `/v1/pincode/637001`, `/v1/pincode/near?lat=&lng=` | Post offices, district, state, coordinates; pincodes near a point |
 | [IFSC and banks](https://api.dharun.dev/docs/ifsc) | `/v1/ifsc/SBIN0000001`, `/v1/banks?q=gramin` | Bank, branch, address, MICR, payment systems; banks and their codes by name |
 | [RTO codes](https://api.dharun.dev/docs/rto) | `/v1/rto/TN-28` | Transport office for a vehicle registration |
@@ -52,14 +52,15 @@ JavaScript and Python.
 | [Airports](https://api.dharun.dev/docs/airports) | `/v1/airports/MAA` | IATA and ICAO codes, city, coordinates |
 | [Phone numbers](https://api.dharun.dev/docs/phone) | `/v1/phone/9500112345` | Valid or not, mobile or landline, original operator and circle |
 | [Constituencies](https://api.dharun.dev/docs/constituency) | `/v1/constituency?pincode=637001` | Assembly and parliamentary constituency for a place |
-| [Panchang](https://api.dharun.dev/docs/panchang) | `/v1/panchang/2026-01-14?pincode=600001` | Tithi, nakshatra, yoga, karana, sunrise, Rahu kalam, Tamil month |
+| [Panchang](https://api.dharun.dev/docs/panchang) | `/v1/panchang/2026-01-14?pincode=600001`, `/v1/panchang/2026-11` for a whole month | Tithi, nakshatra, yoga, karana, sunrise, Rahu kalam, Tamil month |
+| [Muhurat and choghadiya](https://api.dharun.dev/docs/muhurat) | `/v1/muhurat/2026-10-13?pincode=600001` | Choghadiya, hora, Brahma muhurta, Abhijit, Rahu kalam, Dur muhurtam, Amrit kalam, Varjyam |
 | [Sun and moon](https://api.dharun.dev/docs/sun-moon) | `/v1/sun-moon/today?pincode=600001` | Sunrise, sunset, twilight, moonrise, moon phase and illumination |
 | [Satellite passes](https://api.dharun.dev/docs/satellites) | `/v1/sat-pass?sat=ISS&pincode=600001` | When the ISS or an amateur radio satellite passes over, and whether it can be seen |
 | [HF propagation](https://api.dharun.dev/docs/propagation) | `/v1/propagation` | Solar flux, K and A index, NOAA scales, and a day and night rating per band |
 | [Thirukkural](https://api.dharun.dev/docs/thirukkural) | `/v1/thirukkural/1` | Couplet, transliteration, two English translations; search and random |
 | [Transliteration](https://api.dharun.dev/docs/transliterate) | `/v1/transliterate?to=tamil&text=...`, `/v1/transliterate/suggest?lang=ta&text=vanakkam` | Between nine Indian scripts, ISO 15919, IAST and ASCII; Roman typing to 21 Indian scripts with a model |
 | [Translation](https://api.dharun.dev/docs/translate) | `/v1/translate?from=en&to=ta&text=...` | Between English and 22 Indian languages with IndicTrans2 |
-| [Embeddings and reranking](https://api.dharun.dev/docs/embeddings) | `/v1/embed?text=...`, `POST /v1/rerank` | Multilingual vectors for semantic search, and a reranker to order results |
+| [Embeddings](https://api.dharun.dev/docs/embeddings) | `/v1/embed?text=...` | Multilingual vectors for semantic search |
 | [Tamil legacy encodings](https://api.dharun.dev/docs/tamil-font) | `/v1/tamil-font/convert?from=tscii&text=...` | TSCII text to Unicode and back |
 | [IP lookup](https://api.dharun.dev/docs/ip) | `/v1/ip/8.8.8.8`, `/v1/ip` | Country, city and network of an address, or of the caller |
 | [Email check](https://api.dharun.dev/docs/email) | `/v1/email/someone@example.com` | Syntax, disposable domain, whether the domain takes mail |
@@ -78,9 +79,9 @@ JavaScript and Python.
 | [PDF tools](https://api.dharun.dev/docs/pdf) | `POST /v1/pdf/merge`, `/pages`, `/rotate`, `/compress`, `/text`, `/render` | Merge, split, rotate, compress, read text, draw pages |
 | [Typst to PDF](https://api.dharun.dev/docs/typst) | `/v1/typst?text=...` | Typst documents to PDF or PNG, with Indian scripts |
 | [Speech](https://api.dharun.dev/docs/speech) | `POST /v1/stt`, `/v1/tts?text=...&voice=hi`, `POST /v1/audio/denoise` | Speech to text and subtitles with Whisper; text to speech in Hindi, Telugu, Malayalam and English; noise removal |
-| [Generated images](https://api.dharun.dev/docs/images) | `/v1/og-image?title=Hello`, `/v1/avatar/Priya%20Raman`, `/v1/chart?values=1,3,2` | Link preview cards, code images, initials avatars, placeholders and bar, line, pie and sparkline charts, in ten scripts |
+| [Generated images](https://api.dharun.dev/docs/images) | `/v1/og-image?title=Hello`, `/v1/code-image` | Link preview cards and code images, in ten scripts |
 | [Batch lookups](https://api.dharun.dev/docs/batch) | `POST /v1/batch` | Up to 1,000 pincode, IFSC, phone, GSTIN and other lookups in one request |
-| [Text tools](https://api.dharun.dev/docs/text) | `/v1/text/chunk`, `/redact`, `/moderate`, `/tokens`, `/language` | Chunking for retrieval, PII and name redaction, moderation with Hinglish and Tanglish, token counts, language detection |
+| [Text tools](https://api.dharun.dev/docs/text) | `/v1/text/chunk`, `/redact`, `/tokens`, `/language` | Chunking for retrieval, PII and name redaction, token counts, language detection |
 | [Regex tester](https://api.dharun.dev/docs/regex) | `/v1/regex?pattern=...&text=...` | Every match with its groups, replacement, the pattern explained |
 | [Fake Indian data](https://api.dharun.dev/docs/fake) | `/v1/fake/companies?count=5` | Test people and companies with PAN and GSTIN that pass format checks |
 | [Number to words](https://api.dharun.dev/docs/words) | `/v1/words/1,25,000?lang=ta` | Lakh and crore spelling in English, Hindi, Tamil |
@@ -92,20 +93,16 @@ JavaScript and Python.
 | [README badges](https://api.dharun.dev/docs/badges) | `/v1/badge/market`, `/v1/badge/requests`, `/v1/badge?label=&message=` | Market open or closed, next holiday, requests served, dataset freshness, or your own |
 | [Address reader](https://api.dharun.dev/docs/address) | `/v1/address/parse?text=...` | A written address split into house, street, city, state and pincode, checked against the post offices |
 | [Data format tools](https://api.dharun.dev/docs/data-tools) | `POST /v1/convert?to=yaml`, `POST /v1/diff`, `POST /v1/sheet/to-json` | JSON, YAML, TOML, CSV and XML to each other; text and JSON differences; XLSX and CSV to JSON and back |
-| [Developer utilities](https://api.dharun.dev/docs/dev-utils) | `/v1/cron?expr=...`, `/v1/uuid?kind=uuid7`, `/v1/time?at=3pm&to=PST` | Cron in words with next runs, UUIDs and ULIDs, hashes and HMACs, JWT decoding, user agents, time zones |
-| [Colours](https://api.dharun.dev/docs/colors) | `/v1/color/ff9933`, `/v1/color/contrast?fg=&bg=` | Hex, RGB, HSL and OKLCH, WCAG contrast with a passing suggestion, a picture's palette |
-| [Web pages](https://api.dharun.dev/docs/web) | `/v1/unfurl?url=`, `/v1/read?url=` | Link previews, a page as Markdown for agents (robots.txt respected) |
-| [Audio and video tools](https://api.dharun.dev/docs/media) | `POST /v1/media/convert?format=mp3`, `/trim`, `/waveform`, `/thumbnail` | Convert, cut, draw a waveform, take a frame |
-| [Request bins](https://api.dharun.dev/docs/hooks) | `POST /v1/hooks` | A private address that records webhooks for a day |
+| [Developer utilities](https://api.dharun.dev/docs/dev-utils) | `/v1/cron?expr=...`, `/v1/uuid?kind=uuid7`, `/v1/time?at=3pm&to=PST` | Cron in words with next runs, UUIDs and ULIDs, user agents, time zones |
 | [Throwaway databases](https://api.dharun.dev/docs/db) | `POST /v1/db` | A private SQLite database for a day, SQL over HTTPS |
 | [Festivals](https://api.dharun.dev/docs/festivals) | `/v1/festivals/2026`, `/v1/festivals/2026.ics?state=TN` | Hindu, Tamil, Sikh, Jain, Buddhist, Islamic and Christian festival dates 1950 to 2100, computed from the panchang with each rule given |
 | [Indic text tools](https://api.dharun.dev/docs/indic) | `/v1/indic/aksharas?text=...`, `/v1/braille?text=...`, `/v1/keyboard/convert?layout=tamil99` | Letters as readers count them, dictionary order, look-alike fixes, Bharati braille, InScript and Tamil99 keys |
 | [Helplines](https://api.dharun.dev/docs/helplines) | `/v1/helplines?q=cyber` | National emergency and helpline numbers |
 | [Index constituents](https://api.dharun.dev/docs/indices) | `/v1/indices/nifty-50`, `/v1/indices?symbol=TCS` | Members of 31 NSE indices with industry, ISIN and logo; the indices a stock is in |
-| [Gold and silver rates](https://api.dharun.dev/docs/bullion) | `/v1/bullion`, `/v1/bullion/history?purity=916` | IBJA's daily gold (24K to 14K), silver and platinum rates, per gram too, and their history |
+| [Gold and silver rates](https://api.dharun.dev/docs/bullion) | `/v1/bullion`, `/v1/bullion/history?purity=916&from=2026-12-01` | IBJA's gold (24K to 14K), silver and platinum rates twice a day, per gram, 8 and 10 grams, with and without GST, when the next one is due, and their history as JSON or CSV |
 | [Mutual fund returns](https://api.dharun.dev/docs/mutual-funds) | `/v1/mutual-funds/122639/returns`, `/history` | 1 month to 10 year returns (CAGR), SIP XIRR, month-end NAV history |
 | [RBI rates and exchange rates](https://api.dharun.dev/docs/rates) | `/v1/rates`, `/v1/fx?currency=USD` | Repo rate, CRR, SLR, MCLR range, bond yields; FBIL reference rates with history |
-| [Mandi prices](https://api.dharun.dev/docs/mandi) | `/v1/mandi?commodity=Tomato&state=Tamil%20Nadu`, `/v1/mandi/commodities` | Daily wholesale prices of farm produce in each market, from Agmarknet via data.gov.in |
+| [Mandi prices](https://api.dharun.dev/docs/mandi) | `/v1/mandi?commodity=okra,pyaz&state=TN`, `/v1/mandi/near?pincode=637001`, `/v1/mandi/history?commodity=Tomato`, `/v1/mandi/commodities` | Daily wholesale prices of farm produce in each market, by everyday names too, near a pincode, over time, or a whole day as CSV; from Agmarknet via data.gov.in |
 | [Air quality](https://api.dharun.dev/docs/air-quality) | `/v1/air-quality?city=Chennai`, `?near=lat,lon` | AQI and pollutants at CPCB's monitoring stations, hourly, via data.gov.in |
 | [Villages and LGD codes](https://api.dharun.dev/docs/lgd) | `/v1/lgd/states`, `/v1/lgd/villages?pincode=637001` | Every state, district, sub-district and village with its LGD and Census 2011 codes, and village PIN codes, from the Local Government Directory |
 | [Hospitals](https://api.dharun.dev/docs/hospitals) | `/v1/hospitals?pincode=637001`, `?near=lat,lon` | About 30,000 hospitals with phone, specialties and position, from the National Hospital Directory (May 2016) |
@@ -119,7 +116,6 @@ JavaScript and Python.
 | [MICR and SWIFT](https://api.dharun.dev/docs/ifsc) | `/v1/micr/400240003`, `/v1/swift/HDFCINBB` | The branch behind a cheque's MICR code or a SWIFT code |
 | [Sectors](https://api.dharun.dev/docs/logos) | `/v1/sectors?sector=...` | Sectors and industries of listed companies, with counts and the largest companies |
 | [Search your own documents](https://api.dharun.dev/docs/rag) | `POST /v1/rag`, `/documents`, `/query` | Upload text, ask questions, get the best passages back, embedded and reranked on the server |
-| [Agent notes](https://api.dharun.dev/docs/kv) | `POST /v1/kv`, `/v1/kv/{id}/{key}` | A small private key-value store for agents, kept 30 days |
 | [MCP tools](https://api.dharun.dev/docs/mcp-tools) | `/v1/mcp-tools?q=gold`, `/mcp?tools=money,dates` | Find a tool by task; connect to only the tool sets you need |
 
 ## One shape everywhere
@@ -131,9 +127,9 @@ JavaScript and Python.
 - Each address has an allowance of 600 units a minute; a [free API key](https://api.dharun.dev/keys)
   gives 3,000 a minute per key. A lookup costs 1; a request that takes real CPU work (image
   rendering, astronomy, live DNS) costs 10, a file upload 15, and a neural network job
-  (speech, speech to text, translation, background removal, denoise) 30. Embeddings,
-  reranking and moderation count as CPU work. The `RateLimit-*` headers say what is left.
-- The model endpoints (OCR, speech, translation, embeddings, reranking, moderation, Roman
+  (speech, speech to text, translation, background removal, denoise) 30. Embeddings
+  count as CPU work. The `RateLimit-*` headers say what is left.
+- The model endpoints (OCR, speech, translation, embeddings, Roman
   typing, background removal, denoise, name detection), document reading and a few
   other heavy ones need a free key and answer `401 key_required` without one
   ([the list](https://api.dharun.dev/keys)). Send a key as
@@ -245,7 +241,9 @@ accepted; see [CONTRIBUTING.md](CONTRIBUTING.md).
 | Small LLM | [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) (Qwen team), run with llama.cpp | Apache-2.0; MIT | fetched by each server |
 | Disposable email domains | [disposable-email-domains](https://github.com/disposable-email-domains/disposable-email-domains) | CC0 | 9,881 domains |
 | Logos and company details | Collected from TradingView | Logos are trademarks of the companies they identify | 5,599 companies, 5,354 with a logo |
-| Indian brand logos | [Wikimedia Commons](https://commons.wikimedia.org/) files under a free licence, else the brand site's own icon (`tools/fetch_brand_logos.py`) | Trademarks of the brands; Commons files keep their licence, named per brand | 294 brands, 234 with a logo |
+| NSE listing dates and face values | National Stock Exchange of India's published lists | Credited to NSE | Main board and NSE Emerge, refreshed weekly |
+| Company register details | Ministry of Corporate Affairs company master data, via data.gov.in | Government Open Data License - India | About 75,000 public companies, refreshed monthly on a server with a data.gov.in key |
+| Brand logos | [Wikimedia Commons](https://commons.wikimedia.org/) files under a free licence, else the brand site's own icon (`tools/fetch_brand_logos.py`) | Trademarks of the brands; Commons files keep their licence, named per brand | 489 brands, 441 with a logo |
 | Global stock logos | Collected from TradingView (`tools/scrape_world_logos.py`) | Logos are trademarks of the companies they identify | 8,799 stocks, 8,630 with a logo |
 | Crypto, index, ETF and commodity logos | TradingView; [cryptocurrency-icons](https://github.com/spothq/cryptocurrency-icons) (spothq); commodity icons drawn here | Marks belong to their owners; spothq icons CC0; drawn icons with the code | 1,586 assets, 1,548 with a logo |
 

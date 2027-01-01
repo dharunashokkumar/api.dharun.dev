@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-11-11T05:49:53+00:00",
+ "generated_at": "2027-01-01T20:07:35+00:00",
  "source": {
   "provider": "Wikimedia Commons (files under a free licence); the brands' own site icons",
   "note": "brands.json is kept by hand. Updated with tools/fetch_brand_logos.py."
  },
  "counts": {
-  "brands": 294,
-  "commons": 53,
-  "site-icon": 181,
-  "pinned": 0,
-  "none": 60
+  "brands": 489,
+  "commons": 126,
+  "site-icon": 307,
+  "pinned": 8,
+  "none": 48
  },
  "logos": [
   {
@@ -176,9 +176,9 @@
    "domain": "bharatpe.com",
    "category": "payments",
    "aliases": [],
-   "file": null,
-   "artwork": "none",
-   "artwork_url": null,
+   "file": "png/bharatpe.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://bharatpe.com/favicon.png",
    "licence": null,
    "author": null
   },
@@ -1098,7 +1098,8 @@
    "domain": "kotakmf.com",
    "category": "mutual-fund",
    "aliases": [
-    "kotakmf"
+    "kotakmf",
+    "kotak-mahindra-mutual-fund"
    ],
    "file": "png/kotak-mutual-fund.png",
    "artwork": "site-icon",
@@ -1194,7 +1195,8 @@
    "domain": "franklintempletonindia.com",
    "category": "mutual-fund",
    "aliases": [
-    "franklin-templeton"
+    "franklin-templeton",
+    "franklin-templeton-mutual-fund"
    ],
    "file": "png/franklin-templeton-india.png",
    "artwork": "site-icon",
@@ -1262,9 +1264,9 @@
    "aliases": [
     "pgim-india"
    ],
-   "file": null,
-   "artwork": "none",
-   "artwork_url": null,
+   "file": "svg/pgim-india-mutual-fund.svg",
+   "artwork": "pinned",
+   "artwork_url": "https://www.pgimindia.com/mutual-funds",
    "licence": null,
    "author": null
   },
@@ -1377,9 +1379,9 @@
    "domain": "growwmf.in",
    "category": "mutual-fund",
    "aliases": [],
-   "file": null,
-   "artwork": "none",
-   "artwork_url": null,
+   "file": "png/groww-mutual-fund.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://growwmf.in/favicon.ico",
    "licence": null,
    "author": null
   },
@@ -1389,7 +1391,8 @@
    "domain": "zerodhafundhouse.com",
    "category": "mutual-fund",
    "aliases": [
-    "zerodha-mf"
+    "zerodha-mf",
+    "zerodha-mutual-fund"
    ],
    "file": "png/zerodha-fund-house.png",
    "artwork": "site-icon",
@@ -1451,9 +1454,9 @@
    "domain": "trustmf.com",
    "category": "mutual-fund",
    "aliases": [],
-   "file": null,
-   "artwork": "none",
-   "artwork_url": null,
+   "file": "png/trust-mutual-fund.png",
+   "artwork": "pinned",
+   "artwork_url": "https://www.trustmf.com/images/favicon.ico",
    "licence": null,
    "author": null
   },
@@ -1537,9 +1540,9 @@
    "aliases": [
     "whiteoak"
    ],
-   "file": null,
-   "artwork": "none",
-   "artwork_url": null,
+   "file": "png/whiteoak-capital-mutual-fund.png",
+   "artwork": "pinned",
+   "artwork_url": "https://mf.whiteoakamc.com/",
    "licence": null,
    "author": null
   },
@@ -1611,11 +1614,11 @@
    "domain": "myntra.com",
    "category": "commerce",
    "aliases": [],
-   "file": null,
-   "artwork": "none",
-   "artwork_url": null,
-   "licence": null,
-   "author": null
+   "file": "svg/myntra.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:65c5da9f878952603e370d03_Myntra-Logo_1.svg",
+   "licence": "CC BY-SA 4.0",
+   "author": "AgarwalYuvraj"
   },
   {
    "slug": "meesho",
@@ -1649,11 +1652,11 @@
    "aliases": [
     "grofers"
    ],
-   "file": null,
-   "artwork": "none",
-   "artwork_url": null,
-   "licence": null,
-   "author": null
+   "file": "svg/blinkit.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Blinkit-yellow-app-icon.svg",
+   "licence": "CC BY-SA 4.0",
+   "author": "Hirebettu"
   },
   {
    "slug": "bigbasket",
@@ -1918,7 +1921,9 @@
    "name": "IKEA India",
    "domain": "ikea.com",
    "category": "commerce",
-   "aliases": [],
+   "aliases": [
+    "ikea"
+   ],
    "file": "png/ikea-india.png",
    "artwork": "site-icon",
    "artwork_url": "https://www.ikea.com/global/en/images/favicon.ico",
@@ -1943,9 +1948,9 @@
    "domain": "zivame.com",
    "category": "commerce",
    "aliases": [],
-   "file": null,
-   "artwork": "none",
-   "artwork_url": null,
+   "file": "png/zivame.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://cdn.zivame.com/media/mimages/rb/favicon.ico?1",
    "licence": null,
    "author": null
   },
@@ -2316,11 +2321,11 @@
    "domain": "goindigo.in",
    "category": "travel",
    "aliases": [],
-   "file": null,
-   "artwork": "none",
-   "artwork_url": null,
-   "licence": null,
-   "author": null
+   "file": "svg/indigo.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:IndiGo_Airlines_logo.svg",
+   "licence": "Public domain",
+   "author": "IndiGo"
   },
   {
    "slug": "spicejet",
@@ -2439,9 +2444,7 @@
    "name": "Haldiram's",
    "domain": "haldirams.com",
    "category": "food",
-   "aliases": [
-    "haldirams"
-   ],
+   "aliases": [],
    "file": "svg/haldirams.svg",
    "artwork": "commons",
    "artwork_url": "https://commons.wikimedia.org/wiki/File:Haldiram%27s_Logo_SVG.svg",
@@ -2577,9 +2580,7 @@
    "name": "BYJU'S",
    "domain": "byjus.com",
    "category": "education",
-   "aliases": [
-    "byjus"
-   ],
+   "aliases": [],
    "file": "svg/byjus.svg",
    "artwork": "commons",
    "artwork_url": "https://commons.wikimedia.org/wiki/File:BYJU%27S_logo.svg",
@@ -3002,9 +3003,7 @@
    "name": "WinZO",
    "domain": "winzogames.com",
    "category": "gaming",
-   "aliases": [
-    "winzo"
-   ],
+   "aliases": [],
    "file": "png/winzo.png",
    "artwork": "site-icon",
    "artwork_url": "https://assets.zoworld.app/zo-backoffice/file-uploads/website/zo-play/favicon_1793190342448.webp",
@@ -3167,11 +3166,11 @@
    "aliases": [
     "ather"
    ],
-   "file": null,
-   "artwork": "none",
-   "artwork_url": null,
-   "licence": null,
-   "author": null
+   "file": "svg/ather-energy.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Ather-logo.svg",
+   "licence": "CC BY 4.0",
+   "author": "Dibyam Das"
   },
   {
    "slug": "ultraviolette",
@@ -3250,18 +3249,6 @@
    "file": "png/apna.png",
    "artwork": "site-icon",
    "artwork_url": "https://apna.co/android-chrome-512x512.png",
-   "licence": null,
-   "author": null
-  },
-  {
-   "slug": "linkedin-india",
-   "name": "LinkedIn India",
-   "domain": "linkedin.com",
-   "category": "tech",
-   "aliases": [],
-   "file": null,
-   "artwork": "none",
-   "artwork_url": null,
    "licence": null,
    "author": null
   },
@@ -3345,9 +3332,9 @@
    "domain": "cars24.com",
    "category": "tech",
    "aliases": [],
-   "file": null,
-   "artwork": "none",
-   "artwork_url": null,
+   "file": "png/cars24.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://static-cdn.cars24.com/prod/cms/2026/01/22/7637dd96-ffb0-4cde-837b-f1f0f9f8bc66favicon.ico",
    "licence": null,
    "author": null
   },
@@ -3739,6 +3726,2545 @@
    "file": "png/digital-india.png",
    "artwork": "site-icon",
    "artwork_url": "https://cdn.digitalindiacorporation.in/wp-content/uploads/2024/10/images.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "linkedin",
+   "name": "LinkedIn",
+   "domain": "linkedin.com",
+   "category": "tech",
+   "aliases": [
+    "linkedin-india",
+    "linkedin-corporation"
+   ],
+   "file": "svg/linkedin.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:LinkedIn_icon.svg",
+   "licence": "Public domain",
+   "author": "LinkedIn"
+  },
+  {
+   "slug": "whatsapp",
+   "name": "WhatsApp",
+   "domain": "whatsapp.com",
+   "category": "tech",
+   "aliases": [
+    "whatsapp-messenger",
+    "whats-app"
+   ],
+   "file": "png/whatsapp.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.whatsapp.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "whatsapp-business",
+   "name": "WhatsApp Business",
+   "domain": "business.whatsapp.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/whatsapp-business.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://whatsappbusiness.com/wp-content/uploads/2026/03/cropped-Digital_Glyph_Green_RGB_2026.png?w=192",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "instagram",
+   "name": "Instagram",
+   "domain": "instagram.com",
+   "category": "media",
+   "aliases": [
+    "insta"
+   ],
+   "file": "png/instagram.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://static.cdninstagram.com/rsrc.php/yr/r/rzWiSjZRxk5.webp",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "threads",
+   "name": "Threads",
+   "domain": "threads.com",
+   "category": "media",
+   "aliases": [
+    "instagram-threads",
+    "threads.net",
+    "threads-app"
+   ],
+   "file": "png/threads.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://static.cdninstagram.com/rsrc.php/yn/r/fFvbm7ecCaM.webp",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "facebook",
+   "name": "Facebook",
+   "domain": "facebook.com",
+   "category": "media",
+   "aliases": [
+    "fb"
+   ],
+   "file": "png/facebook.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://static.xx.fbcdn.net/rsrc.php/y1/r/ay1hV6OlegS.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "messenger",
+   "name": "Messenger",
+   "domain": "messenger.com",
+   "category": "tech",
+   "aliases": [
+    "facebook-messenger"
+   ],
+   "file": "png/messenger.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://static.xx.fbcdn.net/rsrc.php/ye/r/4nY-_RqpVse.webp",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "youtube",
+   "name": "YouTube",
+   "domain": "youtube.com",
+   "category": "media",
+   "aliases": [],
+   "file": "png/youtube.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.youtube.com/s/desktop/10f48ce7/img/favicon_144x144.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "youtube-music",
+   "name": "YouTube Music",
+   "domain": "music.youtube.com",
+   "category": "media",
+   "aliases": [],
+   "file": "png/youtube-music.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://music.youtube.com/img/favicon_144.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "github",
+   "name": "GitHub",
+   "domain": "github.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "svg/github.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:GitHub_Invertocat_Logo.svg",
+   "licence": "CC BY 4.0",
+   "author": "GitHub"
+  },
+  {
+   "slug": "aws",
+   "name": "AWS",
+   "domain": "aws.amazon.com",
+   "category": "tech",
+   "aliases": [
+    "amazon-web-services"
+   ],
+   "file": "png/aws.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "google",
+   "name": "Google",
+   "domain": "google.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/google.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.google.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "gmail",
+   "name": "Gmail",
+   "domain": "gmail.com",
+   "category": "tech",
+   "aliases": [
+    "google-mail"
+   ],
+   "file": "svg/gmail.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Gmail_icon_(2020).svg",
+   "licence": "Public domain",
+   "author": "Google"
+  },
+  {
+   "slug": "google-maps",
+   "name": "Google Maps",
+   "domain": "maps.google.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "svg/google-maps.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Google_Maps_icon_(2020).svg",
+   "licence": "Public domain",
+   "author": "Google Inc.SVG by Premeditated"
+  },
+  {
+   "slug": "google-chrome",
+   "name": "Google Chrome",
+   "domain": "chrome.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/google-chrome.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.google.com/chrome/static/images/favicons/android-icon-192x192.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "google-play",
+   "name": "Google Play",
+   "domain": "play.google.com",
+   "category": "tech",
+   "aliases": [
+    "google-play-store",
+    "play-store"
+   ],
+   "file": "png/google-play.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.gstatic.com/android/market_images/web/favicon_v3.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "google-drive",
+   "name": "Google Drive",
+   "domain": "drive.google.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "svg/google-drive.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Google_Drive_logo_(2014-2020).svg",
+   "licence": "Public domain",
+   "author": "Google"
+  },
+  {
+   "slug": "google-cloud",
+   "name": "Google Cloud",
+   "domain": "cloud.google.com",
+   "category": "tech",
+   "aliases": [
+    "gcp",
+    "google-cloud-platform"
+   ],
+   "file": "png/google-cloud.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.gstatic.com/cgc/super_cloud_gradient.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "gemini",
+   "name": "Google Gemini",
+   "domain": "gemini.google.com",
+   "category": "tech",
+   "aliases": [
+    "gemini-ai"
+   ],
+   "file": "png/gemini.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "android",
+   "name": "Android",
+   "domain": "android.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/android.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.gstatic.com/marketing-cms/assets/images/ac/18/a88f0b954e5ab0ab9a1f4f6da1dc/32.png=s180",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "openai",
+   "name": "OpenAI",
+   "domain": "openai.com",
+   "category": "tech",
+   "aliases": [
+    "open-ai"
+   ],
+   "file": "png/openai.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://openai.com/apple-icon.png?apple-icon.3o0tf8iy4mx7y.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "chatgpt",
+   "name": "ChatGPT",
+   "domain": "chatgpt.com",
+   "category": "tech",
+   "aliases": [
+    "chat-gpt"
+   ],
+   "file": "png/chatgpt.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon-180x180.9e0103ce69.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "claude",
+   "name": "Claude",
+   "domain": "claude.ai",
+   "category": "tech",
+   "aliases": [
+    "claude-ai"
+   ],
+   "file": "png/claude.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://claude.ai/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "anthropic",
+   "name": "Anthropic",
+   "domain": "anthropic.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/anthropic.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.anthropic.com/images/icons/apple-touch-icon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "perplexity",
+   "name": "Perplexity",
+   "domain": "perplexity.ai",
+   "category": "tech",
+   "aliases": [
+    "perplexity-ai"
+   ],
+   "file": "png/perplexity.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://perplexity.ai/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "telegram",
+   "name": "Telegram",
+   "domain": "telegram.org",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/telegram.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://telegram.org/img/apple-touch-icon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "signal",
+   "name": "Signal",
+   "domain": "signal.org",
+   "category": "tech",
+   "aliases": [
+    "signal-messenger"
+   ],
+   "file": "svg/signal.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Signal-Logo.svg",
+   "licence": "Public domain",
+   "author": "Signal App"
+  },
+  {
+   "slug": "snapchat",
+   "name": "Snapchat",
+   "domain": "snapchat.com",
+   "category": "media",
+   "aliases": [],
+   "file": "png/snapchat.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.snapchat.com:443/favicon-192x192.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "discord",
+   "name": "Discord",
+   "domain": "discord.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/discord.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/6266bc493fb42d4e27bb8393_847541504914fd33810e70a0ea73177e.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "tiktok",
+   "name": "TikTok",
+   "domain": "tiktok.com",
+   "category": "media",
+   "aliases": [],
+   "file": "png/tiktok.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.tiktok.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "slack",
+   "name": "Slack",
+   "domain": "slack.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/slack.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://a.slack-edge.com/9cc0056/img/icons/favicon-32.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "zoom",
+   "name": "Zoom",
+   "domain": "zoom.us",
+   "category": "tech",
+   "aliases": [
+    "zoom-meetings"
+   ],
+   "file": "svg/zoom.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Zoom_Logo_2022.svg",
+   "licence": "Public domain",
+   "author": "Zoom Video Communications"
+  },
+  {
+   "slug": "microsoft-teams",
+   "name": "Microsoft Teams",
+   "domain": "teams.microsoft.com",
+   "category": "tech",
+   "aliases": [
+    "ms-teams"
+   ],
+   "file": "png/microsoft-teams.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://teams.public.onecdn.static.microsoft/evergreen-assets/icons/microsoft_teams_logo_refresh_v2025.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "microsoft-azure",
+   "name": "Microsoft Azure",
+   "domain": "azure.microsoft.com",
+   "category": "tech",
+   "aliases": [
+    "azure"
+   ],
+   "file": "svg/microsoft-azure.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Microsoft_Azure.svg",
+   "licence": "Public domain",
+   "author": "Microsoft Corporation"
+  },
+  {
+   "slug": "canva",
+   "name": "Canva",
+   "domain": "canva.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/canva.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://canva.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "notion",
+   "name": "Notion",
+   "domain": "notion.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/notion.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.notion.com/front-static/logo-ios-v2.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "amazon",
+   "name": "Amazon",
+   "domain": "amazon.in",
+   "category": "commerce",
+   "aliases": [
+    "amazon-india",
+    "amazon.com"
+   ],
+   "file": "png/amazon.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.amazon.in/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "prime-video",
+   "name": "Prime Video",
+   "domain": "primevideo.com",
+   "category": "media",
+   "aliases": [
+    "amazon-prime-video",
+    "amazon-prime"
+   ],
+   "file": "png/prime-video.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://m.media-amazon.com/images/G/01/digital/video/DVUI/favicons/favicon-196x196.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "apple-music",
+   "name": "Apple Music",
+   "domain": "music.apple.com",
+   "category": "media",
+   "aliases": [],
+   "file": "png/apple-music.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://music.apple.com/assets/app-icons/pwa-manifest/music-icon_384.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "apple-tv",
+   "name": "Apple TV",
+   "domain": "tv.apple.com",
+   "category": "media",
+   "aliases": [
+    "apple-tv-plus",
+    "apple-tv+"
+   ],
+   "file": "png/apple-tv.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://tv.apple.com/assets/app-icons/pwa-manifest/tv-icon_384.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "apple-pay",
+   "name": "Apple Pay",
+   "domain": "applepay.apple.com",
+   "category": "payments",
+   "aliases": [],
+   "file": "svg/apple-pay.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Apple_Pay_Acceptance_Mark.svg",
+   "licence": "Public domain",
+   "author": "Apple"
+  },
+  {
+   "slug": "spotify",
+   "name": "Spotify",
+   "domain": "spotify.com",
+   "category": "media",
+   "aliases": [],
+   "file": "png/spotify.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://open.spotifycdn.com/cdn/images/icons/Spotify_MWP_384.b98158a0.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "disney-plus",
+   "name": "Disney+",
+   "domain": "disneyplus.com",
+   "category": "media",
+   "aliases": [
+    "disneyplus"
+   ],
+   "file": "png/disney-plus.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://secure-media.hotstar.com/web-assets/prod/jv-jhs_favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "hulu",
+   "name": "Hulu",
+   "domain": "hulu.com",
+   "category": "media",
+   "aliases": [],
+   "file": "svg/hulu.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Hulu_logo_(2018).svg",
+   "licence": "Public domain",
+   "author": "Hulu, LLC"
+  },
+  {
+   "slug": "hbo-max",
+   "name": "HBO Max",
+   "domain": "hbomax.com",
+   "category": "media",
+   "aliases": [],
+   "file": "png/hbo-max.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.hbomax.com/dotcom/img/hbomax/apple-touch-icon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "crunchyroll",
+   "name": "Crunchyroll",
+   "domain": "crunchyroll.com",
+   "category": "media",
+   "aliases": [],
+   "file": "png/crunchyroll.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://crunchyroll.com/build/assets/img/pwa/v2/512.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "audible",
+   "name": "Audible",
+   "domain": "audible.in",
+   "category": "media",
+   "aliases": [],
+   "file": "png/audible.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://m.media-amazon.com/images/G/01/seo/creative/Audible_Google_Favicon_192px.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "universal-pictures",
+   "name": "Universal Pictures",
+   "domain": "universalpictures.com",
+   "category": "media",
+   "aliases": [],
+   "file": "png/universal-pictures.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.universalpictures.com/assets/static/favicon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "warner-bros",
+   "name": "Warner Bros.",
+   "domain": "warnerbros.com",
+   "category": "media",
+   "aliases": [
+    "warner-brothers",
+    "warner-bros-pictures"
+   ],
+   "file": "png/warner-bros.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.warnerbros.com/assets/android-chrome-512x512.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "paramount-pictures",
+   "name": "Paramount Pictures",
+   "domain": "paramountpictures.com",
+   "category": "media",
+   "aliases": [],
+   "file": "svg/paramount-pictures.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Paramount_Pictures_2022.svg",
+   "licence": "Public domain",
+   "author": "™/®Paramount Pictures Corporation (Paramount Global)"
+  },
+  {
+   "slug": "sun-nxt",
+   "name": "Sun NXT",
+   "domain": "sunnxt.com",
+   "category": "media",
+   "aliases": [],
+   "file": "png/sun-nxt.png",
+   "artwork": "pinned",
+   "artwork_url": "https://www.sunnxt.com/",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "tata-play",
+   "name": "Tata Play",
+   "domain": "tataplay.com",
+   "category": "media",
+   "aliases": [
+    "tata-sky"
+   ],
+   "file": "svg/tata-play.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Tata_Play_2022_logo.svg",
+   "licence": "Public domain",
+   "author": "Tata Sons, The Walt Disney Company India and Temasek Holdings"
+  },
+  {
+   "slug": "airtel",
+   "name": "Airtel",
+   "domain": "airtel.in",
+   "category": "telecom",
+   "aliases": [
+    "bharti-airtel"
+   ],
+   "file": "svg/airtel.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Airtel_logo.svg",
+   "licence": "Public domain",
+   "author": "Airtel"
+  },
+  {
+   "slug": "vi",
+   "name": "Vi",
+   "domain": "myvi.in",
+   "category": "telecom",
+   "aliases": [
+    "vodafone-idea",
+    "vi-india",
+    "vodafone-india"
+   ],
+   "file": "png/vi.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.myvi.in/documents/106724/106830/favicon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "vodafone",
+   "name": "Vodafone",
+   "domain": "vodafone.com",
+   "category": "telecom",
+   "aliases": [],
+   "file": "png/vodafone.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.vodafone.com/~/media/C202CC9916254ACCB647C18EC991C36B.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "tata",
+   "name": "Tata",
+   "domain": "tata.com",
+   "category": "commerce",
+   "aliases": [
+    "tata-group",
+    "tata-sons"
+   ],
+   "file": "png/tata.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.tata.com/content/dam/tata/images/favicons/apple-touch-icon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "tanishq",
+   "name": "Tanishq",
+   "domain": "tanishq.co.in",
+   "category": "commerce",
+   "aliases": [],
+   "file": "png/tanishq.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://tanishq.co.in/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "zudio",
+   "name": "Zudio",
+   "domain": "zudio.com",
+   "category": "commerce",
+   "aliases": [],
+   "file": "png/zudio.png",
+   "artwork": "pinned",
+   "artwork_url": "https://www.zudio.com/",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "westside",
+   "name": "Westside",
+   "domain": "westside.com",
+   "category": "commerce",
+   "aliases": [],
+   "file": "png/westside.png",
+   "artwork": "pinned",
+   "artwork_url": "https://www.westside.com/",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "fastrack",
+   "name": "Fastrack",
+   "domain": "fastrack.in",
+   "category": "commerce",
+   "aliases": [],
+   "file": "png/fastrack.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://fastrack.in/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "h-and-m",
+   "name": "H&M",
+   "domain": "hm.com",
+   "category": "commerce",
+   "aliases": [
+    "hennes-and-mauritz"
+   ],
+   "file": "svg/h-and-m.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:H%26M_old_logo.svg",
+   "licence": "Public domain",
+   "author": "H &amp; M Hennes &amp; Mauritz AB"
+  },
+  {
+   "slug": "zara",
+   "name": "Zara",
+   "domain": "zara.com",
+   "category": "commerce",
+   "aliases": [],
+   "file": "svg/zara.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Zara_Logo.svg",
+   "licence": "Public domain",
+   "author": "Inditex S.A."
+  },
+  {
+   "slug": "levis",
+   "name": "Levi's",
+   "domain": "levi.com",
+   "category": "commerce",
+   "aliases": [],
+   "file": "svg/levis.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Levi%27s_logo_(2011).svg",
+   "licence": "Public domain",
+   "author": "Original: Levi Strauss &amp; Co. Vector: Angelus"
+  },
+  {
+   "slug": "uniqlo",
+   "name": "Uniqlo",
+   "domain": "uniqlo.com",
+   "category": "commerce",
+   "aliases": [],
+   "file": "svg/uniqlo.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:UNIQLO_logo.svg",
+   "licence": "Public domain",
+   "author": "Kashiwa Satō"
+  },
+  {
+   "slug": "bata",
+   "name": "Bata",
+   "domain": "bata.com",
+   "category": "commerce",
+   "aliases": [],
+   "file": "svg/bata.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Bata.svg",
+   "licence": "Public domain",
+   "author": "Unknown authorUnknown author"
+  },
+  {
+   "slug": "aliexpress",
+   "name": "AliExpress",
+   "domain": "aliexpress.com",
+   "category": "commerce",
+   "aliases": [],
+   "file": "svg/aliexpress.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:AliExpress_2024.svg",
+   "licence": "Public domain",
+   "author": "AliExpress (Alibaba Group)"
+  },
+  {
+   "slug": "toyota",
+   "name": "Toyota",
+   "domain": "toyota.com",
+   "category": "mobility",
+   "aliases": [
+    "toyota-india",
+    "toyota-kirloskar-motor"
+   ],
+   "file": "png/toyota.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.toyota.com/icon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "honda",
+   "name": "Honda",
+   "domain": "honda.com",
+   "category": "mobility",
+   "aliases": [
+    "honda-cars",
+    "honda-cars-india"
+   ],
+   "file": "svg/honda.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Honda_logo.svg",
+   "licence": "Public domain",
+   "author": "TTTNIS"
+  },
+  {
+   "slug": "kia",
+   "name": "Kia",
+   "domain": "kia.com",
+   "category": "mobility",
+   "aliases": [
+    "kia-motors",
+    "kia-india"
+   ],
+   "file": "png/kia.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.kia.com/etc.clientlibs/kia2/clientlibs/in/clientlib-basepage/resources/image/apple-touch-icon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "suzuki",
+   "name": "Suzuki",
+   "domain": "globalsuzuki.com",
+   "category": "mobility",
+   "aliases": [],
+   "file": "svg/suzuki.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Suzuki_logo_2025.svg",
+   "licence": "Public domain",
+   "author": "Suzuki Motor Corporation"
+  },
+  {
+   "slug": "mahindra",
+   "name": "Mahindra",
+   "domain": "mahindra.com",
+   "category": "mobility",
+   "aliases": [
+    "mahindra-group"
+   ],
+   "file": "svg/mahindra.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Mahindra_Rise_New_Logo.svg",
+   "licence": "Public domain",
+   "author": "Mahindra &amp; Mahindra"
+  },
+  {
+   "slug": "skoda",
+   "name": "Skoda",
+   "domain": "skoda-auto.com",
+   "category": "mobility",
+   "aliases": [
+    "skoda-auto"
+   ],
+   "file": "png/skoda.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.skoda-auto.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "nissan",
+   "name": "Nissan",
+   "domain": "nissan-global.com",
+   "category": "mobility",
+   "aliases": [
+    "nissan-india"
+   ],
+   "file": "png/nissan.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.nissan-global.com/library/assets/img/apple-touch-icon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "ford",
+   "name": "Ford",
+   "domain": "ford.com",
+   "category": "mobility",
+   "aliases": [],
+   "file": "svg/ford.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Ford_logo_flat.svg",
+   "licence": "Public domain",
+   "author": "Ford Motor Company"
+  },
+  {
+   "slug": "mg-motor",
+   "name": "MG Motor",
+   "domain": "mgmotor.co.in",
+   "category": "mobility",
+   "aliases": [
+    "mg-motor-india",
+    "morris-garages",
+    "jsw-mg-motor"
+   ],
+   "file": "svg/mg-motor.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:MG_Motor_2021_logo.svg",
+   "licence": "Public domain",
+   "author": "SAIC Motor"
+  },
+  {
+   "slug": "citroen",
+   "name": "Citroen",
+   "domain": "citroen.com",
+   "category": "mobility",
+   "aliases": [],
+   "file": "svg/citroen.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Citroen_2016_logo.svg",
+   "licence": "Public domain",
+   "author": "Groupe PSA"
+  },
+  {
+   "slug": "jeep",
+   "name": "Jeep",
+   "domain": "jeep.com",
+   "category": "mobility",
+   "aliases": [],
+   "file": "svg/jeep.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Jeep_logo.svg",
+   "licence": "Public domain",
+   "author": "AxG"
+  },
+  {
+   "slug": "audi",
+   "name": "Audi",
+   "domain": "audi.com",
+   "category": "mobility",
+   "aliases": [],
+   "file": "png/audi.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.audi.com/apple-touch-icon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "lamborghini",
+   "name": "Lamborghini",
+   "domain": "lamborghini.com",
+   "category": "mobility",
+   "aliases": [
+    "automobili-lamborghini"
+   ],
+   "file": "png/lamborghini.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.lamborghini.com/ico/android-chrome-192x192.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "bentley",
+   "name": "Bentley",
+   "domain": "bentleymotors.com",
+   "category": "mobility",
+   "aliases": [
+    "bentley-motors"
+   ],
+   "file": "svg/bentley.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Bentley.svg",
+   "licence": "CC0",
+   "author": "Kai xzzrs"
+  },
+  {
+   "slug": "rolls-royce-motor-cars",
+   "name": "Rolls-Royce Motor Cars",
+   "domain": "rolls-roycemotorcars.com",
+   "category": "mobility",
+   "aliases": [],
+   "file": "svg/rolls-royce-motor-cars.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Motor_Cars_logo.svg",
+   "licence": "Public domain",
+   "author": null
+  },
+  {
+   "slug": "aston-martin",
+   "name": "Aston Martin",
+   "domain": "astonmartin.com",
+   "category": "mobility",
+   "aliases": [],
+   "file": "svg/aston-martin.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Aston_Martin_wordmark.svg",
+   "licence": "Public domain",
+   "author": "Aston Martin"
+  },
+  {
+   "slug": "jaguar",
+   "name": "Jaguar",
+   "domain": "jaguar.com",
+   "category": "mobility",
+   "aliases": [
+    "jaguar-cars"
+   ],
+   "file": "png/jaguar.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.jaguar.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "land-rover",
+   "name": "Land Rover",
+   "domain": "landrover.com",
+   "category": "mobility",
+   "aliases": [
+    "range-rover"
+   ],
+   "file": "png/land-rover.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.landrover.com/etc.clientlibs/jlr/clientlibs/clientlib-libs/resources/icons/favicon-lrdx.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "volvo",
+   "name": "Volvo",
+   "domain": "volvocars.com",
+   "category": "mobility",
+   "aliases": [
+    "volvo-cars"
+   ],
+   "file": "svg/volvo.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Volvo_logo.svg",
+   "licence": "Public domain",
+   "author": "Designed by Karl-Erik Forsberg in the 1950s."
+  },
+  {
+   "slug": "ferrari",
+   "name": "Ferrari",
+   "domain": "ferrari.com",
+   "category": "mobility",
+   "aliases": [],
+   "file": "svg/ferrari.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Ferrari_wordmark.svg",
+   "licence": "Public domain",
+   "author": "Ferrari"
+  },
+  {
+   "slug": "royal-enfield",
+   "name": "Royal Enfield",
+   "domain": "royalenfield.com",
+   "category": "mobility",
+   "aliases": [],
+   "file": "png/royal-enfield.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.royalenfield.com/content/dam/re-platform-images/favicon/favicon-128x128.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "ktm",
+   "name": "KTM",
+   "domain": "ktm.com",
+   "category": "mobility",
+   "aliases": [],
+   "file": "svg/ktm.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:KTM-Logo.svg",
+   "licence": "Public domain",
+   "author": "Unknown authorUnknown author"
+  },
+  {
+   "slug": "samsung",
+   "name": "Samsung",
+   "domain": "samsung.com",
+   "category": "tech",
+   "aliases": [
+    "samsung-electronics",
+    "samsung-india"
+   ],
+   "file": "png/samsung.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://resources.samsung.com/etc.clientlibs/samsung/clientlibs/consumer/global/clientlib-common/resources/images/app_ico.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "redmi",
+   "name": "Redmi",
+   "domain": "mi.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "svg/redmi.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:REDMI_logo.svg",
+   "licence": "Public domain",
+   "author": "Xiaomi"
+  },
+  {
+   "slug": "poco",
+   "name": "POCO",
+   "domain": "po.co",
+   "category": "tech",
+   "aliases": [],
+   "file": "svg/poco.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:POCO_logo.svg",
+   "licence": "Public domain",
+   "author": "Xiaomi Singapore Pte. Ltd., Xiaomi Technology Netherlands B.V."
+  },
+  {
+   "slug": "oneplus",
+   "name": "OnePlus",
+   "domain": "oneplus.com",
+   "category": "tech",
+   "aliases": [
+    "one-plus"
+   ],
+   "file": "png/oneplus.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://oasis.opstatics.com/content/dam/oasis/oneplus.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "oppo",
+   "name": "OPPO",
+   "domain": "oppo.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/oppo.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.oppo.com/jimu/oppo-site/resources/images/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "vivo-mobile",
+   "name": "Vivo",
+   "domain": "vivo.com",
+   "category": "tech",
+   "aliases": [
+    "vivo-india"
+   ],
+   "file": "png/vivo-mobile.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.vivo.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "realme",
+   "name": "realme",
+   "domain": "realme.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/realme.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://image01.realme.net/general/20240111/1704959188441eb3c2cc816e9406bb0a11105437907b0.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "iqoo",
+   "name": "iQOO",
+   "domain": "iqoo.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/iqoo.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://portalstatic-ex.vivo.com/_nuxt/favicon-iqoo.D8dd7MA_.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "motorola",
+   "name": "Motorola",
+   "domain": "motorola.com",
+   "category": "tech",
+   "aliases": [
+    "moto"
+   ],
+   "file": "svg/motorola.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Motorola_neu.svg",
+   "licence": "Public domain",
+   "author": "Motorola Mobility, LLC"
+  },
+  {
+   "slug": "nokia",
+   "name": "Nokia",
+   "domain": "nokia.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "svg/nokia.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Nokia_2023.svg",
+   "licence": "Public domain",
+   "author": "Lippincott Studio, per source"
+  },
+  {
+   "slug": "nothing",
+   "name": "Nothing",
+   "domain": "nothing.tech",
+   "category": "tech",
+   "aliases": [
+    "nothing-phone"
+   ],
+   "file": "svg/nothing.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Nothing.svg",
+   "licence": "Public domain",
+   "author": null
+  },
+  {
+   "slug": "infinix",
+   "name": "Infinix",
+   "domain": "infinixmobility.com",
+   "category": "tech",
+   "aliases": [
+    "infinix-mobile"
+   ],
+   "file": "png/infinix.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.infinixmobility.com:443/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "tecno",
+   "name": "Tecno",
+   "domain": "tecno-mobile.com",
+   "category": "tech",
+   "aliases": [
+    "tecno-mobile"
+   ],
+   "file": "svg/tecno.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Tecno_Mobile_logo.svg",
+   "licence": "Public domain",
+   "author": "Tecno Mobile"
+  },
+  {
+   "slug": "micromax",
+   "name": "Micromax",
+   "domain": "micromaxinfo.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/micromax.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://micromaxinfo.com/brand/favicon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "huawei",
+   "name": "Huawei",
+   "domain": "huawei.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/huawei.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.huawei.com/-/media/htemplate-home/1.0.1.20251205144752/components/assets/img/apple-touch-icon-precomposed-180.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "lg",
+   "name": "LG",
+   "domain": "lg.com",
+   "category": "tech",
+   "aliases": [
+    "lg-electronics"
+   ],
+   "file": "png/lg.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.lg.com/etc.clientlibs/lge/clientlibs/clientlib-site/resources/images/favicons/android-chrome-512x512.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "philips",
+   "name": "Philips",
+   "domain": "philips.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/philips.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.philips.co.in/c-resources/favicons/favicon-196x196.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "asus",
+   "name": "Asus",
+   "domain": "asus.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/asus.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.asus.com/new_asus_ico_256x256.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "acer",
+   "name": "Acer",
+   "domain": "acer.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "svg/acer.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Acer_2011.svg",
+   "licence": "Public domain",
+   "author": "Acer, Inc."
+  },
+  {
+   "slug": "xbox",
+   "name": "Xbox",
+   "domain": "xbox.com",
+   "category": "gaming",
+   "aliases": [],
+   "file": "png/xbox.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.xbox.com/favicon-512.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "playstation",
+   "name": "PlayStation",
+   "domain": "playstation.com",
+   "category": "gaming",
+   "aliases": [
+    "ps5",
+    "sony-playstation"
+   ],
+   "file": "svg/playstation.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:PlayStation_logo2.svg",
+   "licence": "CC BY-SA 4.0",
+   "author": "Gameposo"
+  },
+  {
+   "slug": "steam",
+   "name": "Steam",
+   "domain": "steampowered.com",
+   "category": "gaming",
+   "aliases": [],
+   "file": "png/steam.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://store.steampowered.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "epic-games",
+   "name": "Epic Games",
+   "domain": "epicgames.com",
+   "category": "gaming",
+   "aliases": [],
+   "file": "png/epic-games.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://epicgames.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "twitch",
+   "name": "Twitch",
+   "domain": "twitch.tv",
+   "category": "gaming",
+   "aliases": [],
+   "file": "svg/twitch.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Twitch_logo.svg",
+   "licence": "Public domain",
+   "author": "Twitch Interactive, Inc."
+  },
+  {
+   "slug": "jpmorgan",
+   "name": "JPMorgan",
+   "domain": "jpmorgan.com",
+   "category": "fintech",
+   "aliases": [
+    "jp-morgan",
+    "j.p.morgan"
+   ],
+   "file": "png/jpmorgan.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.jpmorgan.com/etc.clientlibs/cws/clientlibs/clientlib-base/resources/jpm/images/jpm-favicon-57.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "citi",
+   "name": "Citi",
+   "domain": "citi.com",
+   "category": "fintech",
+   "aliases": [
+    "citibank"
+   ],
+   "file": "png/citi.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.citi.com/cbol-hp-static-assets/assets/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "deutsche-bank",
+   "name": "Deutsche Bank",
+   "domain": "db.com",
+   "category": "fintech",
+   "aliases": [],
+   "file": "png/deutsche-bank.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://prod2.master.dwebcms.db.com/application/themes/default/favicon/android-chrome-512x512.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "dbs-bank",
+   "name": "DBS Bank",
+   "domain": "dbs.com",
+   "category": "fintech",
+   "aliases": [
+    "dbs",
+    "dbs-bank-india"
+   ],
+   "file": "png/dbs-bank.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://dbs.com/",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "amex",
+   "name": "Amex",
+   "domain": "americanexpress.com",
+   "category": "payments",
+   "aliases": [],
+   "file": "png/amex.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://americanexpress.bank.in/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "diners-club",
+   "name": "Diners Club International",
+   "domain": "dinersclub.com",
+   "category": "payments",
+   "aliases": [
+    "diners"
+   ],
+   "file": "svg/diners-club.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Diners_Club_Logo3.svg",
+   "licence": "Public domain",
+   "author": "Discover Financial"
+  },
+  {
+   "slug": "stripe",
+   "name": "Stripe",
+   "domain": "stripe.com",
+   "category": "payments",
+   "aliases": [],
+   "file": "svg/stripe.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Stripe_Logo,_revised_2016.svg",
+   "licence": "Public domain",
+   "author": "Stripe, Inc."
+  },
+  {
+   "slug": "revolut",
+   "name": "Revolut",
+   "domain": "revolut.com",
+   "category": "fintech",
+   "aliases": [],
+   "file": "svg/revolut.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Revolut_logo.svg",
+   "licence": "Public domain",
+   "author": "Revolut Ltd"
+  },
+  {
+   "slug": "google-wallet",
+   "name": "Google Wallet",
+   "domain": "wallet.google",
+   "category": "payments",
+   "aliases": [],
+   "file": "png/google-wallet.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.gstatic.com/marketing-cms/assets/images/8b/0c/118c647e4cf49961b7379a1b99e7/favicon.png=s180",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "samsung-pay",
+   "name": "Samsung Pay",
+   "domain": "pay.samsung.com",
+   "category": "payments",
+   "aliases": [
+    "samsung-wallet"
+   ],
+   "file": "png/samsung-pay.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://d3unf4s5rp9dfh.cloudfront.net/public/favicon-2023.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "cosmos-bank",
+   "name": "Cosmos Bank",
+   "domain": "cosmosbank.com",
+   "category": "fintech",
+   "aliases": [
+    "cosmos-co-operative-bank"
+   ],
+   "file": "png/cosmos-bank.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.cosmos.bank.in/images/cosmos-bank-2019-fevicon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "nainital-bank",
+   "name": "Nainital Bank",
+   "domain": "nainitalbank.co.in",
+   "category": "fintech",
+   "aliases": [],
+   "file": "png/nainital-bank.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://nainitalbank.bank.in/assets/img/apple-touch-icon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "shivalik-small-finance-bank",
+   "name": "Shivalik Small Finance Bank",
+   "domain": "shivalikbank.com",
+   "category": "fintech",
+   "aliases": [
+    "shivalik-bank"
+   ],
+   "file": "png/shivalik-small-finance-bank.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://shivalik.bank.in/public/frontendassets/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "unity-small-finance-bank",
+   "name": "Unity Small Finance Bank",
+   "domain": "theunitybank.com",
+   "category": "fintech",
+   "aliases": [
+    "unity-bank"
+   ],
+   "file": "png/unity-small-finance-bank.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://unity.bank.in/android-icon-192x192.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "slice-small-finance-bank",
+   "name": "North East Small Finance Bank",
+   "domain": "nesfb.com",
+   "category": "fintech",
+   "aliases": [],
+   "file": "png/slice-small-finance-bank.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://slice.bank.in/android-chrome-512x512.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "sidbi",
+   "name": "SIDBI",
+   "domain": "sidbi.in",
+   "category": "fintech",
+   "aliases": [],
+   "file": "png/sidbi.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.sidbi.in/assets/front/images/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "nsdl-payments-bank",
+   "name": "NSDL Payments Bank",
+   "domain": "nsdlbank.com",
+   "category": "payments",
+   "aliases": [],
+   "file": "png/nsdl-payments-bank.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://nsdlpayments.bank.in/assets/layouts/images/icons/favicon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "binance",
+   "name": "Binance",
+   "domain": "binance.com",
+   "category": "fintech",
+   "aliases": [],
+   "file": "svg/binance.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Binance-BNB-Icon-Logo.wine.svg",
+   "licence": "Public domain",
+   "author": "Unknown authorUnknown author"
+  },
+  {
+   "slug": "coinbase",
+   "name": "Coinbase",
+   "domain": "coinbase.com",
+   "category": "fintech",
+   "aliases": [],
+   "file": "png/coinbase.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.coinbase.com/img/favicon/favicon-512.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "coindcx",
+   "name": "CoinDCX",
+   "domain": "coindcx.com",
+   "category": "fintech",
+   "aliases": [],
+   "file": "png/coindcx.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://coindcx.com/website-assets/images/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "wazirx",
+   "name": "WazirX",
+   "domain": "wazirx.com",
+   "category": "fintech",
+   "aliases": [],
+   "file": "png/wazirx.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://wazirx.com/logo.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "coinswitch",
+   "name": "CoinSwitch",
+   "domain": "coinswitch.co",
+   "category": "fintech",
+   "aliases": [
+    "coinswitch-kuber"
+   ],
+   "file": "png/coinswitch.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://coinswitch.co/apple-touch-icon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "delta-exchange",
+   "name": "Delta Exchange",
+   "domain": "delta.exchange",
+   "category": "fintech",
+   "aliases": [],
+   "file": "png/delta-exchange.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.delta.exchange/favicon.ico?v=2",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "policybazaar",
+   "name": "Policybazaar",
+   "domain": "policybazaar.com",
+   "category": "insurance",
+   "aliases": [
+    "policy-bazaar"
+   ],
+   "file": "png/policybazaar.png",
+   "artwork": "pinned",
+   "artwork_url": "https://www.policybazaar.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "pizza-hut",
+   "name": "Pizza Hut",
+   "domain": "pizzahut.co.in",
+   "category": "food",
+   "aliases": [],
+   "file": "svg/pizza-hut.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Pizza_Hut_logo.svg",
+   "licence": "Public domain",
+   "author": "Wyatt1267wyattFAN"
+  },
+  {
+   "slug": "kfc",
+   "name": "KFC",
+   "domain": "kfc.co.in",
+   "category": "food",
+   "aliases": [],
+   "file": "svg/kfc.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:KFC_logotype.svg",
+   "licence": "Public domain",
+   "author": "Yum! Ltd."
+  },
+  {
+   "slug": "burger-king",
+   "name": "Burger King",
+   "domain": "burgerking.com",
+   "category": "food",
+   "aliases": [
+    "burger-king-india"
+   ],
+   "file": "png/burger-king.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.bk.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "subway",
+   "name": "Subway",
+   "domain": "subway.com",
+   "category": "food",
+   "aliases": [],
+   "file": "png/subway.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://subway.in/logo512.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "coca-cola",
+   "name": "Coca-Cola",
+   "domain": "coca-cola.com",
+   "category": "food",
+   "aliases": [],
+   "file": "svg/coca-cola.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Coca-Cola_logo.svg",
+   "licence": "Public domain",
+   "author": "The Coca-Cola Company"
+  },
+  {
+   "slug": "pepsi",
+   "name": "Pepsi",
+   "domain": "pepsi.com",
+   "category": "food",
+   "aliases": [],
+   "file": "svg/pepsi.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Pepsi_2023.svg",
+   "licence": "Public domain",
+   "author": "™/®PepsiCo, Inc."
+  },
+  {
+   "slug": "red-bull",
+   "name": "Red Bull",
+   "domain": "redbull.com",
+   "category": "food",
+   "aliases": [],
+   "file": "png/red-bull.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://img.redbull.com/images/t_android-touch-icon_384/favicons/www.redbull.com/single-bull/android-chrome-384.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "nestle",
+   "name": "Nestle",
+   "domain": "nestle.com",
+   "category": "food",
+   "aliases": [],
+   "file": "svg/nestle.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Nestl%C3%A9_textlogo.svg",
+   "licence": "Public domain",
+   "author": "Société des Produits Nestlé S.A."
+  },
+  {
+   "slug": "maggi",
+   "name": "Maggi",
+   "domain": "maggi.in",
+   "category": "food",
+   "aliases": [],
+   "file": "png/maggi.png",
+   "artwork": "pinned",
+   "artwork_url": "https://www.maggi.in/",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "cadbury",
+   "name": "Cadbury",
+   "domain": "cadbury.co.uk",
+   "category": "food",
+   "aliases": [],
+   "file": "png/cadbury.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.cadbury.co.uk/icons/icon-256x256.png?v=1fae1cef388efeb8802bc4d60c174914",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "magicpin",
+   "name": "magicpin",
+   "domain": "magicpin.in",
+   "category": "food",
+   "aliases": [],
+   "file": "png/magicpin.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://static.magicpin.com/samara/media/blog/13-04-2023-favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "booking-com",
+   "name": "Booking.com",
+   "domain": "booking.com",
+   "category": "travel",
+   "aliases": [],
+   "file": "png/booking-com.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://booking.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "agoda",
+   "name": "Agoda",
+   "domain": "agoda.com",
+   "category": "travel",
+   "aliases": [],
+   "file": "svg/agoda.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Agoda_logo.svg",
+   "licence": "Public domain",
+   "author": "Booking Holdings"
+  },
+  {
+   "slug": "airasia",
+   "name": "AirAsia",
+   "domain": "airasia.com",
+   "category": "travel",
+   "aliases": [
+    "air-asia"
+   ],
+   "file": "svg/airasia.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:AirAsia_New_Logo.svg",
+   "licence": "Public domain",
+   "author": "AirAsia"
+  },
+  {
+   "slug": "emirates",
+   "name": "Emirates",
+   "domain": "emirates.com",
+   "category": "travel",
+   "aliases": [
+    "emirates-airline"
+   ],
+   "file": "svg/emirates.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Emirates_Logo.svg",
+   "licence": "Public domain",
+   "author": "The Emirates Group"
+  },
+  {
+   "slug": "qatar-airways",
+   "name": "Qatar Airways",
+   "domain": "qatarairways.com",
+   "category": "travel",
+   "aliases": [],
+   "file": "svg/qatar-airways.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Qatar_Airways_logo.svg",
+   "licence": "Public domain",
+   "author": "Qatar Airways"
+  },
+  {
+   "slug": "etihad-airways",
+   "name": "Etihad Airways",
+   "domain": "etihad.com",
+   "category": "travel",
+   "aliases": [
+    "etihad"
+   ],
+   "file": "svg/etihad-airways.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Etihad-airways-logo.svg",
+   "licence": "Public domain",
+   "author": "Moheen Reeyad"
+  },
+  {
+   "slug": "singapore-airlines",
+   "name": "Singapore Airlines",
+   "domain": "singaporeair.com",
+   "category": "travel",
+   "aliases": [],
+   "file": "svg/singapore-airlines.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Singapore_Airlines_Logo.svg",
+   "licence": "Public domain",
+   "author": "EEIM Vectorization: Sushant savla"
+  },
+  {
+   "slug": "lufthansa",
+   "name": "Lufthansa",
+   "domain": "lufthansa.com",
+   "category": "travel",
+   "aliases": [],
+   "file": "png/lufthansa.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://lufthansa.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "british-airways",
+   "name": "British Airways",
+   "domain": "britishairways.com",
+   "category": "travel",
+   "aliases": [],
+   "file": "svg/british-airways.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:British_Airways.svg",
+   "licence": "Public domain",
+   "author": "Designed by Newell &amp; Sorell"
+  },
+  {
+   "slug": "air-france",
+   "name": "Air France",
+   "domain": "airfrance.com",
+   "category": "travel",
+   "aliases": [],
+   "file": "svg/air-france.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Air_France_Logo.svg",
+   "licence": "Public domain",
+   "author": "Air France"
+  },
+  {
+   "slug": "thai-airways",
+   "name": "Thai Airways",
+   "domain": "thaiairways.com",
+   "category": "travel",
+   "aliases": [
+    "thai-airways-international"
+   ],
+   "file": "svg/thai-airways.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Thai_Airways_logo.svg",
+   "licence": "Public domain",
+   "author": "Thai Airways"
+  },
+  {
+   "slug": "malaysia-airlines",
+   "name": "Malaysia Airlines",
+   "domain": "malaysiaairlines.com",
+   "category": "travel",
+   "aliases": [],
+   "file": "png/malaysia-airlines.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.malaysiaairlines.com/etc.clientlibs/mh/clientlibs/clientlib-vue/resources/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "srilankan-airlines",
+   "name": "SriLankan Airlines",
+   "domain": "srilankan.com",
+   "category": "travel",
+   "aliases": [
+    "sri-lankan-airlines"
+   ],
+   "file": "png/srilankan-airlines.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.srilankan.com/assets/img/SriLankanAirlines.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "cathay-pacific",
+   "name": "Cathay Pacific",
+   "domain": "cathaypacific.com",
+   "category": "travel",
+   "aliases": [],
+   "file": "svg/cathay-pacific.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Cathay_Pacific_Ltd._logo.svg",
+   "licence": "Public domain",
+   "author": "Cathay Pacific"
+  },
+  {
+   "slug": "turkish-airlines",
+   "name": "Turkish Airlines",
+   "domain": "turkishairlines.com",
+   "category": "travel",
+   "aliases": [],
+   "file": "svg/turkish-airlines.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Turkish_Airlines_logo_2019.svg",
+   "licence": "Public domain",
+   "author": "Based on https://www.turkishairlines.com/en-us/press-room/logo-archive/index.html"
+  },
+  {
+   "slug": "alliance-air",
+   "name": "Alliance Air",
+   "domain": "allianceair.in",
+   "category": "travel",
+   "aliases": [],
+   "file": "png/alliance-air.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://allianceair.in/aaalicon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "star-air",
+   "name": "Star Air",
+   "domain": "starair.in",
+   "category": "travel",
+   "aliases": [],
+   "file": "png/star-air.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://starair.in/content/Images/icon/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "fly91",
+   "name": "FLY91",
+   "domain": "fly91.in",
+   "category": "travel",
+   "aliases": [],
+   "file": "png/fly91.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://fly91.in/sites/default/files/favicon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "dtdc",
+   "name": "DTDC",
+   "domain": "dtdc.in",
+   "category": "mobility",
+   "aliases": [],
+   "file": "png/dtdc.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://cdn-assets.dtdc.com/dtdc-web2.0/uploads/2025/08/favicon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "ekart",
+   "name": "Ekart",
+   "domain": "ekartlogistics.in",
+   "category": "mobility",
+   "aliases": [
+    "ekart-logistics"
+   ],
+   "file": "png/ekart.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://ekartlogistics.in/",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "uber-eats",
+   "name": "Uber Eats",
+   "domain": "ubereats.com",
+   "category": "food",
+   "aliases": [],
+   "file": "png/uber-eats.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://tb-static.uber.com/prod/eats-web-feed/static/icon/eats.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "udemy",
+   "name": "Udemy",
+   "domain": "udemy.com",
+   "category": "education",
+   "aliases": [],
+   "file": "svg/udemy.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Udemy_logo.svg",
+   "licence": "Public domain",
+   "author": "Udemy"
+  },
+  {
+   "slug": "khan-academy",
+   "name": "Khan Academy",
+   "domain": "khanacademy.org",
+   "category": "education",
+   "aliases": [],
+   "file": "png/khan-academy.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.khanacademy.org/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "leetcode",
+   "name": "LeetCode",
+   "domain": "leetcode.com",
+   "category": "education",
+   "aliases": [],
+   "file": "png/leetcode.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://leetcode.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "geeksforgeeks",
+   "name": "GeeksforGeeks",
+   "domain": "geeksforgeeks.org",
+   "category": "education",
+   "aliases": [
+    "geeks-for-geeks"
+   ],
+   "file": "png/geeksforgeeks.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://media.geeksforgeeks.org/wp-content/cdn-uploads/gfg_favicon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "hackerrank",
+   "name": "HackerRank",
+   "domain": "hackerrank.com",
+   "category": "education",
+   "aliases": [],
+   "file": "png/hackerrank.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.hackerrank.com:443/_sherpa/assets/static/apple-touch-icon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "wikipedia",
+   "name": "Wikipedia",
+   "domain": "wikipedia.org",
+   "category": "education",
+   "aliases": [],
+   "file": "png/wikipedia.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.wikipedia.org/static/apple-touch/wikipedia.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "shaadi-com",
+   "name": "Shaadi.com",
+   "domain": "shaadi.com",
+   "category": "tech",
+   "aliases": [
+    "shaadi"
+   ],
+   "file": "png/shaadi-com.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://img2.shaadi.com/assests/2021/images/favicon-32.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "tinder",
+   "name": "Tinder",
+   "domain": "tinder.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/tinder.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://tinder.com/static/android-chrome-512x512.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "docker",
+   "name": "Docker",
+   "domain": "docker.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/docker.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.docker.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "vercel",
+   "name": "Vercel",
+   "domain": "vercel.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "png/vercel.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-256x256.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "firebase",
+   "name": "Firebase",
+   "domain": "firebase.google.com",
+   "category": "tech",
+   "aliases": [],
+   "file": "svg/firebase.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Firebase_Logo.svg",
+   "licence": "Public domain",
+   "author": "Google Inc."
+  },
+  {
+   "slug": "firefox",
+   "name": "Firefox",
+   "domain": "firefox.com",
+   "category": "tech",
+   "aliases": [
+    "mozilla-firefox"
+   ],
+   "file": "png/firefox.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.firefox.com/media/img/favicons/firefox/browser/favicon-196x196.59e3822720be.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "quora",
+   "name": "Quora",
+   "domain": "quora.com",
+   "category": "media",
+   "aliases": [],
+   "file": "png/quora.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://quora.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "yahoo",
+   "name": "Yahoo",
+   "domain": "yahoo.com",
+   "category": "tech",
+   "aliases": [
+    "yahoo!"
+   ],
+   "file": "png/yahoo.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://s.yimg.com/cv/apiv2/icons/yahoo.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "bharat-gas",
+   "name": "Bharat Gas",
+   "domain": "ebharatgas.com",
+   "category": "mobility",
+   "aliases": [
+    "bharatgas"
+   ],
+   "file": "svg/bharat-gas.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Bharat_Petroleum_logo.svg",
+   "licence": "Public domain",
+   "author": "Bharat Petroleum Corporation Limited"
+  },
+  {
+   "slug": "hp-gas",
+   "name": "HP Gas",
+   "domain": "myhpgas.in",
+   "category": "mobility",
+   "aliases": [
+    "hindustan-petroleum"
+   ],
+   "file": "svg/hp-gas.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Hindustan_Petroleum_logo.svg",
+   "licence": "Public domain",
+   "author": "Hindustan Petroleum Corporation Limited"
+  },
+  {
+   "slug": "indian-oil",
+   "name": "Indian Oil",
+   "domain": "iocl.com",
+   "category": "mobility",
+   "aliases": [
+    "indianoil"
+   ],
+   "file": "svg/indian-oil.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Indian_Oil_Logo.svg",
+   "licence": "Public domain",
+   "author": "Indian Oil"
+  },
+  {
+   "slug": "bharat-petroleum",
+   "name": "Bharat Petroleum",
+   "domain": "bharatpetroleum.in",
+   "category": "mobility",
+   "aliases": [],
+   "file": "svg/bharat-petroleum.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Bharat_Petroleum_logo.svg",
+   "licence": "Public domain",
+   "author": "Bharat Petroleum Corporation Limited"
+  },
+  {
+   "slug": "adani",
+   "name": "Adani",
+   "domain": "adani.com",
+   "category": "commerce",
+   "aliases": [
+    "adani-group"
+   ],
+   "file": "png/adani.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.adani.com/-/media/project/adaniv1/icons/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "godrej",
+   "name": "Godrej",
+   "domain": "godrej.com",
+   "category": "commerce",
+   "aliases": [
+    "godrej-group"
+   ],
+   "file": "svg/godrej.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Godrej_Logo.svg",
+   "licence": "Public domain",
+   "author": "Globus"
+  },
+  {
+   "slug": "aditya-birla-group",
+   "name": "Aditya Birla Group",
+   "domain": "adityabirla.com",
+   "category": "commerce",
+   "aliases": [
+    "aditya-birla"
+   ],
+   "file": "png/aditya-birla-group.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.adityabirla.com/favicon.ico",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "tvs",
+   "name": "TVS",
+   "domain": "tvsmotor.com",
+   "category": "mobility",
+   "aliases": [],
+   "file": "png/tvs.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://www.tvsmotor.com/assets/img/Tvsfavicon.png",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "hero",
+   "name": "Hero",
+   "domain": "heromotocorp.com",
+   "category": "mobility",
+   "aliases": [],
+   "file": "svg/hero.svg",
+   "artwork": "commons",
+   "artwork_url": "https://commons.wikimedia.org/wiki/File:Hero_MotoCorp.svg",
+   "licence": "Public domain",
+   "author": "Hero MotoCorp"
+  },
+  {
+   "slug": "capitalmind-mutual-fund",
+   "name": "Capitalmind Mutual Fund",
+   "domain": "capitalmindmf.com",
+   "category": "mutual-fund",
+   "aliases": [
+    "capitalmind"
+   ],
+   "file": "png/capitalmind-mutual-fund.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://capitalmindmf.com/",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "wealth-company-mutual-fund",
+   "name": "The Wealth Company Mutual Fund",
+   "domain": "wealthcompanyamc.in",
+   "category": "mutual-fund",
+   "aliases": [
+    "the-wealth-company"
+   ],
+   "file": "png/wealth-company-mutual-fund.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://wealthcompanyamc.in/",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "abakkus-mutual-fund",
+   "name": "Abakkus Mutual Fund",
+   "domain": "abakkusinvest.com",
+   "category": "mutual-fund",
+   "aliases": [
+    "abakkus",
+    "abakkusmf.com"
+   ],
+   "file": "png/abakkus-mutual-fund.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://abakkusinvest.com/",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "alphagrep-mutual-fund",
+   "name": "AlphaGrep Mutual Fund",
+   "domain": "alphagrepmf.ai",
+   "category": "mutual-fund",
+   "aliases": [
+    "alphagrep"
+   ],
+   "file": "png/alphagrep-mutual-fund.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://alphagrepmf.ai/",
+   "licence": null,
+   "author": null
+  },
+  {
+   "slug": "ask-mutual-fund",
+   "name": "ASK Mutual Fund",
+   "domain": "askfinancials.com",
+   "category": "mutual-fund",
+   "aliases": [
+    "ask-investment-managers"
+   ],
+   "file": "png/ask-mutual-fund.png",
+   "artwork": "site-icon",
+   "artwork_url": "https://askfinancials.com/",
    "licence": null,
    "author": null
   }

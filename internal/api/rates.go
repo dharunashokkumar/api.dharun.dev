@@ -143,6 +143,27 @@ var expiryRules = map[string]struct {
 	"bse": {time.Thursday, "Sensex weekly options", "Monthly futures and options: Sensex, Bankex, Sensex 50 and stocks"},
 }
 
+// expiryYears names the years whose expiries can be worked out: those with a list of
+// market holidays, which is the same for both exchanges.
+func (s *Server) expiryYears() string {
+	var years []string
+	if set := s.data("holidays-market"); set != nil {
+		if rows, err := set.rows(`SELECT DISTINCT year FROM holidays WHERE type = 'market' AND year >= 2025 ORDER BY year`); err == nil {
+			defer rows.Close()
+			for rows.Next() {
+				var year string
+				if rows.Scan(&year) == nil {
+					years = append(years, year)
+				}
+			}
+		}
+	}
+	if len(years) == 0 {
+		return "No year is available now."
+	}
+	return "Years available: " + strings.Join(years, ", ") + "."
+}
+
 func (s *Server) handleExpiries(w http.ResponseWriter, r *http.Request) {
 	query := r.URL.Query()
 	exchange := strings.ToLower(query.Get("exchange"))
@@ -183,7 +204,7 @@ func (s *Server) handleExpiries(w http.ResponseWriter, r *http.Request) {
 		start = time.Date(2025, 9, 1, 0, 0, 0, 0, time.UTC)
 	}
 	if !book.covers(start) {
-		s.notFound(w, r, book.uncovered(start))
+		s.notFound(w, r, "No holiday list for "+strings.ToUpper(exchange)+" trading in "+strconv.Itoa(year)+" yet, so expiries cannot be worked out for that year. "+s.expiryYears())
 		return
 	}
 	weekly := query.Get("weekly") != "false"

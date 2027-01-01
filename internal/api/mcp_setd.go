@@ -96,6 +96,7 @@ func init() {
 			map[string]string{"algo": "algo", "key": "key"}),
 		mcpTool{
 			Name:        "check_color_contrast",
+			route:       "/v1/color/contrast",
 			Description: "WCAG contrast ratio between a text colour and its background, which levels it passes (AA, AAA), and a nearby text colour that passes AA.",
 			InputSchema: schema([]string{"fg", "bg"}, map[string]any{"fg": text("Text colour: hex, rgb(), hsl() or a name."), "bg": text("Background colour.")}),
 			path: func(args map[string]any) (string, error) {
@@ -104,6 +105,7 @@ func init() {
 		},
 		mcpTool{
 			Name:        "preview_link",
+			route:       "/v1/unfurl",
 			Description: "Title, description, image, icon and site name of a web page, as a chat app shows it (Open Graph and Twitter tags), fetched from India.",
 			InputSchema: schema([]string{"url"}, map[string]any{"url": text("An http or https address.")}),
 			path: func(args map[string]any) (string, error) {
@@ -113,6 +115,7 @@ func init() {
 		},
 		mcpTool{
 			Name:        "read_web_page",
+			route:       "/v1/read",
 			Description: "Fetch one web page and return its main content as clean Markdown, with its title. Respects robots.txt. Needs a free API key.",
 			InputSchema: schema([]string{"url"}, map[string]any{"url": text("The page's address."), "full": map[string]any{"type": "boolean", "description": "Keep navigation, headers and footers."}}),
 			path: func(args map[string]any) (string, error) {

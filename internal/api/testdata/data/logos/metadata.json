@@ -1549,6 +1549,112 @@
    "delisted_on": null,
    "aliases": [],
    "logo_id": null
+  },
+  {
+   "id": "NSE:HDFCAMC",
+   "exchange": "NSE",
+   "ticker": "HDFCAMC",
+   "file": "nse/NSE_HDFCAMC.svg",
+   "company_name": "HDFC Asset Management Co. Ltd.",
+   "sector": "Finance",
+   "industry": "Investment Managers",
+   "one_liner": "HDFC Asset Management Co. Ltd. operates in the Investment Managers industry within the Finance sector.",
+   "isin": "INE127D01025",
+   "currency": "INR",
+   "market_cap": 978330289329,
+   "security_type": "stock",
+   "security_subtype": "common",
+   "is_index_constituent": true,
+   "indexes": [
+    {
+     "name": "Nifty 500",
+     "symbol": "NSE:CNX500"
+    },
+    {
+     "name": "Nifty Next 50",
+     "symbol": "NSE:NIFTYJR"
+    },
+    {
+     "name": "Nifty 200",
+     "symbol": "NSE:CNX200"
+    },
+    {
+     "name": "Nifty 100",
+     "symbol": "NSE:CNX100"
+    },
+    {
+     "name": "Nifty Total Market",
+     "symbol": "NSE:NIFTY_TOTAL_MKT"
+    },
+    {
+     "name": "Nifty 500 MultiCap 50:25:25",
+     "symbol": "NSE:NIFTY500_MULTICAP"
+    },
+    {
+     "name": "Nifty LargeMidCap 250",
+     "symbol": "NSE:NIFTY_LARGEMID250"
+    },
+    {
+     "name": "Nifty Capital Markets",
+     "symbol": "NSE:NIFTY_CAPITAL_MKT"
+    },
+    {
+     "name": "Nifty Financial Services Ex-Bank",
+     "symbol": "NSE:NIFTY_FINSEREXBNK"
+    },
+    {
+     "name": "Nifty 500 Equal Weight",
+     "symbol": "NSE:NIFTY500_EW"
+    },
+    {
+     "name": "Nifty 100 Equal Weight",
+     "symbol": "NSE:NIFTY100EQUALWEIGHT"
+    },
+    {
+     "name": "Nifty Dividend Opportunities 50",
+     "symbol": "NSE:CNXDIVIDOPPT"
+    },
+    {
+     "name": "Nifty India New Age Consumption",
+     "symbol": "NSE:NIFTY_NEW_CONSUMP"
+    },
+    {
+     "name": "Nifty 200 Quality 30",
+     "symbol": "NSE:NIFTY200QUALTY30"
+    },
+    {
+     "name": "Nifty High Beta 50",
+     "symbol": "NSE:NIFTY_HIGHBETA_50"
+    },
+    {
+     "name": "Nifty 100 Quality 30",
+     "symbol": "NSE:NIFTYQUALITY30"
+    },
+    {
+     "name": "Nifty 500 Quality 50",
+     "symbol": "NSE:NIFTY500_QLTY50"
+    },
+    {
+     "name": "Nifty 500 LargeMidSmall Equal-Cap",
+     "symbol": "NSE:NIFTY500_LMS_EQL"
+    },
+    {
+     "name": "Nifty 500 Multifactor MQVLv 50",
+     "symbol": "NSE:NIFTY500_MQVLV50"
+    },
+    {
+     "name": "Nifty 500 Multicap Momentum Quality 50",
+     "symbol": "NSE:NIFTY_MULTI_MQ_50"
+    },
+    {
+     "name": "Nifty Alpha Quality Low-Volatility 30",
+     "symbol": "NSE:NIFTY_AQL_30"
+    }
+   ],
+   "listed": true,
+   "delisted_on": null,
+   "aliases": [],
+   "logo_id": "hdfc"
   }
  ]
 }

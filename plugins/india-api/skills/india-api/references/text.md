@@ -1,6 +1,6 @@
 # Text tools API
 
-> Chunk documents, redact identifiers and names, moderate, count tokens, detect language.
+> Chunk documents, redact identifiers and names, count tokens, detect language.
 
 Tools for working with text, especially in AI and retrieval pipelines. Send short text as ?text=, or POST it as text/plain, or as JSON {"text": ...} with the options beside it. Nothing you send is logged or kept. Each request counts as 10 against the rate limit.
 
@@ -76,26 +76,6 @@ Parameters:
 - `text` (query): The text (or POST it).
 
 Example: https://api.dharun.dev/v1/text/language?text=%E0%AE%85%E0%AE%95%E0%AE%B0+%E0%AE%AE%E0%AF%81%E0%AE%A4%E0%AE%B2+%E0%AE%8E%E0%AE%B4%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%86%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AE%BE%E0%AE%AE%E0%AF%8D+%E0%AE%86%E0%AE%A4%E0%AE%BF+%E0%AE%AA%E0%AE%95%E0%AE%B5%E0%AE%A9%E0%AF%8D+%E0%AE%AE%E0%AF%81%E0%AE%A4%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AF%87+%E0%AE%89%E0%AE%B2%E0%AE%95%E0%AF%81&utm_medium=skill
-
-## Score text for abuse, Hinglish and Tanglish included
-
-`GET /v1/text/moderate`, also `POST`
-
-Three classifiers each score the text from 0 to 1: a general multilingual one (toxic), one for Hindi typed in Roman letters (profanity, harassment, hate_speech, caste, communal, regional, misogyny) and one for Tamil typed in Roman letters (offensive). flagged says whether any score reached the threshold. Up to 4,000 characters; the first 256 tokens are read. Scores are a model's guess: use them to sort or to ask a person, not to decide alone.
-
-POST body: The text. Send it as `text/plain`, or as JSON `{"text": "..."}` with the other options beside it.
-
-Needs a free API key (https://api.dharun.dev/signup), sent as `Authorization: Bearer <key>` or `X-API-Key`; without one the answer is `401 key_required`. With a key: 500 model requests a day.
-
-What you send is never written to the log, and the answer is not cached.
-
-Parameters:
-
-- `text` (query): The text (or POST it).
-- `threshold` (query): Score at which flagged becomes true, between 0 and 1. Default 0.5.
-- `models` (query): Comma-separated: general, hinglish, tanglish. Default all three.
-
-Example: https://api.dharun.dev/v1/text/moderate?text=tu+bahut+bakwas+aadmi+hai&utm_medium=skill
 
 ## Guides
 

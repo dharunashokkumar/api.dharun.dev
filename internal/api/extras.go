@@ -115,6 +115,7 @@ func (s *Server) registerMore() {
 	s.handle("station", costLight, "GET /v1/stations/zones", s.handleStationZones)
 	s.handle("panchang", costHeavy, "GET /v1/panchang/{date}", s.handlePanchang)
 	s.handle("sun_moon", costLight, "GET /v1/sun-moon/{date}", s.handleSunMoon)
+	s.handle("muhurat", costLight, "GET /v1/muhurat/{date}", s.handleMuhurat)
 	s.handle("propagation", costLight, "GET /v1/propagation", s.handlePropagation)
 	s.handle("satellites", costLight, "GET /v1/satellites", s.handleSatellites)
 	s.handle("satellite", costLight, "GET /v1/satellites/{id}", s.handleSatellite)

@@ -20,7 +20,7 @@ var toolSetRules = []struct {
 }{
 	{"network", []string{"dns", "email", "traceroute", "whois", "tls", "ipv6", "probe", "icon", "lookup_ip", "preview_link", "read_web_page"}},
 	{"files", []string{"image", "pdf", "barcode", "qr_code", "invoice", "typst", "speech", "audio", "transcribe", "noise", "background", "chart", "code_image", "read_text_in_image", "document", "aadhaar", "receipt", "cheque", "statement"}},
-	{"dates", []string{"holiday", "today", "panchang", "sun_moon", "festival", "date", "cron", "time_zone", "working", "satellite"}},
+	{"dates", []string{"holiday", "today", "panchang", "muhurat", "sun_moon", "sun_and_moon", "festival", "date", "cron", "time_zone", "working", "satellite"}},
 	{"money", []string{"calculate", "gst", "rbi", "gold", "mutual", "expiries", "index", "compan", "logo", "ifsc", "bank", "upi", "payment", "words", "indian_number", "hsn"}},
 	{"text", []string{"translat", "moderate", "embed", "rerank", "chunk", "redact", "tamil", "braille", "keyboard", "letters", "compare_texts", "data_format", "hash", "jwt", "regex", "thirukkural", "fake", "ids", "color"}},
 }
@@ -78,7 +78,7 @@ func (s *Server) handleMCPTools(w http.ResponseWriter, r *http.Request) {
 		score       int
 	}
 	var out []found
-	for _, tool := range mcpTools {
+	for _, tool := range offeredTools() {
 		if tool.Name == "find_tool" {
 			continue
 		}

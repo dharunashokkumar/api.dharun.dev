@@ -12,6 +12,8 @@ import (
 	"unicode"
 
 	"golang.org/x/text/unicode/norm"
+
+	"github.com/dharunashokkumar/api.dharun.dev/internal/dataset"
 )
 
 // company is one listed company. The set is small (a few thousand), so it lives in
@@ -45,6 +47,7 @@ type companyIndex struct {
 	byISIN     map[string][]*company
 	byIssuer   map[string][]*company // the first seven characters of an INE ISIN: one issuing company
 	byAlias    map[string][]*company // earlier tickers, exact and punctuation-insensitive
+	byName     map[string]*company   // the company name without Ltd and the like; nil where two share it. Logos only.
 	sectors    []string
 	indexNames []string
 }
@@ -61,7 +64,7 @@ var (
 
 func newCompanyIndex() *companyIndex {
 	return &companyIndex{byExact: map[string][]*company{}, byLoose: map[string][]*company{}, byISIN: map[string][]*company{},
-		byIssuer: map[string][]*company{}, byAlias: map[string][]*company{}}
+		byIssuer: map[string][]*company{}, byAlias: map[string][]*company{}, byName: map[string]*company{}}
 }
 
 func loadCompanies(logos *handle) (*companyIndex, error) {
@@ -135,6 +138,12 @@ func loadCompanies(logos *handle) (*companyIndex, error) {
 			if loose := looseKey(alias); loose != alias {
 				index.byAlias[loose] = append(index.byAlias[loose], entry)
 			}
+		}
+		if name := looseKey(dataset.ShortCompanyName(c.Company)); len(name) >= 3 && c.Listed {
+			if _, taken := index.byName[name]; taken {
+				entry = nil
+			}
+			index.byName[name] = entry
 		}
 		if c.Sector != "" {
 			sectors[c.Sector] = true
@@ -399,8 +408,10 @@ func setToSorted(set map[string]bool) []string {
 
 type companyView struct {
 	*company
-	Logo  map[string]string `json:"logo"`
-	Links map[string]string `json:"links"`
+	Listing      *companyListing      `json:"listing"`      // null for a company NSE does not list
+	Registration *companyRegistration `json:"registration"` // null when the register has no single company of this name
+	Logo         map[string]string    `json:"logo"`
+	Links        map[string]string    `json:"links"`
 }
 
 // symbolRef is the "NSE:TCS" form used in links: unambiguous and readable in a URL.
@@ -412,8 +423,11 @@ func symbolRef(c *company) string {
 func (s *Server) companyView(r *http.Request, c *company) companyView {
 	base := s.origin(r) + "/v1"
 	ref := symbolRef(c)
+	listing := s.listingOf(c)
 	return companyView{
-		company: c,
+		company:      c,
+		Listing:      listing,
+		Registration: s.registrationOf(c, listing),
 		Logo: map[string]string{
 			"svg": base + "/logos/" + ref,
 			"png": base + "/logos/" + ref + "?format=png&size=128",

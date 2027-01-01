@@ -19,10 +19,9 @@ var pictureFormatParam = param{Name: "format", In: "query", Type: "string", Enum
 func withPart4(groups []apiGroup) []apiGroup {
 	for i := range groups {
 		if groups[i].ID == "images" {
-			groups[i].Tagline = "Share images, code screenshots, avatars, placeholders and charts from a URL."
 			groups[i].Endpoints = append(groups[i].Endpoints,
 				endpoint{
-					Path: "/v1/avatar/{name}", Summary: "Avatar with initials", Image: true,
+					Path: "/v1/avatar/{name}", Retired: retiringMarch2027("An SVG with the initials, drawn in your page."), Summary: "Avatar with initials", Image: true,
 					Doc:     "A round (or square) tile with a person's initials, its colour fixed by the name, for user lists and comments. Initials in Indian scripts keep their vowel signs and conjuncts. SVG by default; a .png suffix or format=png gives PNG.",
 					Example: "/v1/avatar/Priya%20Raman",
 					Params: []param{
@@ -36,7 +35,7 @@ func withPart4(groups []apiGroup) []apiGroup {
 					},
 				},
 				endpoint{
-					Path: "/v1/placeholder/{size}", Summary: "Placeholder image", Image: true,
+					Path: "/v1/placeholder/{size}", Retired: retiringMarch2027("An SVG box drawn in your page; for a card with a title, /v1/og-image."), Summary: "Placeholder image", Image: true,
 					Doc:     "A plain box with its size (or your text) in the middle, for mock-ups and layouts.",
 					Example: "/v1/placeholder/600x400",
 					Params: []param{
@@ -48,7 +47,7 @@ func withPart4(groups []apiGroup) []apiGroup {
 					},
 				},
 				endpoint{
-					Path: "/v1/chart", Summary: "Chart image from numbers", Image: true, Post: true,
+					Path: "/v1/chart", Retired: retiringMarch2027("A chart library: Chart.js in a page, matplotlib or Vega on a server."), Summary: "Chart image from numbers", Image: true, Post: true,
 					Doc:         "A bar, line, pie or sparkline chart as SVG or PNG, for emails, chat bots, READMEs and anywhere JavaScript charts cannot run. Axis values are written the Indian way (K, L, Cr). In the query: values=3,5,2 (repeat values for more series, with names to name them) and labels=Jan,Feb,Mar. Counts as 10 against the rate limit.",
 					Body:        `A chart as JSON: {"type": "bar", "title": "...", "labels": [...], "series": [{"name": "...", "values": [...], "color": "2563eb"}], "width": 800, "height": 450}.`,
 					Example:     "/v1/chart?type=bar&title=Sales%20by%20quarter&labels=Q1,Q2,Q3,Q4&values=12,19,9,15",

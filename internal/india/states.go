@@ -33,7 +33,7 @@ var States = []State{
 	{Code: "JK", Name: "Jammu and Kashmir", Type: "union_territory", GSTCode: "01", VehicleCodes: []string{"JK"}, aliases: []string{"jammu & kashmir"}},
 	{Code: "JH", Name: "Jharkhand", Type: "state", GSTCode: "20", VehicleCodes: []string{"JH"}},
 	{Code: "KA", Name: "Karnataka", Type: "state", GSTCode: "29", VehicleCodes: []string{"KA"}},
-	{Code: "KL", Name: "Kerala", Type: "state", GSTCode: "32", VehicleCodes: []string{"KL"}},
+	{Code: "KL", Name: "Kerala", Type: "state", GSTCode: "32", VehicleCodes: []string{"KL"}, aliases: []string{"keralam"}},
 	{Code: "LA", Name: "Ladakh", Type: "union_territory", GSTCode: "38", VehicleCodes: []string{"LA"}},
 	{Code: "LD", Name: "Lakshadweep", Type: "union_territory", GSTCode: "31", VehicleCodes: []string{"LD"}},
 	{Code: "MP", Name: "Madhya Pradesh", Type: "state", GSTCode: "23", VehicleCodes: []string{"MP"}, aliases: []string{"madhy pradesh"}},

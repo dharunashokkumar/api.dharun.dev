@@ -8,7 +8,7 @@ package api
 
 func endpointCount() int {
 	count := 0
-	for _, group := range catalog {
+	for _, group := range listed {
 		count += len(group.Endpoints)
 	}
 	return count
@@ -225,9 +225,10 @@ const htmlDocs = `
 <script>if (matchMedia("(min-width: 62.51rem)").matches) document.getElementById("ref-all").open = true;</script>
 </div></aside>
 <article class="ref-main">
-{{if not .IntroOnField}}<p class="ref-intro">{{.Intro}}</p>{{end}}
+{{with .Going}}<p class="aside" id="retiring"><strong>This API is being retired. It works as before until {{.Until}}, and then stops.</strong> Few people use it. Each endpoint below says what to use instead. <a href="` + retirementPage + `">Everything that is going, and why</a></p>
+{{end}}{{if not .IntroOnField}}<p class="ref-intro">{{.Intro}}</p>{{end}}
 <div class="ref-facts">
-<nav aria-label="On this page"><h2>On this page</h2><ul>{{range .Endpoints}}<li><a href="#{{.Anchor}}">{{.Summary}}</a></li>{{end}}{{if .Sources}}<li><a href="#source">Data source and licence</a></li>{{end}}{{if .Guides}}<li><a href="#guides">Guides</a></li>{{end}}</ul></nav>
+<nav aria-label="On this page"><h2>On this page</h2><ul>{{range .Endpoints}}<li><a href="#{{.Anchor}}">{{.Summary}}</a></li>{{end}}{{if .Sources}}<li><a href="#source">Data source and licence</a></li>{{end}}{{if .Guides}}<li><a href="#guides">Guides</a></li>{{end}}{{if .Leaving}}<li><a href="#being-retired">Being retired</a></li>{{end}}</ul></nav>
 <dl>
 <div><dt>Base URL</dt><dd><code>{{.Origin}}</code></dd></div>
 <div><dt>Key</dt><dd>{{if eq .KeyNeed "all"}}Needs a <a href="/signup">free API key</a>, sent as <code>X-API-Key</code> or <code>Authorization: Bearer &lt;key&gt;</code>.{{else if .KeyNeed}}Some endpoints here need a <a href="/signup">free API key</a>; they say so.{{else}}Not needed. <a href="/keys">A free key</a> raises the limit.{{end}}</dd></div>
@@ -241,6 +242,7 @@ const htmlDocs = `
 <div class="about">
 <h2 id="{{.Anchor}}-h">{{.Summary}}</h2>
 <p class="route"><span class="method">{{.Method}}</span>{{if .Post}}<span class="method">POST</span>{{end}} <code>{{.Path}}</code></p>
+{{with .Retired}}<p class="aside">Stops on {{.Until}}. Instead: {{.Instead}}</p>{{end}}
 {{if .Doc}}<p>{{.Doc}}</p>{{end}}
 {{if .Returns}}<p>It {{.Returns}}; errors are JSON as everywhere else.</p>{{end}}
 {{if .Key}}<p class="aside">Needs a <a href="/signup">free API key</a>, sent as <code>X-API-Key</code> or <code>Authorization: Bearer &lt;key&gt;</code>. A key gives {{$.Body.Quota}} model requests{{if .KeyOnly}} and {{$.Body.LLMTokens}} tokens{{end}} a day.<span class="if-js" data-key-note> Save one in this browser at <a href="/account">your account</a> and this page sends it too.</span></p>{{end}}
@@ -265,7 +267,8 @@ const htmlDocs = `
 {{end}}
 {{if .Sources}}<section class="sources" id="source"><h2>Data source and licence</h2>{{range .Sources}}<p><a href="{{.URL}}">{{.Name}}</a>{{if .Version}}, {{.Version}}{{end}}. Retrieved {{.Retrieved}}. Licence: {{.Licence}}.{{if .Attribution}} {{.Attribution}}{{end}}</p>{{end}}</section>{{end}}
 {{if .Guides}}<section class="sources" id="guides"><h2>Guides</h2>{{range .Guides}}<p class="guide"><a href="/guides/{{.Slug}}">{{.Title}}</a><span>{{.Description}}</span></p>{{end}}</section>{{end}}
-<p class="aside">Using an AI assistant? <a href="/ai">Connect the MCP server</a> and it can call this API by itself. Want every endpoint on one bench? <a href="/play">Open the playground</a>.</p>
+{{if .Leaving}}<section class="sources" id="being-retired"><h2>Being retired</h2><p>These work as before until the date given, and then stop. <a href="` + retirementPage + `">What is going, and why</a></p>{{range .Leaving}}<p class="guide" id="{{.Anchor}}"><code>{{.Methods}} {{.Path}}</code><span>{{.Summary}}. Stops on {{.Retired.Until}}. Instead: {{.Retired.Instead}}</span></p>{{end}}</section>{{end}}
+{{if not .Going}}<p class="aside">Using an AI assistant? <a href="/ai">Connect the MCP server</a> and it can call this API by itself. Want every endpoint on one bench? <a href="/play">Open the playground</a>.</p>{{end}}
 <nav class="ref-next" aria-label="Previous and next API">{{with .Previous}}<a href="/docs/{{.ID}}"><span>Before</span>{{.Title}}</a>{{end}}{{with .Next}}<a class="after" href="/docs/{{.ID}}"><span>Next</span>{{.Title}}</a>{{end}}</nav>
 </article>
 </div>

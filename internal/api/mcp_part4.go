@@ -79,6 +79,7 @@ func init() {
 		},
 		mcpTool{
 			Name:        "make_chart_image",
+			route:       "/v1/chart",
 			Description: "Draw a bar, line, pie or sparkline chart as a PNG picture from numbers, for an email, chat message or README where a JavaScript chart cannot run. Axis values are written the Indian way (K, L, Cr).",
 			InputSchema: schema([]string{"series"}, map[string]any{
 				"type":   oneOf("Default bar.", "bar", "line", "pie", "sparkline"),

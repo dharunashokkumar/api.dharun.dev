@@ -71,29 +71,42 @@ func round(value float64, places int) float64 {
 	return math.Round(value*scale) / scale
 }
 
+// almanacDate reads the {date} of the path: a day from 1900 to 2100, or today. It also
+// returns how long the answer may be cached. written ends the message for anything else.
+func (s *Server) almanacDate(w http.ResponseWriter, r *http.Request, zone *time.Location, written string) (time.Time, string, bool) {
+	raw := strings.ToLower(strings.TrimSpace(r.PathValue("date")))
+	info(r).subject = raw
+	if raw == "today" {
+		return time.Now().In(zone), "public, max-age=600", true
+	}
+	date, err := parseDay(raw)
+	if err != nil {
+		s.badRequest(w, r, err.Error()+written)
+		return date, "", false
+	}
+	return date, cacheLong, s.almanacYear(w, r, date)
+}
+
+func (s *Server) almanacYear(w http.ResponseWriter, r *http.Request, date time.Time) bool {
+	if date.Year() < 1900 || date.Year() > 2100 {
+		s.badRequest(w, r, "Dates from 1900 to 2100 are supported.")
+		return false
+	}
+	return true
+}
+
 func (s *Server) handlePanchang(w http.ResponseWriter, r *http.Request) {
 	place, view, ok := s.panchangPlace(w, r)
 	if !ok {
 		return
 	}
-	raw := strings.ToLower(strings.TrimSpace(r.PathValue("date")))
-	info(r).subject = raw
-	var date time.Time
-	cache := cacheLong
-	if raw == "today" {
-		date = time.Now().In(place.Zone)
-		cache = "public, max-age=600"
-	} else {
-		parsed, err := parseDay(raw)
-		if err != nil {
-			s.badRequest(w, r, err.Error()+", or today.")
-			return
-		}
-		if parsed.Year() < 1900 || parsed.Year() > 2100 {
-			s.badRequest(w, r, "Dates from 1900 to 2100 are supported.")
-			return
-		}
-		date = parsed
+	if month, err := time.Parse("2006-01", strings.TrimSpace(r.PathValue("date"))); err == nil {
+		s.panchangMonth(w, r, month, place, view)
+		return
+	}
+	date, cache, ok := s.almanacDate(w, r, place.Zone, ", today, or YYYY-MM for a whole month.")
+	if !ok {
+		return
 	}
 	day, err := panchang.Compute(time.Date(date.Year(), date.Month(), date.Day(), 12, 0, 0, 0, place.Zone), place)
 	if errors.Is(err, panchang.ErrNoSunrise) {
@@ -107,6 +120,53 @@ func (s *Server) handlePanchang(w http.ResponseWriter, r *http.Request) {
 	s.ok(w, r, panchangView{Place: view, Day: day}, meta{Note: panchangNote}, cache)
 }
 
+const (
+	// costPanchangMonth is what a month counts as: a third of its days asked for singly.
+	// It is about 200 ms of one processor, against 10 ms for a day.
+	costPanchangMonth = 100
+	// panchangWorkers is how many processors a month may use, when that many are idle.
+	panchangWorkers = 4
+)
+
+type panchangMonthView struct {
+	Place panchangPlace  `json:"place"`
+	Month string         `json:"month"`
+	Days  []panchang.Day `json:"days"`
+}
+
+// panchangMonth answers every day of a month, each exactly as a request for that day.
+func (s *Server) panchangMonth(w http.ResponseWriter, r *http.Request, month time.Time, place panchang.Place, view panchangPlace) {
+	name := month.Format("2006-01")
+	info(r).subject = name
+	if !s.almanacYear(w, r, month) ||
+		!s.chargeMoreFor(w, r, costPanchangMonth-costHeavy, "a month of panchang counts as "+itoa(costPanchangMonth)) {
+		return
+	}
+	// The request holds one processor slot already. It takes more only if they are free,
+	// so months never make other requests wait.
+	workers := 1
+	for idle := true; idle && workers < panchangWorkers; {
+		select {
+		case s.heavy <- struct{}{}:
+			defer func() { <-s.heavy }()
+			workers++
+		default:
+			idle = false
+		}
+	}
+	days, err := panchang.ComputeMonth(month.Year(), month.Month(), place, workers)
+	var failed *panchang.DateError
+	if errors.Is(err, panchang.ErrNoSunrise) && errors.As(err, &failed) {
+		s.fail(w, r, http.StatusUnprocessableEntity, "no_sunrise", "The sun does not rise and set there on "+failed.Date+", so that month has days without a panchang. Ask for its other days one by one.")
+		return
+	}
+	if err != nil {
+		s.fail(w, r, http.StatusInternalServerError, "internal_error", "Internal error.")
+		return
+	}
+	s.ok(w, r, panchangMonthView{Place: view, Month: name, Days: days}, meta{Note: panchangNote}, cacheLong)
+}
+
 const panchangNote = "Computed from the positions of the Sun and the Moon (NREL SPA and Meeus, within seconds of NASA JPL Horizons), " +
 	"sidereal with the Lahiri ayanamsa as defined by the Swiss Ephemeris. Elements are given from sunrise to the next sunrise. " +
 	"Published almanacs can differ by a minute or two, by up to about seven minutes at a sankranti, and traditional vakya " +
@@ -115,9 +175,9 @@ const panchangNote = "Computed from the positions of the Sun and the Moon (NREL 
 func init() {
 	mcpTools = append(mcpTools, mcpTool{
 		Name:        "get_panchang",
-		Description: "Hindu almanac (panchang) for a date and place: tithi, nakshatra, yoga, karana with their end times, sunrise, sunset, moonrise, moonset, Rahu kalam, Yamagandam, Gulika kalam, Abhijit muhurta, Tamil month and day, lunar month, Shaka and Vikram years.",
+		Description: "Hindu almanac (panchang) for a date, or every day of a month, at a place: tithi, nakshatra, yoga, karana with their end times, sunrise, sunset, moonrise, moonset, Rahu kalam, Yamagandam, Gulika kalam, Abhijit muhurta, Tamil month and day, lunar month, Shaka and Vikram years. Ask for a month only when many days are needed: the answer is long.",
 		InputSchema: schema([]string{"date"}, map[string]any{
-			"date":    text("YYYY-MM-DD or today."),
+			"date":    text("YYYY-MM-DD, today, or YYYY-MM for a whole month."),
 			"pincode": text("Indian pincode of the place."),
 			"lat":     map[string]any{"type": "number"},
 			"lng":     map[string]any{"type": "number"},

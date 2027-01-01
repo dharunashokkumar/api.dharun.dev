@@ -222,7 +222,16 @@ func (s *Server) handleWorldLogo(set worldLogoSet) http.HandlerFunc {
 		}
 		data := s.data(set.dataset)
 		var found *worldLogo
-		if data != nil {
+		stated := false
+		if data != nil && set.name == "stock" {
+			// A market in the name (NYSE:WMT, ABF.GB) is the only one looked at.
+			if filter == "" {
+				_, found, stated = s.marketLogo(req.symbol, []worldLogoSet{set})
+			} else {
+				found, stated = s.hintedMarket(req.symbol, filter)
+			}
+		}
+		if data != nil && !stated {
 			for _, exact := range []bool{true, false} {
 				entry, err := set.lookup(data, req.symbol, filter, exact)
 				if err != nil {
@@ -235,7 +244,17 @@ func (s *Server) handleWorldLogo(set worldLogoSet) http.HandlerFunc {
 				}
 			}
 		}
-		if found == nil {
+		if found == nil && data != nil && !stated {
+			switch {
+			case set.name == "stock" && filter != "":
+				found = s.listing(dataset.LogoKey(req.symbol), prefixExchanges[filter])
+			case set.name == "stock" && (shareClass.MatchString(dataset.LogoKey(req.symbol)) || otherClass[dataset.LogoKey(req.symbol)] != ""):
+				found = s.listing(dataset.LogoKey(req.symbol), usExchanges)
+			case set.name == "asset" && (filter == "" || filter == "crypto"):
+				found = s.cryptoPairLogo(req.symbol)
+			}
+		}
+		if found == nil || found.set.name != set.name { // a US ETF is an asset, not a stock
 			s.serveUnknownLogo(w, r, req, data != nil)
 			return
 		}
@@ -361,12 +380,12 @@ func (s *Server) handleWorldLogoSearch(set worldLogoSet) http.HandlerFunc {
 func init() {
 	mcpTools = append(mcpTools, mcpTool{
 		Name: "find_logo",
-		Description: "Find logos beyond India's listed companies: unlisted Indian brands (PhonePe, Zepto, UPI, DigiLocker, mutual fund houses, insurers), " +
+		Description: "Find logos beyond India's listed companies: brands Indian apps show (PhonePe, Zepto, UPI, WhatsApp, Toyota, mutual fund houses, insurers), " +
 			"global stocks (US, London, Tokyo, Hong Kong, Frankfurt, Euronext, Toronto, ASX, SIX) or assets (crypto, indices such as NIFTY50 and SENSEX, ETFs, commodities). " +
 			"Returns matches with SVG and PNG logo URLs. For NSE and BSE companies use get_company_logo.",
 		InputSchema: schema([]string{"query", "set"}, map[string]any{
 			"query": text("Name, ticker, symbol or start of one."),
-			"set":   oneOf("brand: unlisted Indian brands; stock: global stocks; asset: crypto, indices, ETFs, commodities.", "brand", "stock", "asset"),
+			"set":   oneOf("brand: brands Indian apps show; stock: global stocks; asset: crypto, indices, ETFs, commodities.", "brand", "stock", "asset"),
 			"limit": map[string]any{"type": "integer", "minimum": 1, "maximum": 25, "default": 5},
 		}),
 		path: func(args map[string]any) (string, error) {

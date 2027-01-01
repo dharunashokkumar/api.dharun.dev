@@ -169,6 +169,11 @@ func (s *Server) startCheck(w http.ResponseWriter, r *http.Request, host string)
 // cost does not cover, such as an icon that has to be fetched rather than served from
 // memory. It answers 429 itself when the allowance is spent.
 func (s *Server) chargeMore(w http.ResponseWriter, r *http.Request, units int) bool {
+	return s.chargeMoreFor(w, r, units, "fetching an icon that is not cached yet counts as "+itoa(costProbe))
+}
+
+// chargeMoreFor is chargeMore with the reason a refused caller reads.
+func (s *Server) chargeMoreFor(w http.ResponseWriter, r *http.Request, units int, reason string) bool {
 	details := info(r)
 	client := details.client
 	if !details.internal {
@@ -183,7 +188,7 @@ func (s *Server) chargeMore(w http.ResponseWriter, r *http.Request, units int) b
 		return true
 	}
 	s.metrics.rateLimited()
-	s.failRateLimited(w, r, limit, "fetching an icon that is not cached yet counts as "+itoa(costProbe))
+	s.failRateLimited(w, r, limit, reason)
 	return false
 }
 

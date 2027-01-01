@@ -4,6 +4,7 @@ package api
 // datasets mandi and air-quality.
 
 import (
+	"database/sql"
 	"math"
 	"net/http"
 	"regexp"
@@ -17,6 +18,8 @@ var mandiDate = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 func (s *Server) registerGovData() {
 	s.handle("mandi", costLight, "GET /v1/mandi", s.handleMandi)
 	s.handle("mandi_commodities", costLight, "GET /v1/mandi/commodities", s.handleMandiCommodities)
+	s.handle("mandi_history", costLight, "GET /v1/mandi/history", s.handleMandiHistory)
+	s.handle("mandi_near", costLight, "GET /v1/mandi/near", s.handleMandiNear)
 	s.handle("air_quality", costLight, "GET /v1/air-quality", s.handleAirQuality)
 }
 
@@ -41,11 +44,26 @@ func (s *Server) handleMandi(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	query := r.URL.Query()
+	csvWanted, ok := s.wantsCSV(w, r)
+	if !ok {
+		return
+	}
+	index := s.mandiIndexOf(set)
+	matches, _, ok := s.mandiCommodities(w, r, index)
+	if !ok {
+		return
+	}
 	limit := 100
+	if len(matches) > 1 {
+		limit = 1000 // so that the first commodities do not push out the others
+	}
+	if csvWanted {
+		limit = -1 // the whole day
+	}
 	if raw := query.Get("limit"); raw != "" {
 		n, err := strconv.Atoi(raw)
 		if err != nil || n < 1 || n > 1000 {
-			s.badRequest(w, r, "limit is 1 to 1000.")
+			s.badRequest(w, r, "limit is 1 to 1000. format=csv without limit gives every row of a day.")
 			return
 		}
 		limit = n
@@ -61,18 +79,26 @@ func (s *Server) handleMandi(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	where, args := []string{"date = ?"}, []any{date}
-	for _, f := range []struct{ param, column string }{{"commodity", "commodity"}, {"state", "state"}, {"district", "district"}} {
-		if v := strings.TrimSpace(query.Get(f.param)); v != "" {
-			where, args = append(where, f.column+" = ? COLLATE NOCASE"), append(args, v)
-		}
+	if len(matches) > 0 {
+		filter, names := mandiFilter(matches)
+		where, args = append(where, filter), append(args, names...)
+	}
+	if v := strings.TrimSpace(query.Get("state")); v != "" {
+		where, args = append(where, "state = ? COLLATE NOCASE"), append(args, index.stateName(v))
+	}
+	if v := strings.TrimSpace(query.Get("district")); v != "" {
+		where, args = append(where, "district = ? COLLATE NOCASE"), append(args, v)
 	}
 	if v := strings.TrimSpace(query.Get("market")); v != "" {
 		where, args = append(where, "market LIKE ?"), append(args, "%"+v+"%")
 	}
-	info(r).subject = query.Get("commodity")
 	var total int
 	if err := set.row(`SELECT count(*) FROM prices WHERE `+strings.Join(where, " AND "), args...).Scan(&total); err != nil {
 		s.fail(w, r, http.StatusInternalServerError, "internal_error", "Internal error.")
+		return
+	}
+	// A whole day is some 20,000 rows, 3 MB: every thousand counts as one request.
+	if extra := (total - 1) / 1000; csvWanted && limit < 0 && extra > 0 && !s.chargeMore(w, r, extra) {
 		return
 	}
 	rows, err := set.rows(`SELECT date, state, district, market, commodity, variety, grade, min_price, max_price, modal_price FROM prices WHERE `+
@@ -89,11 +115,36 @@ func (s *Server) handleMandi(w http.ResponseWriter, r *http.Request) {
 			out = append(out, v)
 		}
 	}
+	if err := rows.Err(); err != nil {
+		s.fail(w, r, http.StatusInternalServerError, "internal_error", "Internal error.")
+		return
+	}
+	if csvWanted {
+		records := make([][]string, 1, len(out)+1)
+		records[0] = []string{"date", "state", "district", "market", "commodity", "variety", "grade", "min_price", "max_price", "modal_price"}
+		for _, v := range out {
+			records = append(records, []string{v.Date, csvText(v.State), csvText(v.District), csvText(v.Market), csvText(v.Commodity), csvText(v.Variety), csvText(v.Grade),
+				csvNumber(v.Min), csvNumber(v.Max), csvNumber(v.Modal)})
+		}
+		sendCSV(w, r, "mandi-"+date+".csv", records, mandiCache)
+		return
+	}
 	note := mandiNote
 	if total == 0 {
-		note = "No prices for these filters on " + date + ". /v1/mandi/commodities lists what was reported. " + mandiNote
+		// A commodity that is known but was not sold that day: say when it last was.
+		for i, m := range matches {
+			if m.Commodity != "" {
+				var last sql.NullString
+				if set.row(`SELECT max(date) FROM prices WHERE commodity = ? COLLATE NOCASE`, m.Commodity).Scan(&last) == nil {
+					matches[i].LastReported = last.String
+				}
+			}
+		}
+		note = mandiUnknown(matches) + "No prices for these filters on " + date + ". /v1/mandi/commodities lists what was reported. " + mandiNote
+	} else if unknown := mandiUnknown(matches); unknown != "" {
+		note = unknown + mandiNote
 	}
-	s.ok(w, r, out, meta{Total: &total, Source: s.source("mandi"), Note: note}, "public, max-age=1800")
+	s.ok(w, r, out, meta{Total: &total, Matched: matches, Source: s.source("mandi"), Note: note}, mandiCache)
 }
 
 func (s *Server) handleMandiCommodities(w http.ResponseWriter, r *http.Request) {
@@ -106,7 +157,7 @@ func (s *Server) handleMandiCommodities(w http.ResponseWriter, r *http.Request) 
 	var args []any
 	if state != "" {
 		query += ` AND state = ? COLLATE NOCASE`
-		args = append(args, state)
+		args = append(args, s.mandiIndexOf(set).stateName(state))
 	}
 	rows, err := set.rows(query+` GROUP BY commodity ORDER BY commodity`, args...)
 	if err != nil {

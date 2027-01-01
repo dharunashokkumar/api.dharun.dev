@@ -54,7 +54,7 @@ func uploadTool(name, description, path string, options map[string]any, mapping 
 		properties[key] = value
 	}
 	return mcpTool{
-		Name: name, Description: description, InputSchema: schema([]string{"file"}, properties),
+		Name: name, Description: description, InputSchema: schema([]string{"file"}, properties), route: path,
 		send: func(args map[string]any) (toolRequest, error) {
 			data, err := fileArgument(args, "file")
 			return toolRequest{path: path + query(args, mapping), contentType: "application/octet-stream", body: data}, err
@@ -69,7 +69,7 @@ func textTool(name, description, path, textArg, textDoc string, options map[stri
 		properties[key] = value
 	}
 	return mcpTool{
-		Name: name, Description: description, InputSchema: schema([]string{textArg}, properties),
+		Name: name, Description: description, InputSchema: schema([]string{textArg}, properties), route: path,
 		send: func(args map[string]any) (toolRequest, error) {
 			words, err := required(args, textArg)
 			return toolRequest{path: path + query(args, mapping), contentType: "text/plain", body: []byte(words)}, err
@@ -149,7 +149,7 @@ func init() {
 			map[string]string{"size": "size", "overlap": "overlap", "format": "format"}),
 		mcpTool{
 			Name:        "embed_texts",
-			Description: "Turn texts into 384-number vectors with multilingual-e5-small (Indian languages and English), scaled to length 1 so a dot product is the cosine similarity. For storing in a vector database or comparing meaning; use rerank_documents to order a few passages for a question instead.",
+			Description: "Turn texts into 384-number vectors with multilingual-e5-small (Indian languages and English), scaled to length 1 so a dot product is the cosine similarity. For storing in a vector database or comparing meaning.",
 			InputSchema: schema([]string{"texts"}, map[string]any{
 				"texts": map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "description": "Up to 64 texts."},
 				"type":  oneOf("query (default) for questions, passage for the documents searched.", "query", "passage"),

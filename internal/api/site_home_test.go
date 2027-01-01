@@ -101,7 +101,7 @@ func TestHomePageIsCompleteWithoutScript(t *testing.T) {
 		}
 		want = append(want, `lang="`+language.Lang+`">`+text+"<")
 	}
-	for _, group := range catalog {
+	for _, group := range listed {
 		want = append(want, `href="/docs/`+group.ID+`">`+group.Title+"<", group.Tagline)
 	}
 	for _, g := range guides {

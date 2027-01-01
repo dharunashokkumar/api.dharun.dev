@@ -75,6 +75,10 @@ def loose(text: str) -> str:
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
+# What may stand before <svg>: an XML declaration, comments, and a DOCTYPE without entities.
+PROLOG = re.compile(rb"^\s*(?:(?:<\?xml.*?\?>|<!--.*?-->|<!DOCTYPE[^>\[]*>)\s*)+", re.S)
+
+
 def strip_html(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", text or "")).strip()
 
@@ -179,7 +183,7 @@ def main() -> int:
                 print(f"{brand['slug']}: Commons lookup failed: {exc}", file=sys.stderr)
                 found = None
             if found:
-                svg = clean_svg(get(found["url"])[0])
+                svg = clean_svg(PROLOG.sub(b"", get(found["url"])[0], count=1))
                 if svg and renders(svg, args.resvg, scratch):
                     record.update(file=f"svg/{brand['slug']}.svg", artwork="commons", artwork_url=found["page"],
                                   licence=found["licence"], author=found["author"])

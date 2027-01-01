@@ -136,7 +136,7 @@ func TestSitePages(t *testing.T) {
 // stays the page's only h1, every heading is linked from the contents, and a table's
 // cells carry their column's name for phones.
 func TestReadingPages(t *testing.T) {
-	paths := []string{"/privacy", "/security", "/about", "/keys", "/changelog"}
+	paths := []string{"/privacy", "/security", "/about", "/keys", "/changelog", "/retiring"}
 	for _, g := range guides {
 		paths = append(paths, "/guides/"+g.Slug)
 	}
@@ -240,7 +240,7 @@ func TestCategoriesCoverEveryGroup(t *testing.T) {
 		}
 		seen += len(category.Groups)
 	}
-	if seen != len(catalog) {
+	if seen != len(listed) {
 		for _, group := range catalog {
 			if categoryTitle(group.Category) == "" {
 				t.Errorf("group %s has unknown category %q", group.ID, group.Category)
@@ -380,7 +380,7 @@ func TestSkill(t *testing.T) {
 	if lines := strings.Count(body, "\n"); lines > 500 {
 		t.Errorf("SKILL.md has %d lines; the format asks for under 500", lines)
 	}
-	for _, group := range catalog {
+	for _, group := range listed {
 		if files["references/"+group.ID+".md"] == nil || !strings.Contains(skill, "references/"+group.ID+".md") {
 			t.Errorf("skill does not cover %s", group.ID)
 		}

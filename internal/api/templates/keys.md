@@ -36,7 +36,9 @@ These run a model for each request, do other heavy work, or hold something for y
 
 {{range .Keyed}}- `{{.}}`
 {{end}}- `/v1/text/redact` with `names=true` (plain redaction stays keyless)
-
+{{if .KeyedRetiring}}
+The endpoints [being retired]({{.Origin}}/retiring) that needed a key still do, until their date.
+{{end}}
 {{if .KeyRequired}}Since **{{.KeyDate}}** a call to them without a key answers `401` with the error code `key_required`.{{else if .KeyDate}}From **{{.KeyDate}}** (midnight India time) a call to them without a key answers `401` with the error code `key_required`. Until then they answer without one, with an `X-Key-Notice` header saying so.{{else}}This server does not ask for a key yet: they answer without one, with an `X-Key-Notice` header.{{end}} With a key, `X-Quota-Limit` and `X-Quota-Remaining` show the day's quota; it resets at midnight India time. Over it, the answer is `429 quota_exceeded`.
 
 The free tool pages on this site (such as [image to text]({{.Origin}}/tools/image-to-text)) use a short-lived token of their own, which allows {{.SiteAllowance}} model requests a day per address.

@@ -13,6 +13,7 @@ func init() {
 	changingTools["agent_notes"] = true
 	mcpTools = append(mcpTools, mcpTool{
 		Name:        "agent_notes",
+		route:       "/v1/kv/{id}",
 		Description: "Read and write notes that persist between conversations, in a private store made with POST /v1/kv (id and secret). Give key and value to write, key alone to read, neither to list.",
 		InputSchema: schema([]string{"store", "secret"}, map[string]any{
 			"store": text("The store's id."), "secret": text("The store's secret."), "key": text("The note's name."), "value": text("Text to write (JSON is fine)."),

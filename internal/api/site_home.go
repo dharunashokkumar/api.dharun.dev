@@ -103,7 +103,7 @@ func (s *Server) homeData(origin string) map[string]any {
 	}
 
 	return map[string]any{
-		"Count":      len(catalog),
+		"Count":      len(listed),
 		"Categories": homeList(origin),
 		"Amount":     formatted.Data.Indian,
 		"Try":        try,
@@ -118,7 +118,7 @@ func (s *Server) homeData(origin string) map[string]any {
 		"DigitsURL":  traffic.Tag(digitsPath, "home"),
 		"Limit":      s.cfg.RateLimitPerMinute,
 		"KeyLimit":   s.cfg.KeyRateLimitPerMinute,
-		"Tools":      len(mcpTools),
+		"Tools":      len(offeredTools()),
 		"Guides":     guides,
 		"FAQs":       s.faqs(),
 		"Repo":       repoSlug,

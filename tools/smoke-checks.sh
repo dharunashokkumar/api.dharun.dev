@@ -11,11 +11,12 @@ key_args=()
 if [ -n "${CHECK_API_KEY:-}" ]; then
   key_args=(-H "X-API-Key: $CHECK_API_KEY")
 fi
-# <path> <expected content-type prefix> [text the body must contain]
+# <path> <expected content-type prefix> [text the body must contain] [a header line it must send]
 check() {
-  local type body
+  local type body headers
   body="$(mktemp)"
-  type="$(curl -fsS -A "$check_agent" "${key_args[@]}" -m 30 --retry 2 --retry-delay 3 -o "$body" -w '%{content_type}' "$base$1")" || { echo "FAIL $1: request failed" >&2; exit 1; }
+  headers="$(mktemp)"
+  type="$(curl -fsS -A "$check_agent" "${key_args[@]}" -m 30 --retry 2 --retry-delay 3 -D "$headers" -o "$body" -w '%{content_type}' "$base$1")" || { echo "FAIL $1: request failed" >&2; exit 1; }
   case "$type" in
     "$2"*) ;;
     *) echo "FAIL $1: got '$type', want '$2'" >&2; exit 1 ;;
@@ -24,7 +25,11 @@ check() {
     echo "FAIL $1: body does not contain '$3'" >&2
     exit 1
   fi
-  rm -f "$body"
+  if [ -n "${4:-}" ] && ! grep -qi -- "^$4" "$headers"; then
+    echo "FAIL $1: no header '$4'" >&2
+    exit 1
+  fi
+  rm -f "$body" "$headers"
   echo "ok   $1"
 }
 
@@ -93,8 +98,14 @@ check /v1/brand-logos/phonepe image/svg+xml
 check "/v1/stock-logos/AAPL?format=png&size=64" image/png
 check /v1/asset-logos/BTC image/svg+xml
 check /v1/logos/AAPL image/svg+xml
+check "/v1/logos/AAPL.US?fallback=none" image/svg+xml
+check "/v1/logos/NYSE:WMT?fallback=none" image/svg+xml
+check "/v1/logos/BTCUSDC?fallback=none" image/svg+xml
+check "/v1/logos/INF200K01RJ1?fallback=none" image/svg+xml
+check "/v1/logos/whatsapp?fallback=none" image/svg+xml
 check "/v1/asset-logos?kind=index&limit=3" application/json
 check /v1/companies/RELIANCE application/json '"NSE:RELIANCE"'
+check /v1/companies/TCS application/json '"listedOn":"2004-08-25"'
 check /v1/pincode/637001 application/json '"Namakkal"'
 check /v1/ifsc/SBIN0000001 application/json '"State Bank of India"'
 check /v1/banks/HDFC application/json '"HDFC Bank"'
@@ -118,6 +129,8 @@ check /v1/hsn/0902 application/json '"chapter"'
 check /v1/stations/MAS application/json '"Tamil Nadu"'
 check /v1/stations/zones application/json '"Southern"'
 check "/v1/panchang/2026-01-14?pincode=600001" application/json '"Thai"'
+check "/v1/panchang/2026-11?pincode=600001" application/json '"2026-11-30"'
+check "/v1/muhurat/2026-10-13?pincode=600001" application/json '"Udveg"'
 check "/v1/constituency?pincode=637001" application/json '"Namakkal"'
 check /v1/phone/9500112345 application/json '"mobile"'
 check "/v1/fake/companies?count=2&state=TN&seed=1" application/json '"gstin":"33'
@@ -173,9 +186,6 @@ check "/v1/calc/emi?amount=1000000&rate=8.5&years=20" application/json '"emi":86
 check "/v1/calc/income-tax?income=1275000&year=2025-26" application/json '"better":"new"'
 check "/v1/holidays/2026.ics?type=market" text/calendar "BEGIN:VEVENT"
 check "/v1/today?state=TN" application/json '"financialYear"'
-check "/v1/avatar/Priya%20Raman" image/svg+xml "<svg"
-check /v1/placeholder/600x400 image/svg+xml "<svg"
-check "/v1/chart?type=bar&labels=A,B&values=1,2" image/svg+xml "<svg"
 post_json /v1/batch '{"kind":"pincode","values":["637001","600001"]}' application/json '"district":"Namakkal"'
 check /v1/format/number/123456789.5 application/json '"indian":"12,34,56,789.5"'
 check /v1/dates/2026-11-11 application/json '"20 Kartika 1948 Saka"'
@@ -188,8 +198,10 @@ check "/v1/convert?to=yaml&text=%7B%22a%22%3A1%7D" application/json '"output":"a
 check "/v1/cron?expr=30%209%20*%20*%201-5" application/json '"description":"At 09:30'
 check "/v1/uuid?kind=ulid" application/json '"ids"'
 check "/v1/time?at=2026-11-11%2015:00&to=UTC" application/json '"zones"'
-check /v1/color/ff9933 application/json '"hex":"#ff9933"'
-check "/v1/hooks/demo?secret=demo" application/json '"id":"demo"'
+# An endpoint being retired answers until its date and says when that is. Delete this line
+# with the endpoint (CLAUDE.md, "Retiring an endpoint").
+check /v1/color/ff9933 application/json '"hex":"#ff9933"' 'sunset: Thu, 04 Mar 2027 00:00:00 GMT'
+check /retiring text/html "Being retired"
 check /v1/law/ipc/302 application/json 'BNS 103'
 post_json "/v1/db/demo/query?secret=demo" '{"sql":"SELECT count(*) FROM states"}' application/json '"rows":\[\[36\]\]'
 check "/v1/festivals/2025?month=10" application/json '"Diwali (Lakshmi Puja)"'

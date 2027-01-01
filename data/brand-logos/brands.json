@@ -673,7 +673,8 @@
   "domain": "kotakmf.com",
   "category": "mutual-fund",
   "aliases": [
-   "kotakmf"
+   "kotakmf",
+   "kotak-mahindra-mutual-fund"
   ]
  },
  {
@@ -734,7 +735,8 @@
   "domain": "franklintempletonindia.com",
   "category": "mutual-fund",
   "aliases": [
-   "franklin-templeton"
+   "franklin-templeton",
+   "franklin-templeton-mutual-fund"
   ]
  },
  {
@@ -776,7 +778,9 @@
   "category": "mutual-fund",
   "aliases": [
    "pgim-india"
-  ]
+  ],
+  "file": "svg/pgim-india-mutual-fund.svg",
+  "artwork_url": "https://www.pgimindia.com/mutual-funds"
  },
  {
   "slug": "sundaram-mutual-fund",
@@ -854,7 +858,8 @@
   "domain": "zerodhafundhouse.com",
   "category": "mutual-fund",
   "aliases": [
-   "zerodha-mf"
+   "zerodha-mf",
+   "zerodha-mutual-fund"
   ]
  },
  {
@@ -890,7 +895,9 @@
   "name": "Trust Mutual Fund",
   "domain": "trustmf.com",
   "category": "mutual-fund",
-  "aliases": []
+  "aliases": [],
+  "file": "png/trust-mutual-fund.png",
+  "artwork_url": "https://www.trustmf.com/images/favicon.ico"
  },
  {
   "slug": "nj-mutual-fund",
@@ -941,7 +948,9 @@
   "category": "mutual-fund",
   "aliases": [
    "whiteoak"
-  ]
+  ],
+  "file": "png/whiteoak-capital-mutual-fund.png",
+  "artwork_url": "https://mf.whiteoakamc.com/"
  },
  {
   "slug": "360-one-mutual-fund",
@@ -985,7 +994,8 @@
   "name": "Myntra",
   "domain": "myntra.com",
   "category": "commerce",
-  "aliases": []
+  "aliases": [],
+  "commons": "File:65c5da9f878952603e370d03 Myntra-Logo 1.svg"
  },
  {
   "slug": "meesho",
@@ -1008,7 +1018,8 @@
   "category": "commerce",
   "aliases": [
    "grofers"
-  ]
+  ],
+  "commons": "File:Blinkit-yellow-app-icon.svg"
  },
  {
   "slug": "bigbasket",
@@ -1169,7 +1180,9 @@
   "name": "IKEA India",
   "domain": "ikea.com",
   "category": "commerce",
-  "aliases": []
+  "aliases": [
+   "ikea"
+  ]
  },
  {
   "slug": "spencers",
@@ -1409,7 +1422,8 @@
   "name": "IndiGo",
   "domain": "goindigo.in",
   "category": "travel",
-  "aliases": []
+  "aliases": [],
+  "commons": "File:IndiGo Airlines logo.svg"
  },
  {
   "slug": "spicejet",
@@ -1483,9 +1497,7 @@
   "name": "Haldiram's",
   "domain": "haldirams.com",
   "category": "food",
-  "aliases": [
-   "haldirams"
-  ]
+  "aliases": []
  },
  {
   "slug": "amul",
@@ -1566,9 +1578,7 @@
   "name": "BYJU'S",
   "domain": "byjus.com",
   "category": "education",
-  "aliases": [
-   "byjus"
-  ]
+  "aliases": []
  },
  {
   "slug": "unacademy",
@@ -1822,9 +1832,7 @@
   "name": "WinZO",
   "domain": "winzogames.com",
   "category": "gaming",
-  "aliases": [
-   "winzo"
-  ]
+  "aliases": []
  },
  {
   "slug": "rummycircle",
@@ -1921,7 +1929,8 @@
   "category": "tech",
   "aliases": [
    "ather"
-  ]
+  ],
+  "commons": "File:Ather-logo.svg"
  },
  {
   "slug": "ultraviolette",
@@ -1972,13 +1981,6 @@
   "aliases": [
    "apna-jobs"
   ]
- },
- {
-  "slug": "linkedin-india",
-  "name": "LinkedIn India",
-  "domain": "linkedin.com",
-  "category": "tech",
-  "aliases": []
  },
  {
   "slug": "truecaller",
@@ -2275,5 +2277,1637 @@
   "domain": "digitalindia.gov.in",
   "category": "government",
   "aliases": []
+ },
+ {
+  "slug": "linkedin",
+  "name": "LinkedIn",
+  "domain": "linkedin.com",
+  "category": "tech",
+  "aliases": [
+   "linkedin-india",
+   "linkedin-corporation"
+  ],
+  "commons": "File:LinkedIn icon.svg"
+ },
+ {
+  "slug": "whatsapp",
+  "name": "WhatsApp",
+  "domain": "whatsapp.com",
+  "category": "tech",
+  "aliases": [
+   "whatsapp-messenger",
+   "whats-app"
+  ]
+ },
+ {
+  "slug": "whatsapp-business",
+  "name": "WhatsApp Business",
+  "domain": "business.whatsapp.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "instagram",
+  "name": "Instagram",
+  "domain": "instagram.com",
+  "category": "media",
+  "aliases": [
+   "insta"
+  ]
+ },
+ {
+  "slug": "threads",
+  "name": "Threads",
+  "domain": "threads.com",
+  "category": "media",
+  "aliases": [
+   "instagram-threads",
+   "threads.net",
+   "threads-app"
+  ]
+ },
+ {
+  "slug": "facebook",
+  "name": "Facebook",
+  "domain": "facebook.com",
+  "category": "media",
+  "aliases": [
+   "fb"
+  ]
+ },
+ {
+  "slug": "messenger",
+  "name": "Messenger",
+  "domain": "messenger.com",
+  "category": "tech",
+  "aliases": [
+   "facebook-messenger"
+  ]
+ },
+ {
+  "slug": "youtube",
+  "name": "YouTube",
+  "domain": "youtube.com",
+  "category": "media",
+  "aliases": []
+ },
+ {
+  "slug": "youtube-music",
+  "name": "YouTube Music",
+  "domain": "music.youtube.com",
+  "category": "media",
+  "aliases": []
+ },
+ {
+  "slug": "github",
+  "name": "GitHub",
+  "domain": "github.com",
+  "category": "tech",
+  "aliases": [],
+  "commons": "File:GitHub Invertocat Logo.svg"
+ },
+ {
+  "slug": "aws",
+  "name": "AWS",
+  "domain": "aws.amazon.com",
+  "category": "tech",
+  "aliases": [
+   "amazon-web-services"
+  ]
+ },
+ {
+  "slug": "google",
+  "name": "Google",
+  "domain": "google.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "gmail",
+  "name": "Gmail",
+  "domain": "gmail.com",
+  "category": "tech",
+  "aliases": [
+   "google-mail"
+  ],
+  "commons": "File:Gmail icon (2020).svg"
+ },
+ {
+  "slug": "google-maps",
+  "name": "Google Maps",
+  "domain": "maps.google.com",
+  "category": "tech",
+  "aliases": [],
+  "commons": "File:Google Maps icon (2020).svg"
+ },
+ {
+  "slug": "google-chrome",
+  "name": "Google Chrome",
+  "domain": "chrome.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "google-play",
+  "name": "Google Play",
+  "domain": "play.google.com",
+  "category": "tech",
+  "aliases": [
+   "google-play-store",
+   "play-store"
+  ]
+ },
+ {
+  "slug": "google-drive",
+  "name": "Google Drive",
+  "domain": "drive.google.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "google-cloud",
+  "name": "Google Cloud",
+  "domain": "cloud.google.com",
+  "category": "tech",
+  "aliases": [
+   "gcp",
+   "google-cloud-platform"
+  ]
+ },
+ {
+  "slug": "gemini",
+  "name": "Google Gemini",
+  "domain": "gemini.google.com",
+  "category": "tech",
+  "aliases": [
+   "gemini-ai"
+  ]
+ },
+ {
+  "slug": "android",
+  "name": "Android",
+  "domain": "android.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "openai",
+  "name": "OpenAI",
+  "domain": "openai.com",
+  "category": "tech",
+  "aliases": [
+   "open-ai"
+  ]
+ },
+ {
+  "slug": "chatgpt",
+  "name": "ChatGPT",
+  "domain": "chatgpt.com",
+  "category": "tech",
+  "aliases": [
+   "chat-gpt"
+  ]
+ },
+ {
+  "slug": "claude",
+  "name": "Claude",
+  "domain": "claude.ai",
+  "category": "tech",
+  "aliases": [
+   "claude-ai"
+  ]
+ },
+ {
+  "slug": "anthropic",
+  "name": "Anthropic",
+  "domain": "anthropic.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "perplexity",
+  "name": "Perplexity",
+  "domain": "perplexity.ai",
+  "category": "tech",
+  "aliases": [
+   "perplexity-ai"
+  ]
+ },
+ {
+  "slug": "telegram",
+  "name": "Telegram",
+  "domain": "telegram.org",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "signal",
+  "name": "Signal",
+  "domain": "signal.org",
+  "category": "tech",
+  "aliases": [
+   "signal-messenger"
+  ],
+  "commons": "File:Signal-Logo.svg"
+ },
+ {
+  "slug": "snapchat",
+  "name": "Snapchat",
+  "domain": "snapchat.com",
+  "category": "media",
+  "aliases": []
+ },
+ {
+  "slug": "discord",
+  "name": "Discord",
+  "domain": "discord.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "tiktok",
+  "name": "TikTok",
+  "domain": "tiktok.com",
+  "category": "media",
+  "aliases": []
+ },
+ {
+  "slug": "slack",
+  "name": "Slack",
+  "domain": "slack.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "zoom",
+  "name": "Zoom",
+  "domain": "zoom.us",
+  "category": "tech",
+  "aliases": [
+   "zoom-meetings"
+  ]
+ },
+ {
+  "slug": "microsoft-teams",
+  "name": "Microsoft Teams",
+  "domain": "teams.microsoft.com",
+  "category": "tech",
+  "aliases": [
+   "ms-teams"
+  ]
+ },
+ {
+  "slug": "microsoft-azure",
+  "name": "Microsoft Azure",
+  "domain": "azure.microsoft.com",
+  "category": "tech",
+  "aliases": [
+   "azure"
+  ],
+  "commons": "File:Microsoft Azure.svg"
+ },
+ {
+  "slug": "canva",
+  "name": "Canva",
+  "domain": "canva.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "notion",
+  "name": "Notion",
+  "domain": "notion.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "amazon",
+  "name": "Amazon",
+  "domain": "amazon.in",
+  "category": "commerce",
+  "aliases": [
+   "amazon-india",
+   "amazon.com"
+  ]
+ },
+ {
+  "slug": "prime-video",
+  "name": "Prime Video",
+  "domain": "primevideo.com",
+  "category": "media",
+  "aliases": [
+   "amazon-prime-video",
+   "amazon-prime"
+  ]
+ },
+ {
+  "slug": "apple-music",
+  "name": "Apple Music",
+  "domain": "music.apple.com",
+  "category": "media",
+  "aliases": []
+ },
+ {
+  "slug": "apple-tv",
+  "name": "Apple TV",
+  "domain": "tv.apple.com",
+  "category": "media",
+  "aliases": [
+   "apple-tv-plus",
+   "apple-tv+"
+  ]
+ },
+ {
+  "slug": "apple-pay",
+  "name": "Apple Pay",
+  "domain": "applepay.apple.com",
+  "category": "payments",
+  "aliases": [],
+  "commons": "File:Apple Pay Acceptance Mark.svg"
+ },
+ {
+  "slug": "spotify",
+  "name": "Spotify",
+  "domain": "spotify.com",
+  "category": "media",
+  "aliases": []
+ },
+ {
+  "slug": "disney-plus",
+  "name": "Disney+",
+  "domain": "disneyplus.com",
+  "category": "media",
+  "aliases": [
+   "disneyplus"
+  ]
+ },
+ {
+  "slug": "hulu",
+  "name": "Hulu",
+  "domain": "hulu.com",
+  "category": "media",
+  "aliases": [],
+  "commons": "File:Hulu logo (2018).svg"
+ },
+ {
+  "slug": "hbo-max",
+  "name": "HBO Max",
+  "domain": "hbomax.com",
+  "category": "media",
+  "aliases": []
+ },
+ {
+  "slug": "crunchyroll",
+  "name": "Crunchyroll",
+  "domain": "crunchyroll.com",
+  "category": "media",
+  "aliases": []
+ },
+ {
+  "slug": "audible",
+  "name": "Audible",
+  "domain": "audible.in",
+  "category": "media",
+  "aliases": []
+ },
+ {
+  "slug": "universal-pictures",
+  "name": "Universal Pictures",
+  "domain": "universalpictures.com",
+  "category": "media",
+  "aliases": []
+ },
+ {
+  "slug": "warner-bros",
+  "name": "Warner Bros.",
+  "domain": "warnerbros.com",
+  "category": "media",
+  "aliases": [
+   "warner-brothers",
+   "warner-bros-pictures"
+  ]
+ },
+ {
+  "slug": "paramount-pictures",
+  "name": "Paramount Pictures",
+  "domain": "paramountpictures.com",
+  "category": "media",
+  "aliases": [],
+  "commons": "File:Paramount Pictures 2022.svg"
+ },
+ {
+  "slug": "sun-nxt",
+  "name": "Sun NXT",
+  "domain": "sunnxt.com",
+  "category": "media",
+  "aliases": [],
+  "file": "png/sun-nxt.png",
+  "artwork_url": "https://www.sunnxt.com/"
+ },
+ {
+  "slug": "tata-play",
+  "name": "Tata Play",
+  "domain": "tataplay.com",
+  "category": "media",
+  "aliases": [
+   "tata-sky"
+  ],
+  "commons": "File:Tata Play 2022 logo.svg"
+ },
+ {
+  "slug": "airtel",
+  "name": "Airtel",
+  "domain": "airtel.in",
+  "category": "telecom",
+  "aliases": [
+   "bharti-airtel"
+  ]
+ },
+ {
+  "slug": "vi",
+  "name": "Vi",
+  "domain": "myvi.in",
+  "category": "telecom",
+  "aliases": [
+   "vodafone-idea",
+   "vi-india",
+   "vodafone-india"
+  ]
+ },
+ {
+  "slug": "vodafone",
+  "name": "Vodafone",
+  "domain": "vodafone.com",
+  "category": "telecom",
+  "aliases": []
+ },
+ {
+  "slug": "tata",
+  "name": "Tata",
+  "domain": "tata.com",
+  "category": "commerce",
+  "aliases": [
+   "tata-group",
+   "tata-sons"
+  ]
+ },
+ {
+  "slug": "tanishq",
+  "name": "Tanishq",
+  "domain": "tanishq.co.in",
+  "category": "commerce",
+  "aliases": []
+ },
+ {
+  "slug": "zudio",
+  "name": "Zudio",
+  "domain": "zudio.com",
+  "category": "commerce",
+  "aliases": [],
+  "file": "png/zudio.png",
+  "artwork_url": "https://www.zudio.com/"
+ },
+ {
+  "slug": "westside",
+  "name": "Westside",
+  "domain": "westside.com",
+  "category": "commerce",
+  "aliases": [],
+  "file": "png/westside.png",
+  "artwork_url": "https://www.westside.com/"
+ },
+ {
+  "slug": "fastrack",
+  "name": "Fastrack",
+  "domain": "fastrack.in",
+  "category": "commerce",
+  "aliases": []
+ },
+ {
+  "slug": "h-and-m",
+  "name": "H&M",
+  "domain": "hm.com",
+  "category": "commerce",
+  "aliases": [
+   "hennes-and-mauritz"
+  ],
+  "commons": "File:H&M old logo.svg"
+ },
+ {
+  "slug": "zara",
+  "name": "Zara",
+  "domain": "zara.com",
+  "category": "commerce",
+  "aliases": [],
+  "commons": "File:Zara Logo.svg"
+ },
+ {
+  "slug": "levis",
+  "name": "Levi's",
+  "domain": "levi.com",
+  "category": "commerce",
+  "aliases": [],
+  "commons": "File:Levi's logo (2011).svg"
+ },
+ {
+  "slug": "uniqlo",
+  "name": "Uniqlo",
+  "domain": "uniqlo.com",
+  "category": "commerce",
+  "aliases": [],
+  "commons": "File:UNIQLO logo.svg"
+ },
+ {
+  "slug": "bata",
+  "name": "Bata",
+  "domain": "bata.com",
+  "category": "commerce",
+  "aliases": [],
+  "commons": "File:Bata.svg"
+ },
+ {
+  "slug": "aliexpress",
+  "name": "AliExpress",
+  "domain": "aliexpress.com",
+  "category": "commerce",
+  "aliases": [],
+  "commons": "File:AliExpress 2024.svg"
+ },
+ {
+  "slug": "toyota",
+  "name": "Toyota",
+  "domain": "toyota.com",
+  "category": "mobility",
+  "aliases": [
+   "toyota-india",
+   "toyota-kirloskar-motor"
+  ]
+ },
+ {
+  "slug": "honda",
+  "name": "Honda",
+  "domain": "honda.com",
+  "category": "mobility",
+  "aliases": [
+   "honda-cars",
+   "honda-cars-india"
+  ],
+  "commons": "File:Honda logo.svg"
+ },
+ {
+  "slug": "kia",
+  "name": "Kia",
+  "domain": "kia.com",
+  "category": "mobility",
+  "aliases": [
+   "kia-motors",
+   "kia-india"
+  ]
+ },
+ {
+  "slug": "suzuki",
+  "name": "Suzuki",
+  "domain": "globalsuzuki.com",
+  "category": "mobility",
+  "aliases": [],
+  "commons": "File:Suzuki logo 2025.svg"
+ },
+ {
+  "slug": "mahindra",
+  "name": "Mahindra",
+  "domain": "mahindra.com",
+  "category": "mobility",
+  "aliases": [
+   "mahindra-group"
+  ],
+  "commons": "File:Mahindra Rise New Logo.svg"
+ },
+ {
+  "slug": "skoda",
+  "name": "Skoda",
+  "domain": "skoda-auto.com",
+  "category": "mobility",
+  "aliases": [
+   "skoda-auto"
+  ]
+ },
+ {
+  "slug": "nissan",
+  "name": "Nissan",
+  "domain": "nissan-global.com",
+  "category": "mobility",
+  "aliases": [
+   "nissan-india"
+  ]
+ },
+ {
+  "slug": "ford",
+  "name": "Ford",
+  "domain": "ford.com",
+  "category": "mobility",
+  "aliases": [],
+  "commons": "File:Ford logo flat.svg"
+ },
+ {
+  "slug": "mg-motor",
+  "name": "MG Motor",
+  "domain": "mgmotor.co.in",
+  "category": "mobility",
+  "aliases": [
+   "mg-motor-india",
+   "morris-garages",
+   "jsw-mg-motor"
+  ]
+ },
+ {
+  "slug": "citroen",
+  "name": "Citroen",
+  "domain": "citroen.com",
+  "category": "mobility",
+  "aliases": []
+ },
+ {
+  "slug": "jeep",
+  "name": "Jeep",
+  "domain": "jeep.com",
+  "category": "mobility",
+  "aliases": [],
+  "commons": "File:Jeep logo.svg"
+ },
+ {
+  "slug": "audi",
+  "name": "Audi",
+  "domain": "audi.com",
+  "category": "mobility",
+  "aliases": []
+ },
+ {
+  "slug": "lamborghini",
+  "name": "Lamborghini",
+  "domain": "lamborghini.com",
+  "category": "mobility",
+  "aliases": [
+   "automobili-lamborghini"
+  ]
+ },
+ {
+  "slug": "bentley",
+  "name": "Bentley",
+  "domain": "bentleymotors.com",
+  "category": "mobility",
+  "aliases": [
+   "bentley-motors"
+  ],
+  "commons": "File:Bentley.svg"
+ },
+ {
+  "slug": "rolls-royce-motor-cars",
+  "name": "Rolls-Royce Motor Cars",
+  "domain": "rolls-roycemotorcars.com",
+  "category": "mobility",
+  "aliases": [],
+  "commons": "File:Rolls-Royce Motor Cars logo.svg"
+ },
+ {
+  "slug": "aston-martin",
+  "name": "Aston Martin",
+  "domain": "astonmartin.com",
+  "category": "mobility",
+  "aliases": [],
+  "commons": "File:Aston Martin wordmark.svg"
+ },
+ {
+  "slug": "jaguar",
+  "name": "Jaguar",
+  "domain": "jaguar.com",
+  "category": "mobility",
+  "aliases": [
+   "jaguar-cars"
+  ]
+ },
+ {
+  "slug": "land-rover",
+  "name": "Land Rover",
+  "domain": "landrover.com",
+  "category": "mobility",
+  "aliases": [
+   "range-rover"
+  ]
+ },
+ {
+  "slug": "volvo",
+  "name": "Volvo",
+  "domain": "volvocars.com",
+  "category": "mobility",
+  "aliases": [
+   "volvo-cars"
+  ]
+ },
+ {
+  "slug": "ferrari",
+  "name": "Ferrari",
+  "domain": "ferrari.com",
+  "category": "mobility",
+  "aliases": [],
+  "commons": "File:Ferrari wordmark.svg"
+ },
+ {
+  "slug": "royal-enfield",
+  "name": "Royal Enfield",
+  "domain": "royalenfield.com",
+  "category": "mobility",
+  "aliases": []
+ },
+ {
+  "slug": "ktm",
+  "name": "KTM",
+  "domain": "ktm.com",
+  "category": "mobility",
+  "aliases": []
+ },
+ {
+  "slug": "samsung",
+  "name": "Samsung",
+  "domain": "samsung.com",
+  "category": "tech",
+  "aliases": [
+   "samsung-electronics",
+   "samsung-india"
+  ]
+ },
+ {
+  "slug": "redmi",
+  "name": "Redmi",
+  "domain": "mi.com",
+  "category": "tech",
+  "aliases": [],
+  "commons": "File:REDMI logo.svg"
+ },
+ {
+  "slug": "poco",
+  "name": "POCO",
+  "domain": "po.co",
+  "category": "tech",
+  "aliases": [],
+  "commons": "File:POCO logo.svg"
+ },
+ {
+  "slug": "oneplus",
+  "name": "OnePlus",
+  "domain": "oneplus.com",
+  "category": "tech",
+  "aliases": [
+   "one-plus"
+  ]
+ },
+ {
+  "slug": "oppo",
+  "name": "OPPO",
+  "domain": "oppo.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "vivo-mobile",
+  "name": "Vivo",
+  "domain": "vivo.com",
+  "category": "tech",
+  "aliases": [
+   "vivo-india"
+  ]
+ },
+ {
+  "slug": "realme",
+  "name": "realme",
+  "domain": "realme.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "iqoo",
+  "name": "iQOO",
+  "domain": "iqoo.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "motorola",
+  "name": "Motorola",
+  "domain": "motorola.com",
+  "category": "tech",
+  "aliases": [
+   "moto"
+  ],
+  "commons": "File:Motorola neu.svg"
+ },
+ {
+  "slug": "nokia",
+  "name": "Nokia",
+  "domain": "nokia.com",
+  "category": "tech",
+  "aliases": [],
+  "commons": "File:Nokia 2023.svg"
+ },
+ {
+  "slug": "nothing",
+  "name": "Nothing",
+  "domain": "nothing.tech",
+  "category": "tech",
+  "aliases": [
+   "nothing-phone"
+  ],
+  "commons": "File:Nothing.svg"
+ },
+ {
+  "slug": "infinix",
+  "name": "Infinix",
+  "domain": "infinixmobility.com",
+  "category": "tech",
+  "aliases": [
+   "infinix-mobile"
+  ]
+ },
+ {
+  "slug": "tecno",
+  "name": "Tecno",
+  "domain": "tecno-mobile.com",
+  "category": "tech",
+  "aliases": [
+   "tecno-mobile"
+  ],
+  "commons": "File:Tecno Mobile logo.svg"
+ },
+ {
+  "slug": "micromax",
+  "name": "Micromax",
+  "domain": "micromaxinfo.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "huawei",
+  "name": "Huawei",
+  "domain": "huawei.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "lg",
+  "name": "LG",
+  "domain": "lg.com",
+  "category": "tech",
+  "aliases": [
+   "lg-electronics"
+  ]
+ },
+ {
+  "slug": "philips",
+  "name": "Philips",
+  "domain": "philips.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "asus",
+  "name": "Asus",
+  "domain": "asus.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "acer",
+  "name": "Acer",
+  "domain": "acer.com",
+  "category": "tech",
+  "aliases": [],
+  "commons": "File:Acer 2011.svg"
+ },
+ {
+  "slug": "xbox",
+  "name": "Xbox",
+  "domain": "xbox.com",
+  "category": "gaming",
+  "aliases": []
+ },
+ {
+  "slug": "playstation",
+  "name": "PlayStation",
+  "domain": "playstation.com",
+  "category": "gaming",
+  "aliases": [
+   "ps5",
+   "sony-playstation"
+  ],
+  "commons": "File:PlayStation logo2.svg"
+ },
+ {
+  "slug": "steam",
+  "name": "Steam",
+  "domain": "steampowered.com",
+  "category": "gaming",
+  "aliases": []
+ },
+ {
+  "slug": "epic-games",
+  "name": "Epic Games",
+  "domain": "epicgames.com",
+  "category": "gaming",
+  "aliases": []
+ },
+ {
+  "slug": "twitch",
+  "name": "Twitch",
+  "domain": "twitch.tv",
+  "category": "gaming",
+  "aliases": []
+ },
+ {
+  "slug": "jpmorgan",
+  "name": "JPMorgan",
+  "domain": "jpmorgan.com",
+  "category": "fintech",
+  "aliases": [
+   "jp-morgan",
+   "j.p.morgan"
+  ]
+ },
+ {
+  "slug": "citi",
+  "name": "Citi",
+  "domain": "citi.com",
+  "category": "fintech",
+  "aliases": [
+   "citibank"
+  ]
+ },
+ {
+  "slug": "deutsche-bank",
+  "name": "Deutsche Bank",
+  "domain": "db.com",
+  "category": "fintech",
+  "aliases": []
+ },
+ {
+  "slug": "dbs-bank",
+  "name": "DBS Bank",
+  "domain": "dbs.com",
+  "category": "fintech",
+  "aliases": [
+   "dbs",
+   "dbs-bank-india"
+  ],
+  "commons": false
+ },
+ {
+  "slug": "amex",
+  "name": "Amex",
+  "domain": "americanexpress.com",
+  "category": "payments",
+  "aliases": []
+ },
+ {
+  "slug": "diners-club",
+  "name": "Diners Club International",
+  "domain": "dinersclub.com",
+  "category": "payments",
+  "aliases": [
+   "diners"
+  ],
+  "commons": "File:Diners Club Logo3.svg"
+ },
+ {
+  "slug": "stripe",
+  "name": "Stripe",
+  "domain": "stripe.com",
+  "category": "payments",
+  "aliases": [],
+  "commons": "File:Stripe Logo, revised 2016.svg"
+ },
+ {
+  "slug": "revolut",
+  "name": "Revolut",
+  "domain": "revolut.com",
+  "category": "fintech",
+  "aliases": [],
+  "commons": "File:Revolut logo.svg"
+ },
+ {
+  "slug": "google-wallet",
+  "name": "Google Wallet",
+  "domain": "wallet.google",
+  "category": "payments",
+  "aliases": []
+ },
+ {
+  "slug": "samsung-pay",
+  "name": "Samsung Pay",
+  "domain": "pay.samsung.com",
+  "category": "payments",
+  "aliases": [
+   "samsung-wallet"
+  ]
+ },
+ {
+  "slug": "cosmos-bank",
+  "name": "Cosmos Bank",
+  "domain": "cosmosbank.com",
+  "category": "fintech",
+  "aliases": [
+   "cosmos-co-operative-bank"
+  ]
+ },
+ {
+  "slug": "nainital-bank",
+  "name": "Nainital Bank",
+  "domain": "nainitalbank.co.in",
+  "category": "fintech",
+  "aliases": []
+ },
+ {
+  "slug": "shivalik-small-finance-bank",
+  "name": "Shivalik Small Finance Bank",
+  "domain": "shivalikbank.com",
+  "category": "fintech",
+  "aliases": [
+   "shivalik-bank"
+  ]
+ },
+ {
+  "slug": "unity-small-finance-bank",
+  "name": "Unity Small Finance Bank",
+  "domain": "theunitybank.com",
+  "category": "fintech",
+  "aliases": [
+   "unity-bank"
+  ]
+ },
+ {
+  "slug": "slice-small-finance-bank",
+  "name": "North East Small Finance Bank",
+  "domain": "nesfb.com",
+  "category": "fintech",
+  "aliases": []
+ },
+ {
+  "slug": "sidbi",
+  "name": "SIDBI",
+  "domain": "sidbi.in",
+  "category": "fintech",
+  "aliases": []
+ },
+ {
+  "slug": "nsdl-payments-bank",
+  "name": "NSDL Payments Bank",
+  "domain": "nsdlbank.com",
+  "category": "payments",
+  "aliases": []
+ },
+ {
+  "slug": "binance",
+  "name": "Binance",
+  "domain": "binance.com",
+  "category": "fintech",
+  "aliases": [],
+  "commons": "File:Binance-BNB-Icon-Logo.wine.svg"
+ },
+ {
+  "slug": "coinbase",
+  "name": "Coinbase",
+  "domain": "coinbase.com",
+  "category": "fintech",
+  "aliases": []
+ },
+ {
+  "slug": "coindcx",
+  "name": "CoinDCX",
+  "domain": "coindcx.com",
+  "category": "fintech",
+  "aliases": []
+ },
+ {
+  "slug": "wazirx",
+  "name": "WazirX",
+  "domain": "wazirx.com",
+  "category": "fintech",
+  "aliases": []
+ },
+ {
+  "slug": "coinswitch",
+  "name": "CoinSwitch",
+  "domain": "coinswitch.co",
+  "category": "fintech",
+  "aliases": [
+   "coinswitch-kuber"
+  ]
+ },
+ {
+  "slug": "delta-exchange",
+  "name": "Delta Exchange",
+  "domain": "delta.exchange",
+  "category": "fintech",
+  "aliases": []
+ },
+ {
+  "slug": "policybazaar",
+  "name": "Policybazaar",
+  "domain": "policybazaar.com",
+  "category": "insurance",
+  "aliases": [
+   "policy-bazaar"
+  ],
+  "file": "png/policybazaar.png",
+  "artwork_url": "https://www.policybazaar.com/favicon.ico"
+ },
+ {
+  "slug": "pizza-hut",
+  "name": "Pizza Hut",
+  "domain": "pizzahut.co.in",
+  "category": "food",
+  "aliases": []
+ },
+ {
+  "slug": "kfc",
+  "name": "KFC",
+  "domain": "kfc.co.in",
+  "category": "food",
+  "aliases": [],
+  "commons": "File:KFC logotype.svg"
+ },
+ {
+  "slug": "burger-king",
+  "name": "Burger King",
+  "domain": "burgerking.com",
+  "category": "food",
+  "aliases": [
+   "burger-king-india"
+  ]
+ },
+ {
+  "slug": "subway",
+  "name": "Subway",
+  "domain": "subway.com",
+  "category": "food",
+  "aliases": []
+ },
+ {
+  "slug": "coca-cola",
+  "name": "Coca-Cola",
+  "domain": "coca-cola.com",
+  "category": "food",
+  "aliases": [],
+  "commons": "File:Coca-Cola logo.svg"
+ },
+ {
+  "slug": "pepsi",
+  "name": "Pepsi",
+  "domain": "pepsi.com",
+  "category": "food",
+  "aliases": [],
+  "commons": "File:Pepsi 2023.svg"
+ },
+ {
+  "slug": "red-bull",
+  "name": "Red Bull",
+  "domain": "redbull.com",
+  "category": "food",
+  "aliases": []
+ },
+ {
+  "slug": "nestle",
+  "name": "Nestle",
+  "domain": "nestle.com",
+  "category": "food",
+  "aliases": [],
+  "commons": "File:Nestlé textlogo.svg"
+ },
+ {
+  "slug": "maggi",
+  "name": "Maggi",
+  "domain": "maggi.in",
+  "category": "food",
+  "aliases": [],
+  "file": "png/maggi.png",
+  "artwork_url": "https://www.maggi.in/"
+ },
+ {
+  "slug": "cadbury",
+  "name": "Cadbury",
+  "domain": "cadbury.co.uk",
+  "category": "food",
+  "aliases": []
+ },
+ {
+  "slug": "magicpin",
+  "name": "magicpin",
+  "domain": "magicpin.in",
+  "category": "food",
+  "aliases": []
+ },
+ {
+  "slug": "booking-com",
+  "name": "Booking.com",
+  "domain": "booking.com",
+  "category": "travel",
+  "aliases": []
+ },
+ {
+  "slug": "agoda",
+  "name": "Agoda",
+  "domain": "agoda.com",
+  "category": "travel",
+  "aliases": []
+ },
+ {
+  "slug": "airasia",
+  "name": "AirAsia",
+  "domain": "airasia.com",
+  "category": "travel",
+  "aliases": [
+   "air-asia"
+  ],
+  "commons": "File:AirAsia New Logo.svg"
+ },
+ {
+  "slug": "emirates",
+  "name": "Emirates",
+  "domain": "emirates.com",
+  "category": "travel",
+  "aliases": [
+   "emirates-airline"
+  ],
+  "commons": "File:Emirates Logo.svg"
+ },
+ {
+  "slug": "qatar-airways",
+  "name": "Qatar Airways",
+  "domain": "qatarairways.com",
+  "category": "travel",
+  "aliases": [],
+  "commons": "File:Qatar Airways logo.svg"
+ },
+ {
+  "slug": "etihad-airways",
+  "name": "Etihad Airways",
+  "domain": "etihad.com",
+  "category": "travel",
+  "aliases": [
+   "etihad"
+  ],
+  "commons": "File:Etihad-airways-logo.svg"
+ },
+ {
+  "slug": "singapore-airlines",
+  "name": "Singapore Airlines",
+  "domain": "singaporeair.com",
+  "category": "travel",
+  "aliases": [],
+  "commons": "File:Singapore Airlines Logo.svg"
+ },
+ {
+  "slug": "lufthansa",
+  "name": "Lufthansa",
+  "domain": "lufthansa.com",
+  "category": "travel",
+  "aliases": []
+ },
+ {
+  "slug": "british-airways",
+  "name": "British Airways",
+  "domain": "britishairways.com",
+  "category": "travel",
+  "aliases": [],
+  "commons": "File:British Airways.svg"
+ },
+ {
+  "slug": "air-france",
+  "name": "Air France",
+  "domain": "airfrance.com",
+  "category": "travel",
+  "aliases": [],
+  "commons": "File:Air France Logo.svg"
+ },
+ {
+  "slug": "thai-airways",
+  "name": "Thai Airways",
+  "domain": "thaiairways.com",
+  "category": "travel",
+  "aliases": [
+   "thai-airways-international"
+  ],
+  "commons": "File:Thai Airways logo.svg"
+ },
+ {
+  "slug": "malaysia-airlines",
+  "name": "Malaysia Airlines",
+  "domain": "malaysiaairlines.com",
+  "category": "travel",
+  "aliases": []
+ },
+ {
+  "slug": "srilankan-airlines",
+  "name": "SriLankan Airlines",
+  "domain": "srilankan.com",
+  "category": "travel",
+  "aliases": [
+   "sri-lankan-airlines"
+  ]
+ },
+ {
+  "slug": "cathay-pacific",
+  "name": "Cathay Pacific",
+  "domain": "cathaypacific.com",
+  "category": "travel",
+  "aliases": [],
+  "commons": "File:Cathay Pacific Ltd. logo.svg"
+ },
+ {
+  "slug": "turkish-airlines",
+  "name": "Turkish Airlines",
+  "domain": "turkishairlines.com",
+  "category": "travel",
+  "aliases": [],
+  "commons": "File:Turkish Airlines logo 2019.svg"
+ },
+ {
+  "slug": "alliance-air",
+  "name": "Alliance Air",
+  "domain": "allianceair.in",
+  "category": "travel",
+  "aliases": []
+ },
+ {
+  "slug": "star-air",
+  "name": "Star Air",
+  "domain": "starair.in",
+  "category": "travel",
+  "aliases": []
+ },
+ {
+  "slug": "fly91",
+  "name": "FLY91",
+  "domain": "fly91.in",
+  "category": "travel",
+  "aliases": []
+ },
+ {
+  "slug": "dtdc",
+  "name": "DTDC",
+  "domain": "dtdc.in",
+  "category": "mobility",
+  "aliases": []
+ },
+ {
+  "slug": "ekart",
+  "name": "Ekart",
+  "domain": "ekartlogistics.in",
+  "category": "mobility",
+  "aliases": [
+   "ekart-logistics"
+  ]
+ },
+ {
+  "slug": "uber-eats",
+  "name": "Uber Eats",
+  "domain": "ubereats.com",
+  "category": "food",
+  "aliases": []
+ },
+ {
+  "slug": "udemy",
+  "name": "Udemy",
+  "domain": "udemy.com",
+  "category": "education",
+  "aliases": [],
+  "commons": "File:Udemy logo.svg"
+ },
+ {
+  "slug": "khan-academy",
+  "name": "Khan Academy",
+  "domain": "khanacademy.org",
+  "category": "education",
+  "aliases": []
+ },
+ {
+  "slug": "leetcode",
+  "name": "LeetCode",
+  "domain": "leetcode.com",
+  "category": "education",
+  "aliases": []
+ },
+ {
+  "slug": "geeksforgeeks",
+  "name": "GeeksforGeeks",
+  "domain": "geeksforgeeks.org",
+  "category": "education",
+  "aliases": [
+   "geeks-for-geeks"
+  ]
+ },
+ {
+  "slug": "hackerrank",
+  "name": "HackerRank",
+  "domain": "hackerrank.com",
+  "category": "education",
+  "aliases": []
+ },
+ {
+  "slug": "wikipedia",
+  "name": "Wikipedia",
+  "domain": "wikipedia.org",
+  "category": "education",
+  "aliases": []
+ },
+ {
+  "slug": "shaadi-com",
+  "name": "Shaadi.com",
+  "domain": "shaadi.com",
+  "category": "tech",
+  "aliases": [
+   "shaadi"
+  ]
+ },
+ {
+  "slug": "tinder",
+  "name": "Tinder",
+  "domain": "tinder.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "docker",
+  "name": "Docker",
+  "domain": "docker.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "vercel",
+  "name": "Vercel",
+  "domain": "vercel.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "firebase",
+  "name": "Firebase",
+  "domain": "firebase.google.com",
+  "category": "tech",
+  "aliases": []
+ },
+ {
+  "slug": "firefox",
+  "name": "Firefox",
+  "domain": "firefox.com",
+  "category": "tech",
+  "aliases": [
+   "mozilla-firefox"
+  ]
+ },
+ {
+  "slug": "quora",
+  "name": "Quora",
+  "domain": "quora.com",
+  "category": "media",
+  "aliases": []
+ },
+ {
+  "slug": "yahoo",
+  "name": "Yahoo",
+  "domain": "yahoo.com",
+  "category": "tech",
+  "aliases": [
+   "yahoo!"
+  ]
+ },
+ {
+  "slug": "bharat-gas",
+  "name": "Bharat Gas",
+  "domain": "ebharatgas.com",
+  "category": "mobility",
+  "aliases": [
+   "bharatgas"
+  ],
+  "commons": "File:Bharat Petroleum logo.svg"
+ },
+ {
+  "slug": "hp-gas",
+  "name": "HP Gas",
+  "domain": "myhpgas.in",
+  "category": "mobility",
+  "aliases": [
+   "hindustan-petroleum"
+  ],
+  "commons": "File:Hindustan Petroleum logo.svg"
+ },
+ {
+  "slug": "indian-oil",
+  "name": "Indian Oil",
+  "domain": "iocl.com",
+  "category": "mobility",
+  "aliases": [
+   "indianoil"
+  ]
+ },
+ {
+  "slug": "bharat-petroleum",
+  "name": "Bharat Petroleum",
+  "domain": "bharatpetroleum.in",
+  "category": "mobility",
+  "aliases": [],
+  "commons": "File:Bharat Petroleum logo.svg"
+ },
+ {
+  "slug": "adani",
+  "name": "Adani",
+  "domain": "adani.com",
+  "category": "commerce",
+  "aliases": [
+   "adani-group"
+  ]
+ },
+ {
+  "slug": "godrej",
+  "name": "Godrej",
+  "domain": "godrej.com",
+  "category": "commerce",
+  "aliases": [
+   "godrej-group"
+  ],
+  "commons": "File:Godrej Logo.svg"
+ },
+ {
+  "slug": "aditya-birla-group",
+  "name": "Aditya Birla Group",
+  "domain": "adityabirla.com",
+  "category": "commerce",
+  "aliases": [
+   "aditya-birla"
+  ]
+ },
+ {
+  "slug": "tvs",
+  "name": "TVS",
+  "domain": "tvsmotor.com",
+  "category": "mobility",
+  "aliases": []
+ },
+ {
+  "slug": "hero",
+  "name": "Hero",
+  "domain": "heromotocorp.com",
+  "category": "mobility",
+  "aliases": [],
+  "commons": "File:Hero MotoCorp.svg"
+ },
+ {
+  "slug": "capitalmind-mutual-fund",
+  "name": "Capitalmind Mutual Fund",
+  "domain": "capitalmindmf.com",
+  "category": "mutual-fund",
+  "aliases": [
+   "capitalmind"
+  ],
+  "commons": false
+ },
+ {
+  "slug": "wealth-company-mutual-fund",
+  "name": "The Wealth Company Mutual Fund",
+  "domain": "wealthcompanyamc.in",
+  "category": "mutual-fund",
+  "aliases": [
+   "the-wealth-company"
+  ],
+  "commons": false
+ },
+ {
+  "slug": "abakkus-mutual-fund",
+  "name": "Abakkus Mutual Fund",
+  "domain": "abakkusinvest.com",
+  "category": "mutual-fund",
+  "aliases": [
+   "abakkus",
+   "abakkusmf.com"
+  ],
+  "commons": false
+ },
+ {
+  "slug": "alphagrep-mutual-fund",
+  "name": "AlphaGrep Mutual Fund",
+  "domain": "alphagrepmf.ai",
+  "category": "mutual-fund",
+  "aliases": [
+   "alphagrep"
+  ],
+  "commons": false
+ },
+ {
+  "slug": "ask-mutual-fund",
+  "name": "ASK Mutual Fund",
+  "domain": "askfinancials.com",
+  "category": "mutual-fund",
+  "aliases": [
+   "ask-investment-managers"
+  ],
+  "commons": false
  }
 ]

@@ -16,9 +16,10 @@ import (
 // the catalog, like the site. They are committed to the repository (where installers
 // fetch them) and served by the API; TestGeneratedFilesAreCurrent fails when the
 // committed copies differ from what this code makes, and rewrites them with -update.
+// They cover the endpoints that stay, not those being retired (retired.go).
 // They depend on nothing a server holds, so every server makes the same files.
 
-const skillDescription = "Indian reference data from the free India API (api.dharun.dev): pincodes, IFSC and bank branches, GSTIN and PAN checks, holidays and working days, festivals, RTO codes, NSE and BSE companies and logos, mutual fund NAVs and returns, gold, silver and RBI rates, HSN codes, UPI QR codes, numbers in lakh and crore, money calculators (SIP, EMI, GST, income tax), transliteration, panchang, GST invoices as PDF, reading invoices, receipts, cheques and bank statements, PDF to Markdown, Aadhaar masking, OCR in Indian languages, PDF and image tools, speech in and out, translation for 22 Indian languages, Roman typing to Indian scripts, moderation including Hinglish, embeddings and reranking, a small English LLM (OpenAI-compatible chat), Census 2011, STD codes, card BIN lookup, and more. Use when an app needs Indian data, Indian-language AI or document tools, or the user asks about an Indian pincode, IFSC, GSTIN, PAN, holiday, vehicle code, listed company, income tax or EMI. No API key needed for most endpoints."
+const skillDescription = "Indian reference data from the free India API (api.dharun.dev): pincodes, IFSC and bank branches, GSTIN and PAN checks, holidays and working days, festivals, RTO codes, NSE and BSE companies and logos, mutual fund NAVs and returns, gold, silver and RBI rates, HSN codes, UPI QR codes, numbers in lakh and crore, money calculators (SIP, EMI, GST, income tax), transliteration, panchang, GST invoices as PDF, reading invoices, receipts, cheques and bank statements, PDF to Markdown, Aadhaar masking, OCR in Indian languages, PDF and image tools, speech in and out, translation for 22 Indian languages, Roman typing to Indian scripts, embeddings, a small English LLM (OpenAI-compatible chat), Census 2011, STD codes, card BIN lookup, and more. Use when an app needs Indian data, Indian-language AI or document tools, or the user asks about an Indian pincode, IFSC, GSTIN, PAN, holiday, vehicle code, listed company, income tax or EMI. No API key needed for most endpoints."
 
 const mit0 = `MIT No Attribution
 
@@ -47,7 +48,7 @@ var skillFiles = sync.OnceValue(func() map[string][]byte {
 		}),
 		"LICENSE.txt": []byte(mit0),
 	}
-	for _, group := range catalog {
+	for _, group := range listed {
 		files["references/"+group.ID+".md"] = renderMarkdown("group", staticDocGroup(publicOrigin, group, "skill"))
 	}
 	return files
@@ -113,7 +114,7 @@ func repoFiles() map[string][]byte {
 	}
 	pluginDescription := "Indian reference data for Claude Code: the India API skill plus its MCP server (pincodes, IFSC, GSTIN and PAN checks, holidays, RTO codes, logos, UPI QR, calculators and more). Free; no key needed for most."
 	files["plugins/"+mcpName+"/README.md"] = renderMarkdown("plugin-readme", map[string]any{
-		"Count": len(catalog), "Origin": publicOrigin, "Repo": repoSlug, "RepoURL": repoURL, "Name": mcpName, "Market": marketName,
+		"Count": len(listed), "Origin": publicOrigin, "Repo": repoSlug, "RepoURL": repoURL, "Name": mcpName, "Market": marketName,
 	})
 	files["plugins/"+mcpName+"/LICENSE.txt"] = []byte(mit0)
 	manifest := map[string]any{

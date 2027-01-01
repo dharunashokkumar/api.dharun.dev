@@ -100,8 +100,29 @@ func (s *Server) responseSchema(host string, e endpoint) map[string]any {
 	if !ok {
 		return nil
 	}
+	typed := inferSchema(data)
+	if e.Months {
+		typed = withMonth(typed)
+	}
 	return map[string]any{"allOf": []any{
 		map[string]any{"$ref": "#/components/schemas/Envelope"},
-		map[string]any{"type": "object", "properties": map[string]any{"data": inferSchema(data)}},
+		map[string]any{"type": "object", "properties": map[string]any{"data": typed}},
 	}}
+}
+
+// withMonth adds what an endpoint marked Months answers for a month: month, and days
+// with the fields of a single date, all but the place.
+func withMonth(date map[string]any) map[string]any {
+	props, _ := date["properties"].(map[string]any)
+	day, all := map[string]any{}, map[string]any{}
+	for name, schema := range props {
+		all[name] = schema
+		if name != "place" {
+			day[name] = schema
+		}
+	}
+	all["month"] = map[string]any{"type": "string", "description": "YYYY-MM. Only when a month was asked for."}
+	all["days"] = map[string]any{"type": "array", "description": "One entry per day. Only when a month was asked for.",
+		"items": map[string]any{"type": "object", "properties": day}}
+	return map[string]any{"type": "object", "properties": all}
 }

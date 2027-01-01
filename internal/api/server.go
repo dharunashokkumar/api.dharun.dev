@@ -104,6 +104,7 @@ type Server struct {
 	rag       ragStore // document collections (sete.go)
 	kv        kvStores // agent notes (sete.go)
 	companies atomic.Pointer[companyIndex]
+	mandi     atomic.Pointer[mandiIndex] // names and places of the mandi prices (mandi.go)
 	metrics   *metrics
 	limiter   *rateLimiter
 	png       *pngCache
@@ -212,6 +213,9 @@ func (s *Server) datasetChanged(name string) error {
 		} else {
 			logError("loading companies", err)
 		}
+	}
+	if name == "mandi" || name == "pincode" || name == "constituencies" {
+		s.warmMandi()
 	}
 	// Rendered pages quote record counts and source versions.
 	s.documents.Clear()
@@ -364,7 +368,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 	header := writer.Header()
 	header.Set("Access-Control-Allow-Origin", "*")
-	header.Set("Access-Control-Expose-Headers", "ETag, X-Logo-Fallback, X-Logo-Known, X-Logo-Set, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, Retry-After, X-Key-Notice, X-Quota-Limit, X-Quota-Remaining, X-Token-Limit, X-Token-Remaining")
+	header.Set("Access-Control-Expose-Headers", "ETag, X-Logo-Fallback, X-Logo-Known, X-Logo-Set, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, Retry-After, X-Key-Notice, X-Quota-Limit, X-Quota-Remaining, X-Token-Limit, X-Token-Remaining, Deprecation, Sunset, Link")
 	header.Set("Cross-Origin-Resource-Policy", "cross-origin")
 	header.Set("X-Content-Type-Options", "nosniff")
 	header.Set("Referrer-Policy", "strict-origin-when-cross-origin")
@@ -372,7 +376,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case http.MethodOptions:
 		details.route = "preflight"
-		details.private = s.privatePath(r)
+		details.private = s.describePath(header, r)
 		header.Set("Access-Control-Allow-Methods", "GET, HEAD, POST, OPTIONS")
 		header.Set("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization, X-API-Key, X-Site-Token, Mcp-Session-Id, Mcp-Protocol-Version")
 		header.Set("Access-Control-Max-Age", "86400")
@@ -380,22 +384,28 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case http.MethodGet, http.MethodHead, http.MethodPost:
 		s.mux.ServeHTTP(writer, r)
 	default:
-		details.private = s.privatePath(r)
+		details.private = s.describePath(header, r)
 		s.fail(writer, r, http.StatusMethodNotAllowed, "method_not_allowed", "Use GET, or POST where the documentation says so.")
 	}
 }
 
-// privatePath reports whether a request's path belongs to a private route under GET or
-// POST, for requests that reach no handler (preflight, other methods, wrong method).
-func (s *Server) privatePath(r *http.Request) bool {
+// describePath reports whether a request's path belongs to a private route under GET or
+// POST, for requests that reach no handler (preflight, other methods, wrong method), and
+// says in the headers when the endpoint is being retired.
+func (s *Server) describePath(header http.Header, r *http.Request) bool {
+	private := false
+	var retired *retirement
 	for _, method := range []string{http.MethodGet, http.MethodPost} {
 		probe := r.Clone(r.Context())
 		probe.Method = method
-		if _, pattern := s.mux.Handler(probe); s.private[pattern] {
-			return true
+		_, pattern := s.mux.Handler(probe)
+		private = private || s.private[pattern]
+		if retired == nil {
+			retired = retirementOf(pattern)
 		}
 	}
-	return false
+	retired.mark(header)
+	return private
 }
 
 // handleUnmatched answers a request no route took: 405 when the path exists under the
@@ -409,6 +419,7 @@ func (s *Server) handleUnmatched(w http.ResponseWriter, r *http.Request) {
 	probe.Method = other
 	if _, pattern := s.mux.Handler(probe); pattern != "/" && pattern != "" {
 		info(r).private = s.private[pattern]
+		retirementOf(pattern).mark(w.Header())
 		w.Header().Set("Allow", other)
 		s.fail(w, r, http.StatusMethodNotAllowed, "method_not_allowed", "This endpoint takes "+other+".")
 		return
@@ -574,7 +585,7 @@ func (s *Server) handle(route string, cost int, pattern string, handler http.Han
 	}
 	private := privatePaths[path]
 	s.private[pattern] = private
-	needsKey, group := keyPaths[path], groupOfPath[path]
+	needsKey, group, retired := keyPaths[path], groupOfPath[path], retiredPaths[path]
 	if old, seen := s.costs[path]; !seen || cost > old {
 		s.costs[path] = cost
 	}
@@ -582,6 +593,7 @@ func (s *Server) handle(route string, cost int, pattern string, handler http.Han
 		details := info(r)
 		details.route = route
 		details.private = details.private || private
+		retired.mark(w.Header())
 		charge, client, limit := cost, "", s.cfg.RateLimitPerMinute
 		if details.internal {
 			charge, client = cost-costLight, details.client

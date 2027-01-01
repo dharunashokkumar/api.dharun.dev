@@ -57,8 +57,8 @@ func LooseLogoKey(name string) string {
 	return looseKeyDrop.ReplaceAllString(strings.ToUpper(name), "")
 }
 
-// shortCompanyName drops the legal suffixes, so "Apple Inc." is found as APPLE.
-func shortCompanyName(name string) string {
+// ShortCompanyName drops the legal suffixes, so "Apple Inc." is found as APPLE.
+func ShortCompanyName(name string) string {
 	for {
 		short := companySuffix.ReplaceAllString(name, "")
 		if short == name {
@@ -220,7 +220,7 @@ func buildWorldLogos(name string) func(b *Builder) error {
 					}
 					add(yahoo+"."+suffix, 1)
 				}
-				addLoose(shortCompanyName(logo.Name), 3)
+				addLoose(ShortCompanyName(logo.Name), 3)
 			case "asset-logos":
 				if kind == "crypto" {
 					for _, quote := range []string{"USD", "USDT", "INR", "-USD", "-INR"} {

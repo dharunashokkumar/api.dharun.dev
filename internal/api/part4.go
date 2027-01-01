@@ -187,7 +187,7 @@ func (s *Server) handleBatch(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	if extra := (len(items)+9)/10 - 1; extra > 0 && !s.chargeMore(w, r, extra) {
+	if extra := (len(items)+9)/10 - 1; extra > 0 && !s.chargeMoreFor(w, r, extra, "every 10 values of a batch count as 1") {
 		return
 	}
 	answers := make([]batchAnswer, len(items))
@@ -268,7 +268,7 @@ func (s *Server) batchCSV(w http.ResponseWriter, r *http.Request, raw []byte) {
 		s.badRequest(w, r, "A CSV may have up to "+strconv.Itoa(batchMax)+" rows.")
 		return
 	}
-	if extra := (len(rows)+9)/10 - 1; extra > 0 && !s.chargeMore(w, r, extra) {
+	if extra := (len(rows)+9)/10 - 1; extra > 0 && !s.chargeMoreFor(w, r, extra, "every 10 rows of a CSV count as 1") {
 		return
 	}
 	// The answers' fields, flattened, in the order first seen; then one row each.

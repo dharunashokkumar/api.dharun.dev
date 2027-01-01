@@ -1,7 +1,9 @@
 {{define "group"}}# {{.Title}} API
 
 > {{.Tagline}}
-
+{{with .Going}}
+**This API is being retired. It works as before until {{.Until}}, and then stops.** Each endpoint below says what to use instead. Everything that is going, and why: {{$.Origin}}/retiring.md
+{{end}}
 {{.Intro}}
 
 Base URL `{{.Origin}}`. No API key needed for most endpoints; a free key ({{.Origin}}/keys) raises the limits, and the endpoints marked below need one. Answers are JSON, `{ "data": ..., "meta": { ... } }`, and errors are `{ "error": { "code", "message" } }` with a matching HTTP status. Rate limit: {{.Limit}} units a minute per address without a key, {{.KeyLimit}} per key; the `RateLimit-*` headers say what is left.
@@ -9,6 +11,10 @@ Base URL `{{.Origin}}`. No API key needed for most endpoints; a free key ({{.Ori
 ## {{.Summary}}
 
 `{{.Method}} {{.Path}}`{{if .Post}}, also `POST`{{end}}
+{{- with .Retired}}
+
+Stops on {{.Until}}. Instead: {{.Instead}}
+{{- end}}
 {{- if .Doc}}
 
 {{.Doc}}
@@ -60,6 +66,14 @@ Response{{if .Shortened}}, with lists and long text shortened{{end}}:
 {{fence .JSON}}json
 {{.JSON}}
 {{fence .JSON}}
+{{- end}}
+{{end}}
+{{- if .Leaving}}
+## Being retired
+
+These work as before until the date given, and then stop ({{.Origin}}/retiring.md):
+{{range .Leaving}}
+- `{{.Methods}} {{.Path}}`: {{.Summary}}. Stops on {{.Retired.Until}}. Instead: {{.Retired.Instead}}
 {{- end}}
 {{end}}
 {{- if .Sources}}

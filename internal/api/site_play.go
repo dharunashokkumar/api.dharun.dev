@@ -117,7 +117,7 @@ func (s *Server) handlePlaySamples(w http.ResponseWriter, r *http.Request) {
 	body := s.cached(r, "play-samples", func(origin string) []byte {
 		host := strings.TrimPrefix(strings.TrimPrefix(origin, "https://"), "http://")
 		samples := map[string]string{}
-		for _, group := range catalog {
+		for _, group := range listed {
 			for _, e := range group.Endpoints {
 				if found := s.sample(host, e); found != nil {
 					samples[specOf(group, e, 0).ID] = found.JSON

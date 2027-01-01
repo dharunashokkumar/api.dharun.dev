@@ -127,14 +127,22 @@ func (s *Server) handleLogo(w http.ResponseWriter, r *http.Request) {
 
 	index := s.companies.Load()
 	var c *company
-	if !global {
+	var found *worldLogo
+	stated := false // the name itself says which market's listing it means
+	if !global && hint == "" {
+		c, found, stated = s.marketLogo(req.symbol, worldLogoSets)
+	} else if global {
+		found, stated = s.hintedMarket(req.symbol, hint)
+	}
+	if !global && !stated {
 		var err error
 		if c, err = index.resolve(req.symbol, hint); err != nil {
 			s.badRequest(w, r, err.Error())
 			return
 		}
 	}
-	if c == nil {
+	searched := stated
+	if c == nil && !stated {
 		// Not an Indian listing: the brands, global stocks and assets, in that order.
 		sets := worldLogoSets
 		if global {
@@ -142,11 +150,18 @@ func (s *Server) handleLogo(w http.ResponseWriter, r *http.Request) {
 		} else if hint != "" {
 			sets = nil // exchange=nse or bse asked for an Indian listing only
 		}
-		found, searched := s.findWorldLogo(req.symbol, sets, hint)
-		if found != nil {
-			s.serveWorldLogo(w, r, req, found)
-			return
+		found, searched = s.findWorldLogo(req.symbol, sets, hint)
+		if found == nil && hint == "" {
+			c, found = s.otherLogo(req.symbol)
+		} else if found == nil && global {
+			found = s.listing(dataset.LogoKey(req.symbol), prefixExchanges[hint])
 		}
+	}
+	if found != nil {
+		s.serveWorldLogo(w, r, req, found)
+		return
+	}
+	if c == nil {
 		s.serveUnknownLogo(w, r, req, searched || len(index.all) > 0)
 		return
 	}

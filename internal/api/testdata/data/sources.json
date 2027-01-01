@@ -192,5 +192,15 @@
     "retrieved": "2026-11-11T09:32:14Z",
     "sha256": "17ed6e4a39d9dea2f4a1ff2aecdf26a4eead1efd3ffd2317c27b65405d521430",
     "attribution": "Index constituents as published by NSE Indices Limited (niftyindices.com). Nifty is a trademark of NSE Indices Limited."
+  },
+  "listings": {
+    "name": "Securities available for trading at NSE (main board and NSE Emerge)",
+    "publisher": "National Stock Exchange of India Limited",
+    "url": "https://www.nseindia.com/market-data/securities-available-for-trading",
+    "licence": "Published by NSE for download; reused under this project's data rule, credited",
+    "version": "01670ee1d827",
+    "retrieved": "2027-01-01T18:49:42Z",
+    "sha256": "01670ee1d827d784aa064f79e44a829510f332fb9f0d992f814dd47720208fc3",
+    "attribution": "Listing dates and face values as published by the National Stock Exchange of India (nseindia.com)."
   }
 }

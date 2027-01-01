@@ -44,7 +44,7 @@ func TestEveryAPIPage(t *testing.T) {
 			t.Errorf("/docs has no section %s", category.ID)
 		}
 	}
-	for _, group := range catalog {
+	for _, group := range listed {
 		got := request(t, http.MethodGet, "/docs/"+group.ID, "", "Accept", "text/html")
 		page := string(got.body)
 		if got.status != http.StatusOK || strings.Contains(page, "template error") {

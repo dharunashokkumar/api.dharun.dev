@@ -36,6 +36,8 @@ type meta struct {
 	Offset *int       `json:"offset,omitempty"`
 	Source *sourceRef `json:"source,omitempty"`
 	Note   string     `json:"note,omitempty"`
+	// Matched says which commodity each requested name was taken for (mandi prices).
+	Matched []mandiMatch `json:"matched,omitempty"`
 }
 
 type sourceRef struct {

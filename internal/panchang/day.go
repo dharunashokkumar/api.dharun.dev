@@ -87,7 +87,7 @@ func sunOn(date time.Time, place Place) (sunTimes, error) {
 	return sunTimes{events.Sunrise.DateTime, events.Sunset.DateTime}, nil
 }
 
-// span is how many degrees one element of a kind covers, and how many there are.
+// kind is how many degrees one element covers, and how many there are.
 type kind struct {
 	f     angle
 	width float64
@@ -104,7 +104,7 @@ var (
 
 // sequence lists the elements of a kind from the one current at from to the one current
 // just before until, each with its start and end.
-func sequence(k kind, from, until time.Time, zone *time.Location) ([]int, []Period, error) {
+func sequence(k kind, from, until time.Time) ([]int, []span, error) {
 	sun, moon, err := longitudes(from)
 	if err != nil {
 		return nil, nil, err
@@ -115,7 +115,7 @@ func sequence(k kind, from, until time.Time, zone *time.Location) ([]int, []Peri
 		return nil, nil, err
 	}
 	var indexes []int
-	var periods []Period
+	var spans []span
 	at := from
 	for {
 		end, err := crossing(k.f, float64(index+1)*k.width, at, 3*24*time.Hour, k.step)
@@ -123,14 +123,19 @@ func sequence(k kind, from, until time.Time, zone *time.Location) ([]int, []Peri
 			return nil, nil, err
 		}
 		indexes = append(indexes, index%k.count)
-		periods = append(periods, Period{stamp(start, zone), stamp(end, zone)})
+		spans = append(spans, span{start, end})
 		if !end.Before(until) {
 			break
 		}
 		start, at, index = end, end, (index+1)%k.count
 	}
-	return indexes, periods, nil
+	return indexes, spans, nil
 }
+
+// span is a stretch of time.
+type span struct{ start, end time.Time }
+
+func (s span) in(zone *time.Location) Period { return Period{stamp(s.start, zone), stamp(s.end, zone)} }
 
 func stamp(t time.Time, zone *time.Location) string { return t.In(zone).Format(time.RFC3339) }
 
@@ -140,6 +145,27 @@ func Compute(date time.Time, place Place) (Day, error) {
 	if place.Zone == nil {
 		place.Zone = time.UTC
 	}
+	return (&almanac{place: place}).day(date)
+}
+
+// almanac works out days for one place. The new moons and the sun's entry into a sign,
+// which take a third of the work of a day, are kept for the next day asked for when
+// they still hold.
+type almanac struct {
+	place Place
+	moons struct {
+		previous, next     time.Time // the new moons around the day
+		signThen, signNext int
+	}
+	solar struct {
+		sign    int
+		entered time.Time // when the sun entered the sign
+		first   time.Time // the first day of the Tamil month, at noon
+	}
+}
+
+func (a *almanac) day(date time.Time) (Day, error) {
+	place := a.place
 	local := time.Date(date.Year(), date.Month(), date.Day(), 12, 0, 0, 0, place.Zone)
 	today, err := sunOn(local, place)
 	if err != nil {
@@ -170,7 +196,7 @@ func Compute(date time.Time, place Place) (Day, error) {
 
 	// The five elements, from sunrise to the next sunrise.
 	until := tomorrow.rise
-	indexes, periods, err := sequence(tithiKind, sunrise, until, place.Zone)
+	indexes, spans, err := sequence(tithiKind, sunrise, until)
 	if err != nil {
 		return Day{}, err
 	}
@@ -182,33 +208,33 @@ func Compute(date time.Time, place Place) (Day, error) {
 		if index == 29 {
 			name = amavasya
 		}
-		day.Tithi = append(day.Tithi, Element{Number: index + 1, Name: name.English, Tamil: name.Tamil, Paksha: paksha, Start: periods[i].Start, End: periods[i].End})
+		day.Tithi = append(day.Tithi, Element{Number: index + 1, Name: name.English, Tamil: name.Tamil, Paksha: paksha, Start: stamp(spans[i].start, place.Zone), End: stamp(spans[i].end, place.Zone)})
 	}
-	indexes, periods, err = sequence(nakshatraKind, sunrise, until, place.Zone)
+	indexes, spans, err = sequence(nakshatraKind, sunrise, until)
 	if err != nil {
 		return Day{}, err
 	}
 	_, moonAtSunrise, _ := longitudes(sunrise)
 	for i, index := range indexes {
-		element := Element{Number: index + 1, Name: nakshatraNames[index].English, Tamil: nakshatraNames[index].Tamil, Start: periods[i].Start, End: periods[i].End}
+		element := Element{Number: index + 1, Name: nakshatraNames[index].English, Tamil: nakshatraNames[index].Tamil, Start: stamp(spans[i].start, place.Zone), End: stamp(spans[i].end, place.Zone)}
 		if i == 0 {
 			element.Pada = int(math.Mod(moonAtSunrise, 360.0/27)/(360.0/108)) + 1
 		}
 		day.Nakshatra = append(day.Nakshatra, element)
 	}
-	indexes, periods, err = sequence(yogaKind, sunrise, until, place.Zone)
+	indexes, spans, err = sequence(yogaKind, sunrise, until)
 	if err != nil {
 		return Day{}, err
 	}
 	for i, index := range indexes {
-		day.Yoga = append(day.Yoga, Element{Number: index + 1, Name: yogaNames[index], Start: periods[i].Start, End: periods[i].End})
+		day.Yoga = append(day.Yoga, Element{Number: index + 1, Name: yogaNames[index], Start: stamp(spans[i].start, place.Zone), End: stamp(spans[i].end, place.Zone)})
 	}
-	indexes, periods, err = sequence(karanaKind, sunrise, until, place.Zone)
+	indexes, spans, err = sequence(karanaKind, sunrise, until)
 	if err != nil {
 		return Day{}, err
 	}
 	for i, index := range indexes {
-		day.Karana = append(day.Karana, Element{Number: index + 1, Name: karanaName(index), Start: periods[i].Start, End: periods[i].End})
+		day.Karana = append(day.Karana, Element{Number: index + 1, Name: karanaName(index), Start: stamp(spans[i].start, place.Zone), End: stamp(spans[i].end, place.Zone)})
 	}
 
 	sunLongitude, moonLongitude, err := longitudes(sunrise)
@@ -217,49 +243,62 @@ func Compute(date time.Time, place Place) (Day, error) {
 	}
 	day.SunSign, day.MoonSign = rashiNames[int(sunLongitude/30)], rashiNames[int(moonLongitude/30)]
 
-	if err := solarMonth(&day, local, sunset, place); err != nil {
+	if err := a.solarMonth(&day, local, sunset); err != nil {
 		return Day{}, err
 	}
-	if err := lunarMonth(&day, local, sunrise); err != nil {
+	if err := a.lunarMonth(&day, local, sunrise); err != nil {
 		return Day{}, err
 	}
 
-	// Rahu kalam and the rest: eighths of the daytime, by weekday.
-	part := sunset.Sub(sunrise) / 8
-	eighth := func(n int) Period {
-		start := sunrise.Add(time.Duration(n-1) * part)
-		return Period{stamp(start, place.Zone), stamp(start.Add(part), place.Zone)}
-	}
-	weekday := int(local.Weekday())
-	day.RahuKalam, day.Yamagandam, day.Gulika = eighth(rahuKalamPart[weekday]), eighth(yamagandamPart[weekday]), eighth(gulikaPart[weekday])
-	// Abhijit muhurta: the eighth of the fifteen muhurtas of the day, around midday.
-	midday, muhurta := sunrise.Add(sunset.Sub(sunrise)/2), sunset.Sub(sunrise)/15
-	day.Abhijit = Period{stamp(midday.Add(-muhurta/2), place.Zone), stamp(midday.Add(muhurta/2), place.Zone)}
+	rahu, yama, gulika := weekdayPeriods(sunrise, sunset, local.Weekday())
+	day.RahuKalam, day.Yamagandam, day.Gulika = rahu.in(place.Zone), yama.in(place.Zone), gulika.in(place.Zone)
+	day.Abhijit = abhijit(sunrise, sunset).in(place.Zone)
 	return day, nil
+}
+
+// weekdayPeriods are Rahu kalam, Yamagandam and Gulika kalam: eighths of the daytime, by
+// weekday.
+func weekdayPeriods(sunrise, sunset time.Time, weekday time.Weekday) (rahu, yama, gulika span) {
+	part := sunset.Sub(sunrise) / 8
+	eighth := func(n int) span {
+		start := sunrise.Add(time.Duration(n-1) * part)
+		return span{start, start.Add(part)}
+	}
+	return eighth(rahuKalamPart[weekday]), eighth(yamagandamPart[weekday]), eighth(gulikaPart[weekday])
+}
+
+// abhijit is the eighth of the fifteen muhurtas of the day, around midday.
+func abhijit(sunrise, sunset time.Time) span {
+	midday, muhurta := sunrise.Add(sunset.Sub(sunrise)/2), sunset.Sub(sunrise)/15
+	return span{midday.Add(-muhurta / 2), midday.Add(muhurta / 2)}
 }
 
 // solarMonth sets the Tamil month: it begins on the day the sun enters a sign, if it
 // does so before sunset, or else on the next day.
-func solarMonth(day *Day, local, sunset time.Time, place Place) error {
+func (a *almanac) solarMonth(day *Day, local, sunset time.Time) error {
 	sun, _, err := longitudes(sunset)
 	if err != nil {
 		return err
 	}
 	sign := int(sun / 30)
-	entered, err := crossingBefore(sunAngle, float64(sign)*30, sunset, 33*24*time.Hour, 24*time.Hour)
-	if err != nil {
-		return err
+	known := &a.solar
+	if since := sunset.Sub(known.entered); known.first.IsZero() || known.sign != sign || since < 0 || since > 33*24*time.Hour {
+		entered, err := crossingBefore(sunAngle, float64(sign)*30, sunset, 33*24*time.Hour, 24*time.Hour)
+		if err != nil {
+			return err
+		}
+		enteredLocal := entered.In(a.place.Zone)
+		first := time.Date(enteredLocal.Year(), enteredLocal.Month(), enteredLocal.Day(), 12, 0, 0, 0, a.place.Zone)
+		that, err := sunOn(first, a.place)
+		if err != nil {
+			return err
+		}
+		if entered.After(that.set) {
+			first = first.AddDate(0, 0, 1)
+		}
+		known.sign, known.entered, known.first = sign, entered, first
 	}
-	enteredLocal := entered.In(place.Zone)
-	start := time.Date(enteredLocal.Year(), enteredLocal.Month(), enteredLocal.Day(), 12, 0, 0, 0, place.Zone)
-	that, err := sunOn(start, place)
-	if err != nil {
-		return err
-	}
-	if entered.After(that.set) {
-		start = start.AddDate(0, 0, 1)
-	}
-	dayNumber := int(math.Round(local.Sub(start).Hours()/24)) + 1
+	dayNumber := int(math.Round(local.Sub(known.first).Hours()/24)) + 1
 	day.TamilMonth = Month{Name: tamilMonths[sign].English, Tamil: tamilMonths[sign].Tamil, Day: dayNumber}
 
 	// The Tamil year begins with Chithirai, in April.
@@ -273,24 +312,29 @@ func solarMonth(day *Day, local, sunset time.Time, place Place) error {
 
 // lunarMonth names the lunar month from the sign the sun is in at the new moon that
 // begins it, and marks it adhika when the next new moon finds the sun in the same sign.
-func lunarMonth(day *Day, local, sunrise time.Time) error {
-	previous, err := crossingBefore(elongation, 0, sunrise, 31*24*time.Hour, 6*time.Hour)
-	if err != nil {
-		return err
+func (a *almanac) lunarMonth(day *Day, local, sunrise time.Time) error {
+	known := &a.moons
+	if known.next.IsZero() || sunrise.Before(known.previous) || !sunrise.Before(known.next) {
+		previous, err := crossingBefore(elongation, 0, sunrise, 31*24*time.Hour, 6*time.Hour)
+		if err != nil {
+			return err
+		}
+		next, err := crossing(elongation, 0, sunrise, 31*24*time.Hour, 6*time.Hour)
+		if err != nil {
+			return err
+		}
+		sunThen, _, err := longitudes(previous)
+		if err != nil {
+			return err
+		}
+		sunNext, _, err := longitudes(next)
+		if err != nil {
+			return err
+		}
+		known.previous, known.next = previous, next
+		known.signThen, known.signNext = int(sunThen/30), int(sunNext/30)
 	}
-	next, err := crossing(elongation, 0, sunrise, 31*24*time.Hour, 6*time.Hour)
-	if err != nil {
-		return err
-	}
-	sunThen, _, err := longitudes(previous)
-	if err != nil {
-		return err
-	}
-	sunNext, _, err := longitudes(next)
-	if err != nil {
-		return err
-	}
-	signThen, signNext := int(sunThen/30), int(sunNext/30)
+	signThen, signNext := known.signThen, known.signNext
 	index := (signThen + 1) % 12
 	day.Lunar = LunarMonth{Amanta: lunarMonths[index], Purnimanta: lunarMonths[index], Adhika: signThen == signNext}
 	if len(day.Tithi) > 0 && day.Tithi[0].Paksha == "krishna" {

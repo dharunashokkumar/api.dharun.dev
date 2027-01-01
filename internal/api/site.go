@@ -25,7 +25,7 @@ const (
 	productName = "India API"
 	siteName    = "api.dharun.dev"
 	siteTagline = "Free, open source APIs for Indian data"
-	siteSummary = "Free JSON APIs for Indian data: pincodes, IFSC and banks, GSTIN and PAN checks, holidays and working days, RTO codes, company, brand, global stock and crypto logos, UPI QR codes, number to words in lakh and crore, festivals, gold, RBI and mutual fund rates, GST invoices as PDF, reading invoices, bank statements and other documents, OCR in Indian languages, PDF and image tools, translation and speech to text in Indian languages, embeddings, moderation, a small English LLM with an OpenAI-compatible chat, Census 2011 figures, STD codes and more. No API key needed for most endpoints (a free key raises the limits), open CORS, an MCP server for AI assistants, free tool pages and a playground. Open source under AGPL-3.0."
+	siteSummary = "Free JSON APIs for Indian data: pincodes, IFSC and banks, GSTIN and PAN checks, holidays and working days, RTO codes, company, brand, global stock and crypto logos, UPI QR codes, number to words in lakh and crore, festivals, gold, RBI and mutual fund rates, GST invoices as PDF, reading invoices, bank statements and other documents, OCR in Indian languages, PDF and image tools, translation and speech to text in Indian languages, embeddings, a small English LLM with an OpenAI-compatible chat, Census 2011 figures, STD codes and more. No API key needed for most endpoints (a free key raises the limits), open CORS, an MCP server for AI assistants, free tool pages and a playground. Open source under AGPL-3.0."
 
 	publicOrigin = "https://api.dharun.dev" // where the skill and the registry entry point
 	repoURL      = "https://github.com/dharunashokkumar/api.dharun.dev"
@@ -65,7 +65,7 @@ func categorised() []siteCategory {
 	out := make([]siteCategory, 0, len(siteCategories))
 	for _, c := range siteCategories {
 		category := siteCategory{ID: c.ID, Title: c.Title}
-		for _, group := range catalog {
+		for _, group := range listed {
 			if group.Category == c.ID {
 				category.Groups = append(category.Groups, group)
 			}
@@ -105,7 +105,7 @@ func (s *Server) registerSite() {
 	s.handle("docs", costFree, "GET /ai", s.handleAIPage)
 	s.handle("docs", costFree, "GET /ai.md", s.handleAIPage)
 	s.registerSiteMore()
-	for _, name := range []string{"privacy", "security", "about", "keys", "changelog"} {
+	for _, name := range []string{"privacy", "security", "about", "keys", "changelog", "retiring"} {
 		s.handle("docs", costFree, "GET /"+name, s.handleStaticPage)
 		s.handle("docs", costFree, "GET /"+name+".md", s.handleStaticPage)
 	}
@@ -300,7 +300,7 @@ func (s *Server) faqs() []faq {
 		{"Can I use it in a commercial app?", "Yes. Calling the API puts no licence on your app. The data keeps the licence of its source, named in every response under meta.source; a few sources ask for a credit line. The code examples on this site are MIT-0, so you can paste them anywhere."},
 		{"Where does the data come from?", "From official publications such as the Reserve Bank of India, India Post, NSE and the GST council, and from open datasets such as OurAirports and Wikipedia. Every response says which source it used, its version and when it was retrieved."},
 		{"What do you log?", "One line per request with the path, the status, the time taken and roughly where it came from (country, state, city and internet provider, looked up from the address). IP addresses are never written to the log, and endpoints that take personal values (phone numbers, email addresses, text you send) leave their input out of the log entirely."},
-		{"Is my text sent to an AI company?", "No. Translation, speech to text, moderation, name detection, embeddings and the other model-based APIs run open models on this server itself. What you send is not passed to any other service, not kept and not used to train anything."},
+		{"Is my text sent to an AI company?", "No. Translation, speech to text, name detection, embeddings and the other model-based APIs run open models on this server itself. What you send is not passed to any other service, not kept and not used to train anything."},
 		{"Can I run it myself?", "Yes. The whole service is open source under AGPL-3.0: one Go program and its datasets. The README explains how to build and run it."},
 		{"Does it work with AI assistants?", "Yes. There is an MCP server at /mcp with no login (the model tools need a free API key), an Agent Skill, a Claude Code plugin, an OpenAPI description and llms.txt."},
 	}
@@ -319,7 +319,7 @@ func (s *Server) handleHome(w http.ResponseWriter, r *http.Request) {
 			Origin: origin, Path: "/",
 			Title:       productName + ": free pincode, IFSC, GSTIN and holiday APIs",
 			Heading:     "Free APIs for India",
-			Description: fmt.Sprintf("Free, open source JSON APIs for Indian data: pincode, IFSC, GSTIN and PAN checks, holidays, RTO codes, UPI QR and %d more. No key needed for most. MCP server for AI.", max(len(catalog)-6, 1)),
+			Description: fmt.Sprintf("Free, open source JSON APIs for Indian data: pincode, IFSC, GSTIN and PAN checks, holidays, RTO codes, UPI QR and %d more. No key needed for most. MCP server for AI.", max(len(listed)-6, 1)),
 			Markdown:    "/index.md",
 			Body:        s.homeData(origin),
 		}
@@ -349,9 +349,9 @@ func (s *Server) handleDocsIndex(w http.ResponseWriter, r *http.Request) {
 			Origin: origin, Path: "/docs", Nav: "docs", Markdown: "/docs.md",
 			Title:       "API reference: every endpoint | " + productName,
 			Heading:     "API reference",
-			Description: fmt.Sprintf("All %d APIs of %s with their endpoints: pincodes, IFSC, GSTIN, holidays, RTO codes, logos, UPI QR and more. Free, no key.", len(catalog), productName),
+			Description: fmt.Sprintf("All %d APIs of %s with their endpoints: pincodes, IFSC, GSTIN, holidays, RTO codes, logos, UPI QR and more. Free, no key.", len(listed), productName),
 			Body: map[string]any{"Categories": categorised(), "Limit": s.cfg.RateLimitPerMinute, "KeyLimit": s.cfg.KeyRateLimitPerMinute,
-				"Count": len(catalog), "EndpointCount": endpointCount(), "Mast": layTitle("API reference")},
+				"Count": len(listed), "EndpointCount": endpointCount(), "Mast": layTitle("API reference")},
 		}
 		p.JSONLD = jsonLD(breadcrumbs(origin, [2]string{"Docs", "/docs"}))
 		return s.renderHTML("docs", p)
@@ -361,7 +361,7 @@ func (s *Server) handleDocsIndex(w http.ResponseWriter, r *http.Request) {
 // docsIndexMarkdown is the Markdown form of /docs: every API with each of its endpoints.
 func (s *Server) docsIndexMarkdown(origin string) []byte {
 	var out strings.Builder
-	fmt.Fprintf(&out, "# API reference\n\nAll %d APIs of %s, with every endpoint. Each name links to its full page: parameters, a real response and code in curl, JavaScript and Python. Base URL: %s. No API key needed for most endpoints; %d units a minute per address, more with a free key (%s/keys).\n\n", len(catalog), productName, origin, s.cfg.RateLimitPerMinute, origin)
+	fmt.Fprintf(&out, "# API reference\n\nAll %d APIs of %s, with every endpoint. Each name links to its full page: parameters, a real response and code in curl, JavaScript and Python. Base URL: %s. No API key needed for most endpoints; %d units a minute per address, more with a free key (%s/keys).\n\n", len(listed), productName, origin, s.cfg.RateLimitPerMinute, origin)
 	for _, category := range categorised() {
 		fmt.Fprintf(&out, "## %s\n\n", category.Title)
 		for _, group := range category.Groups {
@@ -434,6 +434,10 @@ type docGroup struct {
 	Mast           mastTitle
 	Previous, Next *apiGroup
 	Count          int
+	// Going is set when the whole API is being retired: the page then opens on a notice.
+	// Leaving lists the endpoints being retired on the page of an API that stays.
+	Going   *retirement
+	Leaving []endpoint
 }
 
 // KeyNeed says how many endpoints of an API need a key: "", "some" or "all".
@@ -467,7 +471,7 @@ func (g docGroup) IntroOnField() bool { return len([]rune(g.Intro)) <= 260 }
 func staticDocGroup(origin string, group apiGroup, medium string) docGroup {
 	view := docGroup{apiGroup: group, CategoryTitle: categoryTitle(group.Category), Categories: categorised(),
 		Limit: defaultRateLimit, KeyLimit: defaultKeyRateLimit, Quota: defaultModelQuota, LLMTokens: "100,000", BodyLimit: byteSize(defaultBodyBytes), Origin: origin,
-		Mast: layTitle(group.Title), Count: len(catalog)}
+		Mast: layTitle(group.Title), Count: len(listed)}
 	var all []apiGroup
 	for _, category := range view.Categories {
 		all = append(all, category.Groups...)
@@ -480,7 +484,13 @@ func staticDocGroup(origin string, group apiGroup, medium string) docGroup {
 			view.Next = &all[i+1]
 		}
 	}
-	for _, e := range group.Endpoints {
+	endpoints, retired := group.split()
+	if view.Going = group.Retiring(); view.Going != nil {
+		endpoints = retired
+	} else if strings.HasPrefix(medium, "docs") { // the skill and llms.txt leave them out
+		view.Leaving = retired
+	}
+	for _, e := range endpoints {
 		d := docEndpoint{endpoint: e, Anchor: anchor(e.Summary), URL: traffic.Tag(origin+e.Example, medium),
 			Preview: traffic.Tag(origin+e.Example, "docs-preview")}
 		for _, p := range e.Params {
@@ -618,6 +628,13 @@ func (s *Server) handleGroupPage(w http.ResponseWriter, r *http.Request) {
 		s.notFound(w, r, "No such documentation page.")
 		return
 	}
+	// The page of an API that is going stays for the people who use it, out of search
+	// results. robots.txt must not block it, or crawlers would never see this.
+	robots := ""
+	if group.Retiring() != nil {
+		robots = "noindex"
+		w.Header().Set("X-Robots-Tag", robots)
+	}
 	s.sendPage(w, r, "docs:"+id, func(origin string) []byte {
 		view := s.docGroup(origin, group, true, "docs")
 		p := page{
@@ -626,6 +643,7 @@ func (s *Server) handleGroupPage(w http.ResponseWriter, r *http.Request) {
 			Heading:     group.Title + " API",
 			Description: seoDescription(group),
 			Markdown:    "/docs/" + id + ".md",
+			Robots:      robots,
 			Body:        view,
 		}
 		p.JSONLD = jsonLD(
@@ -704,7 +722,7 @@ func (s *Server) aiPageData(origin string) map[string]any {
 	var sets []tools
 	for _, set := range toolSetTitles {
 		group := tools{ID: set.ID, Title: set.Title}
-		for _, tool := range mcpTools {
+		for _, tool := range offeredTools() {
 			if toolSet(tool.Name) == set.ID {
 				group.Tools = append(group.Tools, tool)
 			}
@@ -714,7 +732,7 @@ func (s *Server) aiPageData(origin string) map[string]any {
 	return map[string]any{
 		"Endpoint": origin + "/mcp",
 		"Clients":  clients,
-		"Tools":    mcpTools,
+		"Tools":    offeredTools(),
 		"Sets":     sets,
 		"Origin":   origin,
 		"Repo":     repoSlug,
@@ -763,10 +781,13 @@ func (s *Server) staticPageData(origin string) map[string]any {
 			}
 		}
 	}
-	var keyed []string
+	var keyed, keyedRetiring []string
 	for _, group := range catalog {
 		for _, e := range group.Endpoints {
-			if e.Key {
+			switch {
+			case e.Key && e.Retired != nil:
+				keyedRetiring = append(keyedRetiring, e.Path)
+			case e.Key:
 				keyed = append(keyed, e.Path)
 			}
 		}
@@ -777,7 +798,7 @@ func (s *Server) staticPageData(origin string) map[string]any {
 	}
 	return map[string]any{"Origin": origin, "Repo": repoURL, "RepoSlug": repoSlug, "Sources": sources, "Private": private,
 		"Limit": s.cfg.RateLimitPerMinute, "BodyLimit": byteSize(s.cfg.MaxBodyBytes), "Author": authorName, "AuthorURL": authorURL,
-		"KeyLimit": s.cfg.KeyRateLimitPerMinute, "Quota": s.cfg.ModelQuotaPerDay, "Keyed": keyed, "KeyDate": keyDate, "KeyRequired": s.keyRequired(), "SiteAllowance": s.cfg.SiteTokenAllowance}
+		"KeyLimit": s.cfg.KeyRateLimitPerMinute, "Quota": s.cfg.ModelQuotaPerDay, "Keyed": keyed, "KeyedRetiring": keyedRetiring, "Retiring": retiringRows(), "KeyDate": keyDate, "KeyRequired": s.keyRequired(), "SiteAllowance": s.cfg.SiteTokenAllowance}
 }
 
 var staticPages = map[string]struct{ Title, Heading, Description string }{
@@ -786,6 +807,7 @@ var staticPages = map[string]struct{ Title, Heading, Description string }{
 	"about":     {"About " + productName + ": who builds it, licences and data sources", "About", "Who builds India API, why, the licences of the code and the examples, and every data source with its licence."},
 	"keys":      {"Free API keys: limits, quotas and how to send a key | " + productName, "API keys", "India API keys are free. A key raises the limit on every endpoint, and the model endpoints need one. How to get a key, how to send it and what it allows."},
 	"changelog": {"Changelog: what changed for callers | " + productName, "Changelog", "What changed in India API for the people and programs calling it, newest first: new endpoints, new limits and contract changes."},
+	"retiring":  {"Endpoints being retired, and what to use instead | " + productName, "Being retired", "India API endpoints that are going away: the date each one stops, what to use instead, and the headers that announce it. Until then they work as before."},
 }
 
 // handleStaticPage serves privacy, security and about. Each is written once, as a

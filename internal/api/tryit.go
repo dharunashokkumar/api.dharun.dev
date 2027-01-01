@@ -118,10 +118,10 @@ func unlistedParams(e endpoint, values map[string]string) []param {
 	return out
 }
 
-// allSpecs lists every endpoint, for the playground.
+// allSpecs lists every endpoint that is not being retired, for the playground.
 func (s *Server) allSpecs() []trySpec {
 	var specs []trySpec
-	for _, group := range catalog {
+	for _, group := range listed {
 		for _, e := range group.Endpoints {
 			specs = append(specs, specOf(group, e, s.costs[strings.TrimSuffix(e.Path, ".ics")]))
 		}

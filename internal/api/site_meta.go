@@ -50,7 +50,7 @@ func (s *Server) llmsIndex(origin string) []byte {
 		fmt.Fprintf(&out, "- [%s](%s/guides/%s.md): %s\n", g.Title, origin, g.Slug, g.Description)
 	}
 	out.WriteString("\n## For AI agents\n\n")
-	fmt.Fprintf(&out, "- [MCP server](%s/mcp): Streamable HTTP, stateless, no login (the model tools need a free API key in the `Authorization` header); %d tools that return exactly what the REST endpoints return. Setup for each client: [AI tools](%s/ai.md)\n", origin, len(mcpTools), origin)
+	fmt.Fprintf(&out, "- [MCP server](%s/mcp): Streamable HTTP, stateless, no login (the model tools need a free API key in the `Authorization` header); %d tools that return exactly what the REST endpoints return. Setup for each client: [AI tools](%s/ai.md)\n", origin, len(offeredTools()), origin)
 	fmt.Fprintf(&out, "- [Agent Skill](%s/.well-known/agent-skills/%s/SKILL.md): teaches a coding agent the API; `npx skills add %s`\n", origin, mcpName, repoSlug)
 	fmt.Fprintf(&out, "- [OpenAPI 3.1 description](%s/openapi.json)\n", origin)
 	fmt.Fprintf(&out, "- [Machine-readable index of every API](%s/v1)\n", origin)
@@ -152,7 +152,7 @@ func (s *Server) siteMap() []sitemapEntry {
 	entries[0].Modified = max(newestAPI, newestGuide) // the home page lists both
 	// The about page lists every data source with its date.
 	entries = append(entries, sitemapEntry{Path: "/privacy"}, sitemapEntry{Path: "/security"}, sitemapEntry{Path: "/about", Modified: newestAPI},
-		sitemapEntry{Path: "/keys"}, sitemapEntry{Path: "/changelog"}, sitemapEntry{Path: "/signup"}, sitemapEntry{Path: "/play"},
+		sitemapEntry{Path: "/keys"}, sitemapEntry{Path: "/changelog"}, sitemapEntry{Path: retirementPage}, sitemapEntry{Path: "/signup"}, sitemapEntry{Path: "/play"},
 		sitemapEntry{Path: "/tools"}, sitemapEntry{Path: "/demos"}, sitemapEntry{Path: "/logos"})
 	for _, t := range tools {
 		entries = append(entries, sitemapEntry{"/tools/" + t.Slug, editedOn("/tools/" + t.Slug)})

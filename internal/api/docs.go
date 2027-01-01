@@ -2,6 +2,7 @@ package api
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"strings"
 
@@ -97,8 +98,8 @@ func (s *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
 		Source    *sourceRef     `json:"source,omitempty"`
 		Endpoints []endpointView `json:"endpoints"`
 	}
-	groups := make([]groupView, 0, len(catalog))
-	for _, group := range catalog {
+	groups := make([]groupView, 0, len(listed))
+	for _, group := range listed {
 		view := groupView{ID: group.ID, Title: group.Title, Summary: group.Tagline, Docs: origin + "/docs/" + group.ID, Source: s.source(group.SourceKey)}
 		for _, e := range group.Endpoints {
 			methods := []string{e.Method()}
@@ -186,6 +187,10 @@ func (s *Server) handleOpenAPI(w http.ResponseWriter, r *http.Request) {
 							op["security"] = []any{map[string]any{"bearerKey": []string{}}, map[string]any{"headerKey": []string{}}}
 						}
 						op["description"] = e.Doc + " Needs a free API key (" + origin + "/signup); without one the answer is 401 key_required."
+					}
+					if e.Retired != nil {
+						op["deprecated"] = true
+						op["description"] = strings.TrimSpace(fmt.Sprintf("Being retired: stops on %s (%s%s). Instead: %s %s", e.Retired.Until(), origin, retirementPage, e.Retired.Instead, op["description"]))
 					}
 					return op
 				}

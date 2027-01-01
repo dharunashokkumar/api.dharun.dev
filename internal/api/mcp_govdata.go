@@ -10,19 +10,28 @@ func init() {
 	mcpTools = append(mcpTools,
 		mcpTool{
 			Name:        "get_mandi_prices",
-			Description: "Today's wholesale prices of a farm commodity (Tomato, Onion, Potato, rice, pulses...) in India's markets, from Agmarknet: min, max and modal price in rupees a quintal, by market. Filter by state, district or market.",
+			Description: "Wholesale prices of farm commodities (Tomato, Onion, Potato, rice, pulses...) in India's markets, from Agmarknet: min, max and modal price in rupees a quintal, by market, on the latest day. Everyday names work (bhindi, pyaz, aloo, vengayam). Filter by state, district or market; with pincode, the nearest markets and their distance; with days, one commodity's daily average, low and high over time in a state or all of India.",
 			InputSchema: schema(nil, map[string]any{
-				"commodity": text("As Agmarknet names it, such as Tomato or Onion."), "state": text("Such as Tamil Nadu."),
+				"commodity": text("Agmarknet's name or an everyday one, such as Tomato, pyaz or okra. Several with commas between them, except with days."), "state": text("Such as Tamil Nadu."),
 				"district": text("Such as Dharmapuri."), "market": text("Part of a market's name."),
+				"date":    text("YYYY-MM-DD within the last 30 days. Default the latest."),
+				"pincode": text("Six digits: the markets nearest to it."),
+				"days":    map[string]any{"type": "integer", "description": "History of one commodity for this many days, 1 to 1095."},
 			}),
 			send: func(args map[string]any) (toolRequest, error) {
+				path, keys := "/v1/mandi", []string{"commodity", "state", "district", "market", "date"}
+				if arg(args, "pincode") != "" {
+					path, keys = "/v1/mandi/near", []string{"pincode", "commodity"}
+				} else if arg(args, "days") != "" {
+					path, keys = "/v1/mandi/history", []string{"commodity", "state", "days"}
+				}
 				q := url.Values{}
-				for _, k := range []string{"commodity", "state", "district", "market"} {
+				for _, k := range keys {
 					if v := arg(args, k); v != "" {
 						q.Set(k, v)
 					}
 				}
-				return toolRequest{path: "/v1/mandi?" + q.Encode()}, nil
+				return toolRequest{path: path + "?" + q.Encode()}, nil
 			},
 		},
 		mcpTool{

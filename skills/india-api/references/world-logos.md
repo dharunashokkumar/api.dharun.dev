@@ -1,12 +1,12 @@
 # Brand, stock and asset logos API
 
-> Logos for unlisted Indian brands, global stocks, crypto, indices, ETFs and commodities.
+> Logos for brands Indian apps show, global stocks, crypto, indices, ETFs and commodities.
 
-Three logo sets beside the NSE and BSE listing, with the same options: SVG or PNG, any size, and an initials tile instead of a broken image for a name that matches nothing (X-Logo-Known: false; fallback=none answers 404). Brands are unlisted Indian names people expect, such as PhonePe, Zepto, UPI, DigiLocker, the mutual fund houses and insurers; their artwork is a free-licence file from Wikimedia Commons or the brand site's own icon, and each answer says which. Global stocks are every share on NASDAQ, NYSE and NYSE American and the 500 largest companies on each of LSE, Tokyo, Hong Kong, Xetra and Frankfurt, Euronext, Toronto, ASX and SIX. Assets are the 500 largest coins, the main Indian and world indices, NSE ETFs and the largest US ETFs, and commodities drawn for this API. As with company logos, a 304 answer or an already drawn PNG does not count against the rate limit. The company logos address /v1/logos also looks in these sets, in that order, when a symbol is not an Indian listing, and says where the answer came from in X-Logo-Set.
+Three logo sets beside the NSE and BSE listing, with the same options: SVG or PNG, any size, and an initials tile instead of a broken image for a name that matches nothing (X-Logo-Known: false; fallback=none answers 404). Brands are names Indian apps show that are not a listing of their own: PhonePe, Zepto, UPI, DigiLocker, the mutual fund houses and insurers, and apps, cars, phones, airlines and banks such as WhatsApp, YouTube, Toyota, Samsung and Emirates; their artwork is a free-licence file from Wikimedia Commons or the brand site's own icon, and each answer says which. Global stocks are every share on NASDAQ, NYSE and NYSE American and the 500 largest companies on each of LSE, Tokyo, Hong Kong, Xetra and Frankfurt, Euronext, Toronto, ASX and SIX. Assets are the 500 largest coins, the main Indian and world indices, NSE ETFs and the largest US ETFs, and commodities drawn for this API. As with company logos, a 304 answer or an already drawn PNG does not count against the rate limit. The company logos address /v1/logos also looks in these sets, in that order, when a symbol is not an Indian listing, and says where the answer came from in X-Logo-Set.
 
 Base URL `https://api.dharun.dev`. No API key needed for most endpoints; a free key (https://api.dharun.dev/keys) raises the limits, and the endpoints marked below need one. Answers are JSON, `{ "data": ..., "meta": { ... } }`, and errors are `{ "error": { "code", "message" } }` with a matching HTTP status. Rate limit: 600 units a minute per address without a key, 3000 per key; the `RateLimit-*` headers say what is left.
 
-## Logo of an unlisted Indian brand
+## Logo of a brand
 
 `GET /v1/brand-logos/{name}`
 
@@ -41,15 +41,15 @@ Example: https://api.dharun.dev/v1/brand-logos?q=pay&limit=5&utm_medium=skill
 
 `GET /v1/stock-logos/{symbol}`
 
-Returns the image itself. A ticker (AAPL), exchange-qualified ticker (NASDAQ:AAPL), Yahoo Finance symbol (VOD.L, 0700.HK, SAP.DE), ISIN or company name (apple). When a ticker is used on several exchanges the largest company wins unless exchange is given.
+Returns the image itself. A ticker (AAPL), exchange-qualified ticker (NASDAQ:AAPL), Yahoo Finance symbol (VOD.L, 0700.HK, SAP.DE), ticker with a country as brokers write it (AAPL.US, AAPL.US-24, ABF.GB, ABBN.CH), ISIN or company name (apple). When a ticker is used on several exchanges the largest company wins unless an exchange or a country is given; then only that market is looked at, and a country whose exchange is not in the set is a miss. The US exchanges count as one market, so NYSE:WMT finds Walmart on NASDAQ. Share classes the set holds once share a logo (BRK.B, GOOG).
 
 Parameters:
 
-- `symbol` (path, required): Ticker, exchange-qualified ticker, Yahoo symbol, ISIN or name. A .svg or .png suffix selects the format.
+- `symbol` (path, required): Ticker, exchange-qualified ticker, Yahoo symbol, ticker with a country, ISIN or name. A .svg or .png suffix selects the format.
 - `format` (query): Image format. Default svg. One of: svg, png.
 - `size` (query): PNG width and height in pixels, 16 to 512. Default 128.
 - `fallback` (query): What an unknown name gets: monogram (the default, an initials tile) or none (404). One of: monogram, none.
-- `exchange` (query): Only this exchange. One of: NASDAQ, NYSE, AMEX, LSE, TSE, HKEX, XETR, FWB, EURONEXT, TSX, ASX, SIX.
+- `exchange` (query): Only this exchange; any US exchange finds any US listing. One of: NASDAQ, NYSE, AMEX, LSE, TSE, HKEX, XETR, FWB, EURONEXT, TSX, ASX, SIX.
 
 Example: https://api.dharun.dev/v1/stock-logos/AAPL?utm_medium=skill (returns the image itself)
 
@@ -72,11 +72,11 @@ Example: https://api.dharun.dev/v1/stock-logos?q=micro&limit=5&utm_medium=skill
 
 `GET /v1/asset-logos/{symbol}`
 
-Returns the image itself. BTC (also BTCUSD, BTC-INR), NIFTY50, SENSEX, SPX, NIFTYBEES, GOLD, CRUDEOIL. kind settles a symbol used by two kinds.
+Returns the image itself. BTC, NIFTY50, SENSEX, SPX, NIFTYBEES, GOLD, CRUDEOIL. A crypto pair finds its first coin: BTCUSD, BTC-INR, BINANCE:BTCUSDT, and prices in USDC, FDUSD, USD1, EUR, GBP, TRY, IDR, THB, ARS, BTC, ETH, BNB and more (AAVETRY, BNBBTC). kind settles a symbol used by two kinds.
 
 Parameters:
 
-- `symbol` (path, required): Symbol or name. A .svg or .png suffix selects the format.
+- `symbol` (path, required): Symbol, name or crypto pair. A .svg or .png suffix selects the format.
 - `format` (query): Image format. Default svg. One of: svg, png.
 - `size` (query): PNG width and height in pixels, 16 to 512. Default 128.
 - `fallback` (query): What an unknown name gets: monogram (the default, an initials tile) or none (404). One of: monogram, none.

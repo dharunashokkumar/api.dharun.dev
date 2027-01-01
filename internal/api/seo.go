@@ -18,10 +18,11 @@ var seoTexts = map[string]seoText{
 	"words":        {"Number to words API: rupees in lakh and crore", "Free amount in words API: spell numbers and rupee amounts the Indian way, with lakh and crore, in English, Hindi and Tamil, for invoices and cheques."},
 	"calculators":  {"Indian finance calculator API: EMI, SIP, GST, income tax", "Free calculator API: EMI, SIP, lumpsum, GST, income tax in both regimes, HRA, gratuity, PPF, capital gains and trade charges, as JSON."},
 	"panchang":     {"Panchang API: tithi, nakshatra, rahu kalam for any place", "Free panchang API: tithi, nakshatra, yoga, karana, rahu kalam, sunrise and moonrise for any date and Indian place, in English and Tamil."},
+	"muhurat":      {"Muhurat API: choghadiya, hora, rahu kalam for any place", "Free muhurat API: choghadiya and hora for day and night, Brahma muhurta, Abhijit, Rahu kalam, Dur muhurtam and Varjyam for any date and pincode."},
 	"ocr":          {"OCR API for Indian languages: Hindi, Tamil and 9 more", "Free OCR API: text from photos, scans and PDFs in English and ten Indian languages including Hindi, Tamil, Telugu and Bengali, with word boxes."},
 	"translate":    {"Translation API for 22 Indian languages", "Free translation API between English and 22 Indian languages, running IndicTrans2 on the server. Hindi, Tamil, Telugu, Bengali and more, as JSON."},
 	"law":          {"IPC to BNS API: section converter for the new criminal laws", "Free IPC to BNS converter API: the Bharatiya Nyaya Sanhita section for any IPC section, CrPC to BNSS and Evidence Act to BSA, both ways."},
-	"mandi":        {"Mandi price API: daily Agmarknet commodity prices", "Free mandi price API: today's wholesale prices of vegetables, fruit, grains and pulses in Indian markets from Agmarknet, by state and district."},
+	"mandi":        {"Mandi price API: daily Agmarknet commodity prices", "Free mandi price API: today's wholesale prices of vegetables, fruit, grains and pulses from Agmarknet, by state, near a pincode, over time, or as CSV."},
 	"air-quality":  {"AQI API: air quality index for Indian cities, hourly", "Free air quality API for India: AQI, category and PM2.5, PM10, NO2 and ozone at CPCB monitoring stations, by city or nearest to a point, hourly."},
 	"lgd":          {"Village and LGD code API: every village in India", "Free LGD API: every state, district, sub-district and village in India with LGD and Census 2011 codes, and the villages under a PIN code."},
 	"hospitals":    {"Hospital directory API: hospitals near a place in India", "Free hospital API: about 30,000 Indian hospitals with phone, specialties and position, by PIN code, district, name or nearest to a point."},
@@ -30,6 +31,9 @@ var seoTexts = map[string]seoText{
 }
 
 func seoTitle(group apiGroup) string {
+	if group.Retiring() != nil {
+		return group.Title + " API, being retired | " + productName
+	}
 	if t, ok := seoTexts[group.ID]; ok {
 		return t.Title + " | " + productName
 	}

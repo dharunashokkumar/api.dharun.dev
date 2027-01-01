@@ -4,6 +4,12 @@ What changed for the people and programs calling India API, newest first. The co
 
 ## January 2027
 
+- **2 January 2027: company answers carry official details.** [/v1/companies]({{.Origin}}/docs/logos) has two new parts. `listing` is what NSE publishes: the listing date, board, series, face value and paid-up value. `registration` is the company's entry in the Ministry of Corporate Affairs' register: CIN, status, incorporation date, authorised and paid-up capital and registered office. What a source does not have is null. The earlier fields are unchanged.
+- **2 January 2027: logos understand more symbols.** AAPL.US, ABF.GB, NYSE:WMT, BTCUSDC, mutual fund ISINs, NSE series such as ELECTCAST-W1 and company names now find their [logo]({{.Origin}}/docs/logos), and 196 brands were added.
+- **2 January 2027: mandi prices by everyday names, near a pincode, and over time.** [/v1/mandi]({{.Origin}}/docs/mandi) takes several commodities at once and names such as okra, pyaz or thakkali, and gives a whole day as CSV. `/v1/mandi/near` finds the markets around a pincode, and `/v1/mandi/history` the daily price in a state.
+- **2 January 2027: gold and silver rates by weight and with GST.** [/v1/bullion]({{.Origin}}/docs/bullion) adds the price of 8 and 10 grams (a kilogram for silver), each with the 3% GST too, and an estimate of when the next rate is due. The history takes `from` and `to`, and comes as CSV.
+- **2 January 2027: a whole month of panchang in one request,** and the day's muhurat windows. [/v1/panchang/2026-11]({{.Origin}}/docs/panchang) answers every day of the month. [/v1/muhurat]({{.Origin}}/docs/muhurat) gives choghadiya, hora, Brahma muhurta, Abhijit, Rahu kalam, Varjyam and the other named windows.
+- **2 January 2027: some general tools are being retired on 4 March 2027.** JWT decoding, hashes, Markdown conversion, colours, placeholder images, avatars, charts, request bins, agent notes, link previews, the web page reader, the audio and video tools, text moderation and reranking work as before until that day, and then stop. Their answers carry `Deprecation` and `Sunset` headers. See [what is going and what to use instead]({{.Origin}}/retiring).
 - **1 January 2027: request log lines are kept for up to 10 years,** to see how use of the API changes over time. What a line holds is the same as before: never an IP address, and never the values sent to the private endpoints. See [privacy]({{.Origin}}/privacy).
 
 ## December 2026

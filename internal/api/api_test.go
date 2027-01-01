@@ -65,6 +65,9 @@ func TestMain(m *testing.M) {
 	buildLiveFixture(panicker{}, testLive, "air-quality", filepath.Join("testdata", "data"), dataset.Source{
 		Name: "Air quality (test, real rows of 2026-11-11)", Licence: "Government Open Data License - India", Attribution: "Air quality from CPCB, via data.gov.in.",
 	})
+	buildLiveFixture(panicker{}, testLive, "company-register", filepath.Join("testdata", "data"), dataset.Source{
+		Name: "Company master data (test, real rows of 2027-01-02)", Licence: "Government Open Data License - India", Attribution: "Company details from the Ministry of Corporate Affairs, via data.gov.in.",
+	})
 	buildLiveFixture(panicker{}, testLive, "lgd", filepath.Join("testdata", "data"), dataset.Source{
 		Name: "Local Government Directory (test, real rows of 2026-11-11)", Licence: "Government Open Data License - India", Attribution: "LGD codes via data.gov.in.",
 	})
@@ -737,7 +740,7 @@ func TestDocuments(t *testing.T) {
 
 	index := expectStatus(t, "/v1", http.StatusOK).data(t)
 	logos, _ := index["datasets"].(map[string]any)["logos"].(map[string]any)
-	if len(index["apis"].([]any)) != len(catalog) || logos["copy"] != "seed" || logos["records"].(map[string]any)["logos"].(float64) < 10 {
+	if len(index["apis"].([]any)) != len(listed) || logos["copy"] != "seed" || logos["records"].(map[string]any)["logos"].(float64) < 10 {
 		t.Errorf("unexpected index: %v", index["datasets"])
 	}
 	// The index says how each endpoint is called and what it returns.
@@ -836,7 +839,7 @@ func TestMCP(t *testing.T) {
 
 	_, listed := rpc(`{"jsonrpc":"2.0","id":3,"method":"tools/list"}`)
 	tools := listed["result"].(map[string]any)["tools"].([]any)
-	if len(tools) != len(mcpTools) {
+	if len(tools) != len(offeredTools()) {
 		t.Fatalf("%d tools listed", len(tools))
 	}
 	for _, listed := range tools {

@@ -157,7 +157,7 @@ func TestInteractivePages(t *testing.T) {
 		t.Fatalf("page data: %v", err)
 	}
 	count := 0
-	for _, group := range catalog {
+	for _, group := range listed {
 		count += len(group.Endpoints)
 	}
 	if len(data.Specs) != count {

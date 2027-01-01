@@ -22,11 +22,12 @@ func init() {
 		},
 		mcpTool{
 			Name:        "get_gold_silver_rates",
-			Description: "Today's IBJA benchmark rates for gold (24K 999 to 14K 585), silver and platinum in India, per 10 grams (silver per kg) and per gram, before GST; or the history of one.",
-			InputSchema: schema(nil, map[string]any{"metal": oneOf("For history.", "gold", "silver", "platinum"), "purity": oneOf("For history.", "999", "995", "916", "750", "585"), "days": map[string]any{"type": "integer", "description": "History for this many days."}}),
+			Description: "Today's IBJA benchmark rates for gold (24K 999 to 14K 585), silver and platinum in India, per gram, 8 grams and 10 grams (silver per kg), before GST and with the 3% GST, and when the next rate is expected; or the history of one, for the last days or between two dates.",
+			InputSchema: schema(nil, map[string]any{"metal": oneOf("For history.", "gold", "silver", "platinum"), "purity": oneOf("For history.", "999", "995", "916", "750", "585"), "days": map[string]any{"type": "integer", "description": "History for this many days."},
+				"from": text("History from this date, YYYY-MM-DD."), "to": text("History up to this date, YYYY-MM-DD.")}),
 			path: func(args map[string]any) (string, error) {
-				if arg(args, "days") != "" || arg(args, "metal") != "" {
-					return "/v1/bullion/history" + query(args, map[string]string{"metal": "metal", "purity": "purity", "days": "days"}), nil
+				if arg(args, "days") != "" || arg(args, "metal") != "" || arg(args, "from") != "" || arg(args, "to") != "" {
+					return "/v1/bullion/history" + query(args, map[string]string{"metal": "metal", "purity": "purity", "days": "days", "from": "from", "to": "to"}), nil
 				}
 				return "/v1/bullion", nil
 			},

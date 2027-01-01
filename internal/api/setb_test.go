@@ -1,10 +1,12 @@
 package api
 
 import (
+	"fmt"
 	"net/http"
 	"net/url"
 	"strings"
 	"testing"
+	"time"
 )
 
 func init() {
@@ -72,6 +74,97 @@ func TestBullion(t *testing.T) {
 	expectStatus(t, "/v1/bullion/history?metal=copper", http.StatusNotFound)
 }
 
+func TestBullionWeightsAndGST(t *testing.T) {
+	rates := expectStatus(t, "/v1/bullion", http.StatusOK).data(t)["rates"].([]any)
+	byMetal := map[string]map[string]any{}
+	for _, r := range rates {
+		rate := r.(map[string]any)
+		byMetal[rate["metal"].(string)+rate["purity"].(string)] = rate
+	}
+	gold := byMetal["gold999"] // 140,805 for 10 grams
+	taxed := gold["withGst"].(map[string]any)
+	if gold["per8Grams"] != 112644.0 || gold["per10Grams"] != 140805.0 || taxed["gst"] != 3.0 || taxed["perGram"] != 14502.92 || taxed["per8Grams"] != 116023.32 || taxed["per10Grams"] != 145029.15 {
+		t.Errorf("gold %v", gold)
+	}
+	silver := byMetal["silver999"]
+	if silver == nil {
+		t.Fatalf("no silver in %v", byMetal)
+	}
+	kilo := silver["rupees"].(float64)
+	if silver["perKg"] != kilo || silver["per10Grams"] != nil || silver["withGst"].(map[string]any)["perKg"] != roundCents(kilo*1.03) || silver["withGst"].(map[string]any)["per8Grams"] != nil {
+		t.Errorf("silver %v", silver)
+	}
+}
+
+func TestNextBullionRate(t *testing.T) {
+	at := func(s string) time.Time {
+		t.Helper()
+		when, err := time.ParseInLocation("2006-01-02 15:04", s, indiaTime)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return when
+	}
+	for _, c := range []struct{ date, session, checked, now, want, expected string }{
+		// A Friday after the PM rate: Monday's AM rate, at the first check after 12:05.
+		{"2027-01-01", "PM", "2027-01-01 18:10", "2027-01-01 18:20", "2027-01-04 AM", "2027-01-04 12:10"},
+		// The AM rate is in: the PM rate the same day.
+		{"2027-01-04", "AM", "2027-01-04 12:30", "2027-01-04 12:40", "2027-01-04 PM", "2027-01-04 18:30"},
+		// The check after noon found nothing yet: the next check.
+		{"2027-01-01", "PM", "2027-01-04 12:10", "2027-01-04 12:20", "2027-01-04 AM", "2027-01-04 14:10"},
+		// Hours late: that session was not held.
+		{"2027-01-01", "PM", "2027-01-04 16:00", "2027-01-04 16:30", "2027-01-04 PM", "2027-01-04 18:00"},
+		// 26 January is a central government holiday, a Tuesday in 2027.
+		{"2027-01-25", "PM", "2027-01-25 18:00", "2027-01-25 18:30", "2027-01-27 AM", "2027-01-27 14:00"},
+		// The server's own checks stopped: some time soon.
+		{"2027-01-04", "AM", "2027-01-04 12:30", "2027-01-04 20:10", "2027-01-04 PM", "2027-01-04 20:30"},
+	} {
+		next, when, ok := nextBullionRate(c.date, c.session, at(c.checked), at(c.now), 2*time.Hour, testServer.centralHoliday)
+		if !ok || next.Date+" "+next.Session != c.want || !next.Estimate || !when.Equal(at(c.expected)) {
+			t.Errorf("after %s %s, at %s: %s %s at %s, want %s at %s", c.date, c.session, c.now, next.Date, next.Session, when.In(indiaTime).Format("2006-01-02 15:04"), c.want, c.expected)
+		}
+	}
+	got := expectStatus(t, "/v1/bullion", http.StatusOK)
+	data := got.data(t)
+	if data["next"] == nil || data["lastChecked"] == nil {
+		t.Errorf("no next or lastChecked: %v", data)
+	}
+	var age int
+	if _, err := fmt.Sscanf(got.header.Get("Cache-Control"), "public, max-age=%d", &age); err != nil || age < 60 || age > 600 {
+		t.Errorf("Cache-Control %q", got.header.Get("Cache-Control"))
+	}
+}
+
+func TestBullionHistoryRange(t *testing.T) {
+	dates := func(query string) []string {
+		t.Helper()
+		var out []string
+		for _, r := range expectStatus(t, "/v1/bullion/history?"+query, http.StatusOK).data(t)["rates"].([]any) {
+			rate := r.(map[string]any)
+			out = append(out, rate["date"].(string)+rate["session"].(string))
+		}
+		return out
+	}
+	for query, want := range map[string]string{
+		"from=2026-11-11":               "2026-11-11AM",
+		"to=2026-11-10":                 "2026-11-10AM 2026-11-10PM",
+		"from=2026-11-10&to=2026-11-11": "2026-11-10AM 2026-11-10PM 2026-11-11AM",
+		"from=2020-01-01&to=2020-12-31": "",
+		"days=1":                        "2026-11-10AM 2026-11-10PM 2026-11-11AM",
+	} {
+		if got := strings.Join(dates(query), " "); got != want {
+			t.Errorf("%s: %s, want %s", query, got, want)
+		}
+	}
+	expectStatus(t, "/v1/bullion/history?from=yesterday", http.StatusBadRequest)
+	expectStatus(t, "/v1/bullion/history?from=2026-11-11&to=2026-11-10", http.StatusBadRequest)
+	file := expectStatus(t, "/v1/bullion/history?metal=gold&purity=999&format=csv", http.StatusOK)
+	if !strings.HasPrefix(string(file.body), "date,session,metal,purity,rupees,unit,perGram\n2026-11-10,AM,gold,999,139950,10 grams,13995\n") ||
+		file.header.Get("Content-Disposition") != `attachment; filename="bullion-gold-999.csv"` {
+		t.Errorf("csv %s %v", file.body, file.header)
+	}
+}
+
 func TestRatesAndExpiries(t *testing.T) {
 	rates := expectStatus(t, "/v1/rates", http.StatusOK).data(t)
 	policy := rates["policy"].([]any)
@@ -97,6 +190,11 @@ func TestRatesAndExpiries(t *testing.T) {
 		}
 	}
 	expectStatus(t, "/v1/expiries?year=2024", http.StatusBadRequest)
+	// A year without a list of holidays: the message names the exchange asked for.
+	missing := string(expectStatus(t, "/v1/expiries?exchange=bse&year=2028", http.StatusNotFound).body)
+	if !strings.Contains(missing, "BSE trading in 2028") || strings.Contains(missing, "NSE") || !strings.Contains(missing, "Years available: 2026.") {
+		t.Errorf("BSE in 2028: %s", missing)
+	}
 }
 
 func TestBankCodesAndSectors(t *testing.T) {

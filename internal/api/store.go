@@ -307,6 +307,19 @@ func (st *store) close() {
 	st.retired = nil
 }
 
+// checked is when a dataset's source was last asked with success, whether or not it had
+// anything new: the zero time when that is not known.
+func (st *store) checked(name string) time.Time {
+	st.mu.Lock()
+	entry := st.status.Datasets[name]
+	st.mu.Unlock()
+	at, err := time.Parse(time.RFC3339, entry.LastSuccess)
+	if current := st.get(name); err != nil && current != nil {
+		at, _ = time.Parse(time.RFC3339, current.meta.Fetched())
+	}
+	return at
+}
+
 // datasetState is what the health check and the metrics report for one dataset.
 type datasetState struct {
 	Name string `json:"-"`

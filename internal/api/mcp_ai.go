@@ -41,6 +41,7 @@ func init() {
 		},
 		mcpTool{
 			Name:        "moderate_text",
+			route:       "/v1/text/moderate",
 			Description: "Score a comment or message for abuse with three classifiers: general multilingual, Hinglish (Hindi in Roman letters, by kind: profanity, harassment, hate speech, caste, communal, regional, misogyny) and Tanglish (Tamil in Roman letters). Scores 0 to 1; a model's guess, not a decision.",
 			InputSchema: schema([]string{"text"}, map[string]any{
 				"text":      text("The text, up to 4,000 characters."),
@@ -66,6 +67,7 @@ func init() {
 		},
 		mcpTool{
 			Name:        "rerank_documents",
+			route:       "/v1/rerank",
 			Description: "Order documents by how well each answers a query, with the multilingual bge-reranker-v2-m3 cross-encoder (Indian languages and English). Returns scores from 0 to 1, best first.",
 			InputSchema: schema([]string{"query", "documents"}, map[string]any{
 				"query":     text("The question."),

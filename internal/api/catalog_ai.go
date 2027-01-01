@@ -26,7 +26,7 @@ func withAITools(base []apiGroup) []apiGroup {
 		switch group.ID {
 		case "text":
 			group.MoreSources = append(append([]string{}, group.MoreSources...), "names", "moderation")
-			group.Tagline = "Chunk documents, redact identifiers and names, moderate, count tokens, detect language."
+			group.Tagline = "Chunk documents, redact identifiers and names, count tokens, detect language."
 			for i, e := range endpoints {
 				if e.Path == "/v1/text/redact" {
 					e.Doc = strings.Replace(e.Doc, " Names and addresses are not detected.", " With names=true a model also masks people's names: IndicNER for Indian scripts, bert-base-NER for English. Street addresses are not detected.", 1)
@@ -36,7 +36,7 @@ func withAITools(base []apiGroup) []apiGroup {
 				}
 			}
 			endpoints = append(endpoints, endpoint{
-				Path: "/v1/text/moderate", Key: true, Summary: "Score text for abuse, Hinglish and Tanglish included", Post: true, Private: true,
+				Path: "/v1/text/moderate", Retired: retiringMarch2027("The same open models, named on /about, run by yourself; for English, /v1/llm/classify with your own labels."), Key: true, Summary: "Score text for abuse, Hinglish and Tanglish included", Post: true, Private: true,
 				Doc: "Three classifiers each score the text from 0 to 1: a general multilingual one (toxic), one for Hindi typed in Roman letters (profanity, harassment, hate_speech, caste, communal, regional, misogyny) and one for Tamil typed in Roman letters (offensive). " +
 					"flagged says whether any score reached the threshold. Up to 4,000 characters; the first 256 tokens are read. Scores are a model's guess: use them to sort or to ask a person, not to decide alone.",
 				Body:        "The text.",
@@ -95,9 +95,9 @@ var aiGroups = []apiGroup{
 	{
 		ID:        "embeddings",
 		Category:  "language",
-		Title:     "Embeddings and reranking",
-		Tagline:   "Vectors for semantic search in Indian languages and English, and a reranker to order results.",
-		Intro:     "For retrieval (RAG) and search without an API key: turn text into 384 numbers with multilingual-e5-small, so texts that mean the same land close together across about a hundred languages, Hindi, Tamil and the other Indian languages among them; then let bge-reranker-v2-m3 read the query with each candidate and order them. Nothing you send is kept or logged.",
+		Title:     "Embeddings",
+		Tagline:   "Vectors for semantic search in Indian languages and English.",
+		Intro:     "For retrieval (RAG) and search without an API key: turn text into 384 numbers with multilingual-e5-small, so texts that mean the same land close together across about a hundred languages, Hindi, Tamil and the other Indian languages among them. Nothing you send is kept or logged.",
 		SourceKey: "embeddings", MoreSources: []string{"reranker"},
 		Endpoints: []endpoint{
 			{
@@ -113,7 +113,7 @@ var aiGroups = []apiGroup{
 				},
 			},
 			{
-				Path: "/v1/rerank", Key: true, Summary: "Rerank documents for a query", Post: true, Private: true,
+				Path: "/v1/rerank", Retired: retiringMarch2027("/v1/rag, which reranks your own documents, or bge-reranker-v2-m3 run by yourself."), Key: true, Summary: "Rerank documents for a query", Post: true, Private: true,
 				Doc: "Scores how well each document answers the query, from 0 to 1, and returns them best first with their place in the request. Up to 100 documents of up to 8,000 characters; each pair is read up to 512 tokens. " +
 					"GET takes query and repeated document parameters; POST takes JSON.",
 				Body:        `JSON: {"query": "...", "documents": ["...", "..."], "top": 3}.`,

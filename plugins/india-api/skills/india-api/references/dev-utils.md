@@ -1,6 +1,6 @@
 # Developer utilities API
 
-> Cron in words, UUIDs and ULIDs, hashes and HMACs, JWT decoding, user agents and time zones.
+> Cron in words, UUIDs and ULIDs, user agents and time zones.
 
 Small tools a program or an assistant needs often. Times are in India time unless you name a zone.
 
@@ -43,40 +43,6 @@ Parameters:
 - `id` (path, required): The UUID or ULID.
 
 Example: https://api.dharun.dev/v1/uuid/01936f4e-5a6a-7cc2-9a4b-3e5b2a1f0c11?utm_medium=skill
-
-## Hashes and HMACs
-
-`GET /v1/hash`, also `POST`
-
-MD5, SHA-1, SHA-2, SHA-3, BLAKE2b and CRC-32 of a text, in hex and base64; with key, HMACs.
-
-POST body: The text, as text/plain, or JSON {"text": "...", "algo": "sha256", "key": "..."}. Send it as `text/plain`, or as JSON `{"text": "..."}` with the other options beside it.
-
-What you send is never written to the log, and the answer is not cached.
-
-Parameters:
-
-- `text` (query): The text.
-- `algo` (query): Comma-separated: md5, sha1, sha256, sha384, sha512, sha3-256, sha3-512, blake2b-256, crc32. Default md5,sha1,sha256,sha512.
-- `key` (query): For an HMAC. Send it in a POST body.
-
-Example: https://api.dharun.dev/v1/hash?text=hello&algo=sha256,md5&utm_medium=skill
-
-## Decode a JWT
-
-`GET /v1/jwt/decode`, also `POST`
-
-The header, payload and times of a JSON Web Token. The signature is not checked.
-
-POST body: The token, as text/plain or JSON {"text": "..."}. Send it as `text/plain`, or as JSON `{"text": "..."}` with the other options beside it.
-
-What you send is never written to the log, and the answer is not cached.
-
-Parameters:
-
-- `text` (query): The token.
-
-Example: https://api.dharun.dev/v1/jwt/decode?text=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkZW1vIiwiaWF0IjoxNzYyODQ4MDAwfQ.c2ln&utm_medium=skill
 
 ## Read a user agent
 

@@ -247,7 +247,7 @@ func (s *Server) handleGuide(w http.ResponseWriter, r *http.Request) {
 	s.sendPage(w, r, "guide:"+slug, func(origin string) []byte {
 		var related []apiGroup
 		for _, id := range g.APIs {
-			if group, ok := groupByID(id); ok {
+			if group, ok := groupByID(id); ok && group.Retiring() == nil {
 				related = append(related, group)
 			}
 		}

@@ -135,6 +135,17 @@ or map that never refreshes; tests build it from the real `data/` rather than a 
 `NoSeed` (the IP database) is too large and too short-lived for the repository: it only
 ever exists as a server's own copy, and its endpoints answer 503 until the first refresh.
 
+`mandi` keeps every price for 30 days and a daily summary by commodity and state for three
+years (`mandidaily.go`). The summary exists nowhere else: each refresh carries it forward
+from the copy in use, so never bump this spec's `Schema` without an importer that reads the
+old file. Handlers work without the summary tables (`hasMandiDaily`). Everyday commodity
+names are in `internal/api/mandi_names.go`; markets are placed in `mandi_places.go`.
+
+Company answers join three datasets: `logos` (ours), `listings` (NSE's lists, seed and
+weekly) and `company-register` (`NoSeed`, the public companies of the MCA register, monthly,
+needs `DATA_GOV_IN_KEY`). The register has no ticker or ISIN, so a company is found in it by
+name (`dataset.CompanyKey`); a name that fits more than one is answered as null, never guessed.
+
 ### The server (`cmd/api`, `internal/api`)
 
 `store.go` holds the copy in use of every dataset behind an atomic pointer and checks
@@ -263,13 +274,17 @@ artwork by `tools/fetch_brand_logos.py`), `stock-logos` and `asset-logos`
 name that is not an Indian listing falls through to brands, stocks, then assets
 (`worldlogos.go` in `internal/api`); an unknown name gets the monogram (200,
 `X-Logo-Known: false`) and is counted in `STATE_DIR/missed-logos.json`
-(`apidata missed-logos`). Check new brand artwork by eye: Commons has many things with
+(`apidata missed-logos`). `logosymbols.go` reads the other ways apps
+write a symbol (AAPL.US, NYSE:WMT, BTCUSDC, fund ISINs). A stated market goes first; everything
+else runs only after the plain lookups miss. A new AMFI fund house needs a brand (or an alias
+with AMFI's exact name) or a line in `fundHouseCompanies`; `TestFundHousesHaveLogos` says so. Check new brand artwork by eye: Commons has many things with
 the same name as an Indian brand.
 
 ### Logic packages
 
 Endpoints that compute rather than look up keep their logic out of `internal/api`:
-`internal/panchang` (almanac and the plain sun and moon day, on `go-sampa`),
+`internal/panchang` (almanac, a month of it, the muhurat windows, and the plain sun and moon day, on
+`go-sampa`),
 `internal/translit` (scripts and Roman schemes), `internal/tamilfont` (8-bit Tamil
 encodings; tables are written from the published standards, never copied from GPL
 converters), `internal/textkit` (chunking, redaction, token counts with a vocabulary that
@@ -409,6 +424,27 @@ that comes back is returned as an image, audio or embedded resource block
    Mention the API in the skill's `description` (`skill.go`) and the home page if it is a
    headline API. A guide for a common task helps both search and AI answers.
 8. Go through the checklist below.
+
+### Retiring an endpoint
+
+`/v1` never breaks without notice, so an endpoint is hidden first and removed at least 60
+days later. Ask Dharun which ones and when. To retire one, set `Retired` on its catalog
+entry (`retired.go`: notice date, sunset date, what to use instead); everything follows
+from that field. The endpoint answers as before with `Deprecation`, `Sunset` and
+`Link: rel="sunset"` headers, and leaves the home page, `/docs`, sitemap, `llms.txt`, `/v1`
+index, playground, skill, plugin and the MCP tool list (`offeredTools`; the tool still
+answers a call, and a tool hides through its `route`). The docs page of an API that goes as
+a whole stays, noindex, with a notice; a mixed page lists it at the end. OpenAPI marks it
+`deprecated`, and `/retiring` explains. Code that lists APIs for readers uses `listed`; code
+that must know every route (privacy, keys, OpenAPI) uses `catalog`. By hand: the group's
+title and tagline, README, the texts in the table below, ROADMAP "Being retired", the
+changelog. Tools, demos and guides must not use a retired endpoint (a test checks).
+
+Nothing stops by itself on the sunset date. To remove it for good after that: delete the
+catalog entry, the route and handler with their tests, the MCP tool and its `mcpTestCalls`
+entry, its line in `tools/smoke-checks.sh`, what `templates/privacy.md` says about it, and any
+dataset, model or program only it used (the reranker model stays: `/v1/rag` uses it). Move
+the ROADMAP row, add a changelog line, and regenerate.
 
 ### Keeping every description in step (always, in the same change)
 

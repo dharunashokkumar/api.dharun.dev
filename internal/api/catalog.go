@@ -67,6 +67,12 @@ type endpoint struct {
 	// KeyOnly marks an endpoint that has needed a key from the start (the LLM): it never
 	// answers without one, on any server. It implies Key.
 	KeyOnly bool
+	// Retired marks an endpoint that is going away: it answers as before until the sunset
+	// date, but nothing lists it any more (retired.go).
+	Retired *retirement `json:",omitempty"`
+	// Months marks an endpoint that also takes a month for its date. The answer is then
+	// the place, the month and a list, days, of what a single date answers.
+	Months bool
 }
 
 // privatePaths holds the paths of the endpoints marked Private. handle reads it when a
@@ -115,24 +121,24 @@ var baseCatalog = []apiGroup{
 		Category:  "money",
 		Title:     "Company logos",
 		Tagline:   "Logos and details for companies listed on NSE and BSE.",
-		Intro:     "Put a ticker in the URL and get the logo back as SVG or PNG. Every company listed on NSE, those listed only on BSE, and REITs and InvITs; a symbol that is not an Indian listing falls through to the brand, global stock and asset logo sets. A symbol can be a ticker (TCS), an exchange-qualified ticker (NSE:TCS, NSE_TCS), a Yahoo Finance symbol (TCS.NS, AAIL.BO), an ISIN (any security of the company, such as a bond or a share issued after a split, finds its logo), or the old ticker of a renamed company. A bare ticker prefers NSE; a company listed on both exchanges is kept once, so BSE:TCS and TCS.BO find it too. Delisted companies are kept and marked.",
-		SourceKey: "logos",
+		Intro:     "Put a ticker in the URL and get the logo back as SVG or PNG. Every company listed on NSE, those listed only on BSE, and REITs and InvITs; a symbol that is not an Indian listing falls through to the brand, global stock and asset logo sets. A symbol can be a ticker (TCS), an exchange-qualified ticker (NSE:TCS, NSE_TCS), a Yahoo Finance symbol (TCS.NS, AAIL.BO), an ISIN (any security of the company, such as a bond or a share issued after a split, finds its logo), or the old ticker of a renamed company. Forms that brokers and charting tools write work too: an NSE series after the ticker (ELECTCAST-W1, NIFTYBEES-EQ), a country (AAPL.US, ABF.GB), an exchange (NYSE:WMT), a crypto pair (BTCUSDC), a mutual fund ISIN, or the company's name. A bare ticker prefers NSE; a company listed on both exchanges is kept once, so BSE:TCS and TCS.BO find it too. Delisted companies are kept and marked.",
+		SourceKey: "logos", MoreSources: []string{"listings", "company-register"},
 		Endpoints: []endpoint{
 			{
 				Path: "/v1/logos/{symbol}", Summary: "Logo image for a listed company", Image: true,
-				Doc:     "Returns the image itself, ready for an <img> tag. A listed company without a published logo gets an initials tile, marked with the X-Logo-Fallback: monogram header. An unknown symbol also gets the tile, with status 200, the headers X-Logo-Fallback: monogram and X-Logo-Known: false, and a one-day cache lifetime, so a logo added later shows up soon; fallback=none answers 404 instead. A symbol that is not an Indian listing is looked up in the brand, global stock and asset logo sets, in that order, and X-Logo-Set says which answered (india, brand, stock or asset). Unknown names are counted (the name only) so that their logos can be added. A 304 answer, or a PNG this server has already drawn, does not count against the rate limit.",
+				Doc:     "Returns the image itself, ready for an <img> tag. A listed company without a published logo gets an initials tile, marked with the X-Logo-Fallback: monogram header. An unknown symbol also gets the tile, with status 200, the headers X-Logo-Fallback: monogram and X-Logo-Known: false, and a one-day cache lifetime, so a logo added later shows up soon; fallback=none answers 404 instead. A symbol that is not an Indian listing is looked up in the brand, global stock and asset logo sets, in that order, and X-Logo-Set says which answered (india, brand, stock or asset). A country after the ticker (US, GB or UK, JP, HK, DE, FR, CA, AU, CH, IN) or an exchange before it limits the answer to that market: ABF.GB is the London company or an unknown symbol, never a namesake elsewhere. Any US exchange finds any US listing, so NYSE:WMT works although Walmart moved to NASDAQ. A mutual fund unit's ISIN (INF...) answers with the fund house's logo. A crypto pair answers with its first coin, in USD, INR, USDT, USDC, FDUSD, EUR, TRY, BTC, ETH and other quote currencies. Unknown names are counted (the name only) so that their logos can be added. A 304 answer, or a PNG this server has already drawn, does not count against the rate limit.",
 				Example: "/v1/logos/TCS",
 				Params: []param{
-					{Name: "symbol", In: "path", Type: "string", Required: true, Doc: "Ticker, exchange-qualified ticker, Yahoo symbol, ISIN or earlier ticker. A .svg or .png suffix selects the format."},
+					{Name: "symbol", In: "path", Type: "string", Required: true, Doc: "Ticker, exchange-qualified ticker, Yahoo symbol, ticker with a country (AAPL.US) or an NSE series (SBIN-EQ), ISIN of a share, bond or mutual fund unit, earlier ticker, company or brand name, or crypto pair. A .svg or .png suffix selects the format."},
 					{Name: "format", In: "query", Type: "string", Enum: []string{"svg", "png"}, Doc: "Image format. Default svg."},
 					{Name: "size", In: "query", Type: "integer", Doc: "PNG width and height in pixels, " + strconv.Itoa(pngMinSize) + " to " + strconv.Itoa(pngMaxSize) + ". Default " + strconv.Itoa(pngDefaultSize) + "."},
 					{Name: "fallback", In: "query", Type: "string", Enum: []string{"monogram", "none"}, Doc: "What an unknown symbol gets: monogram (the default, an initials tile) or none (404)."},
-					{Name: "exchange", In: "query", Type: "string", Enum: append([]string{"nse", "bse"}, lower(stockExchangeList)...), Doc: "Force an exchange: nse or bse for the Indian listing (a company on both is found under either), or a global exchange for the global stocks."},
+					{Name: "exchange", In: "query", Type: "string", Enum: append([]string{"nse", "bse"}, lower(stockExchangeList)...), Doc: "Force an exchange: nse or bse for the Indian listing (a company on both is found under either), or a global exchange for the global stocks (any US exchange finds any US listing)."},
 				},
 			},
 			{
 				Path: "/v1/companies/{symbol}", Summary: "Details of a listed company",
-				Doc:     "Name, sector, industry, ISIN, market capitalisation, index memberships and logo URLs. listed is false for a delisted company (with delistedOn, the date it was first missed); aliases holds earlier tickers; hasLogo is false when the logo URL serves an initials tile.",
+				Doc:     "Name, sector, industry, ISIN, market capitalisation, index memberships and logo URLs. listed is false for a delisted company (with delistedOn, the date it was first missed); aliases holds earlier tickers; hasLogo is false when the logo URL serves an initials tile. listing holds what NSE publishes about the share: the date it was listed there, its board (main or sme), series, face value, paid-up value a share and market lot, with the date of our copy; null for a company NSE does not list, and a figure NSE leaves out is null. registration is the company's entry in the company register of the Ministry of Corporate Affairs, found by its name: cin, status, incorporatedOn, authorizedCapital and paidUpCapital in rupees, the registered office with city, state and pincode, and its registrar; null when the register has no single company of that name, as for banks set up by an Act and for REITs. Each part names its source and the date of our copy. Nothing is estimated.",
 				Example: "/v1/companies/RELIANCE",
 				Params: []param{
 					{Name: "symbol", In: "path", Type: "string", Required: true, Doc: "Ticker, exchange-qualified ticker, Yahoo symbol, ISIN or earlier ticker."},
@@ -158,13 +164,13 @@ var baseCatalog = []apiGroup{
 		ID:          "world-logos",
 		Category:    "money",
 		Title:       "Brand, stock and asset logos",
-		Tagline:     "Logos for unlisted Indian brands, global stocks, crypto, indices, ETFs and commodities.",
-		Intro:       "Three logo sets beside the NSE and BSE listing, with the same options: SVG or PNG, any size, and an initials tile instead of a broken image for a name that matches nothing (X-Logo-Known: false; fallback=none answers 404). Brands are unlisted Indian names people expect, such as PhonePe, Zepto, UPI, DigiLocker, the mutual fund houses and insurers; their artwork is a free-licence file from Wikimedia Commons or the brand site's own icon, and each answer says which. Global stocks are every share on NASDAQ, NYSE and NYSE American and the 500 largest companies on each of LSE, Tokyo, Hong Kong, Xetra and Frankfurt, Euronext, Toronto, ASX and SIX. Assets are the 500 largest coins, the main Indian and world indices, NSE ETFs and the largest US ETFs, and commodities drawn for this API. As with company logos, a 304 answer or an already drawn PNG does not count against the rate limit. The company logos address /v1/logos also looks in these sets, in that order, when a symbol is not an Indian listing, and says where the answer came from in X-Logo-Set.",
+		Tagline:     "Logos for brands Indian apps show, global stocks, crypto, indices, ETFs and commodities.",
+		Intro:       "Three logo sets beside the NSE and BSE listing, with the same options: SVG or PNG, any size, and an initials tile instead of a broken image for a name that matches nothing (X-Logo-Known: false; fallback=none answers 404). Brands are names Indian apps show that are not a listing of their own: PhonePe, Zepto, UPI, DigiLocker, the mutual fund houses and insurers, and apps, cars, phones, airlines and banks such as WhatsApp, YouTube, Toyota, Samsung and Emirates; their artwork is a free-licence file from Wikimedia Commons or the brand site's own icon, and each answer says which. Global stocks are every share on NASDAQ, NYSE and NYSE American and the 500 largest companies on each of LSE, Tokyo, Hong Kong, Xetra and Frankfurt, Euronext, Toronto, ASX and SIX. Assets are the 500 largest coins, the main Indian and world indices, NSE ETFs and the largest US ETFs, and commodities drawn for this API. As with company logos, a 304 answer or an already drawn PNG does not count against the rate limit. The company logos address /v1/logos also looks in these sets, in that order, when a symbol is not an Indian listing, and says where the answer came from in X-Logo-Set.",
 		SourceKey:   "stock-logos",
 		MoreSources: []string{"brand-logos", "asset-logos"},
 		Endpoints: []endpoint{
 			{
-				Path: "/v1/brand-logos/{name}", Summary: "Logo of an unlisted Indian brand", Image: true,
+				Path: "/v1/brand-logos/{name}", Summary: "Logo of a brand", Image: true,
 				Doc:     "Returns the image itself. Looked up by name, slug, an earlier or common name, or the brand's domain (phonepe, Google Pay, gpay, phonepe.com). A brand known only by its site icon is a 256-pixel picture; format=svg wraps it in an SVG.",
 				Example: "/v1/brand-logos/phonepe",
 				Params: append([]param{{Name: "name", In: "path", Type: "string", Required: true, Doc: "Brand name, slug, alias or domain. A .svg or .png suffix selects the format."}},
@@ -178,10 +184,10 @@ var baseCatalog = []apiGroup{
 			},
 			{
 				Path: "/v1/stock-logos/{symbol}", Summary: "Logo of a global stock", Image: true,
-				Doc:     "Returns the image itself. A ticker (AAPL), exchange-qualified ticker (NASDAQ:AAPL), Yahoo Finance symbol (VOD.L, 0700.HK, SAP.DE), ISIN or company name (apple). When a ticker is used on several exchanges the largest company wins unless exchange is given.",
+				Doc:     "Returns the image itself. A ticker (AAPL), exchange-qualified ticker (NASDAQ:AAPL), Yahoo Finance symbol (VOD.L, 0700.HK, SAP.DE), ticker with a country as brokers write it (AAPL.US, AAPL.US-24, ABF.GB, ABBN.CH), ISIN or company name (apple). When a ticker is used on several exchanges the largest company wins unless an exchange or a country is given; then only that market is looked at, and a country whose exchange is not in the set is a miss. The US exchanges count as one market, so NYSE:WMT finds Walmart on NASDAQ. Share classes the set holds once share a logo (BRK.B, GOOG).",
 				Example: "/v1/stock-logos/AAPL",
-				Params: append([]param{{Name: "symbol", In: "path", Type: "string", Required: true, Doc: "Ticker, exchange-qualified ticker, Yahoo symbol, ISIN or name. A .svg or .png suffix selects the format."}},
-					append(logoImageParams, param{Name: "exchange", In: "query", Type: "string", Enum: stockExchangeList, Doc: "Only this exchange."})...),
+				Params: append([]param{{Name: "symbol", In: "path", Type: "string", Required: true, Doc: "Ticker, exchange-qualified ticker, Yahoo symbol, ticker with a country, ISIN or name. A .svg or .png suffix selects the format."}},
+					append(logoImageParams, param{Name: "exchange", In: "query", Type: "string", Enum: stockExchangeList, Doc: "Only this exchange; any US exchange finds any US listing."})...),
 			},
 			{
 				Path: "/v1/stock-logos", Summary: "Search the global stocks",
@@ -191,9 +197,9 @@ var baseCatalog = []apiGroup{
 			},
 			{
 				Path: "/v1/asset-logos/{symbol}", Summary: "Logo of a coin, index, ETF or commodity", Image: true,
-				Doc:     "Returns the image itself. BTC (also BTCUSD, BTC-INR), NIFTY50, SENSEX, SPX, NIFTYBEES, GOLD, CRUDEOIL. kind settles a symbol used by two kinds.",
+				Doc:     "Returns the image itself. BTC, NIFTY50, SENSEX, SPX, NIFTYBEES, GOLD, CRUDEOIL. A crypto pair finds its first coin: BTCUSD, BTC-INR, BINANCE:BTCUSDT, and prices in USDC, FDUSD, USD1, EUR, GBP, TRY, IDR, THB, ARS, BTC, ETH, BNB and more (AAVETRY, BNBBTC). kind settles a symbol used by two kinds.",
 				Example: "/v1/asset-logos/BTC",
-				Params: append([]param{{Name: "symbol", In: "path", Type: "string", Required: true, Doc: "Symbol or name. A .svg or .png suffix selects the format."}},
+				Params: append([]param{{Name: "symbol", In: "path", Type: "string", Required: true, Doc: "Symbol, name or crypto pair. A .svg or .png suffix selects the format."}},
 					append(logoImageParams, param{Name: "kind", In: "query", Type: "string", Enum: assetKinds, Doc: "Only this kind."})...),
 			},
 			{
@@ -784,16 +790,43 @@ var baseCatalog = []apiGroup{
 		Category: "dates",
 		Title:    "Panchang",
 		Tagline:  "Hindu almanac for any date and place: tithi, nakshatra, Rahu kalam and more.",
-		Intro:    "Computed, not looked up, from the positions of the Sun and the Moon (within seconds of NASA JPL Horizons), with the Lahiri ayanamsa. Gives the five elements with the moments they change, sunrise, sunset, moonrise and moonset, Rahu kalam, Yamagandam, Gulika kalam and Abhijit muhurta, the Tamil month and day, the lunar month both ways it is reckoned, and the Shaka and Vikram years. Names come in English transliteration and, where the Tamil calendar has its own, in Tamil. Festival dates are not given. Counts as 10 requests against the rate limit.",
+		Intro:    "Computed, not looked up, from the positions of the Sun and the Moon (within seconds of NASA JPL Horizons), with the Lahiri ayanamsa. Gives the five elements with the moments they change, sunrise, sunset, moonrise and moonset, Rahu kalam, Yamagandam, Gulika kalam and Abhijit muhurta, the Tamil month and day, the lunar month both ways it is reckoned, and the Shaka and Vikram years. Names come in English transliteration and, where the Tamil calendar has its own, in Tamil. Festival dates are not given. A day counts as 10 requests against the rate limit, and a whole month in one request as 100, a third of its days asked for singly.",
 		Endpoints: []endpoint{
 			{
-				Path: "/v1/panchang/{date}", Summary: "Panchang for a date",
-				Doc:     "For a pincode, a latitude and longitude, or (by default) New Delhi. Times are in the time zone asked for.",
+				Path: "/v1/panchang/{date}", Summary: "Panchang for a date", Months: true,
+				Doc:     "For a pincode, a latitude and longitude, or (by default) New Delhi. Times are in the time zone asked for. Give a month, such as /v1/panchang/2026-11?pincode=600001, to get all of it in one request: place and month once, then days, a list with one entry per day holding exactly the fields a single date answers. A month counts as 100 requests. A month in which the sun does not rise and set every day at the place (far north and south) is refused; ask for its days singly.",
 				Example: "/v1/panchang/2026-01-14?pincode=600001",
+				Params: []param{
+					{Name: "date", In: "path", Type: "string", Required: true, Doc: "YYYY-MM-DD, 1900 to 2100, or today, or YYYY-MM for a whole month."},
+					{Name: "pincode", In: "query", Type: "string", Doc: "Indian pincode of the place."},
+					{Name: "lat", In: "query", Type: "number", Doc: "Latitude, if no pincode."},
+					{Name: "lng", In: "query", Type: "number", Doc: "Longitude, if no pincode."},
+					{Name: "tz", In: "query", Type: "string", Doc: "IANA time zone for the times. Default Asia/Kolkata."},
+				},
+			},
+		},
+	},
+	{
+		ID:       "muhurat",
+		Category: "dates",
+		Title:    "Muhurat and choghadiya",
+		Tagline:  "Choghadiya, hora, Brahma muhurta, Rahu kalam and the other named times of a day, for any place.",
+		Intro:    "The named times of one day, worked out from sunrise, sunset and the moon's nakshatra at the place: choghadiya for the day and the night, the 24 planetary hours, the auspicious windows and the ones avoided. The day runs from sunrise to the next sunrise, so windows of the night carry the next date. It does not choose dates for weddings or other ceremonies. Almanacs differ in their conventions, so the one used for each window is given below. Checked against the times Drik Panchang publishes for 47 days of 2026 in Chennai, Delhi and Mumbai: every window agrees to within a minute and a quarter.",
+		Endpoints: []endpoint{
+			{
+				Path: "/v1/muhurat/{date}", Summary: "Muhurat for a date",
+				Doc: "For a pincode, a latitude and longitude, or (by default) New Delhi. Times are in the time zone asked for. " +
+					"Choghadiya: day (sunrise to sunset) and night (sunset to the next sunrise) in eight equal parts each, named by the planet that rules the part. Amrit, Shubh and Labh are good, Char is neutral, Udveg, Kaal and Rog are bad. " +
+					"Hora: twelve equal parts of the day and twelve of the night, the first ruled by the lord of the weekday. " +
+					"A muhurta is a fifteenth of the day, or of the night. Brahma muhurta: the 14th muhurta of the night before, which ends one muhurta before sunrise. Pratah sandhya: the last one and a half muhurtas of that night. Abhijit: the 8th muhurta of the day; null on Wednesdays, when it is the Dur muhurtam. Vijaya: the 11th muhurta of the day. " +
+					"Godhuli: half a muhurta of the night, beginning when the sun's disc reaches the horizon in Hemanta and Shishira, when half of it has set in Vasanta and Grishma, and at sunset in Varsha and Sharad; some almanacs take 12 minutes either side of sunset instead. Sayahna sandhya: the first one and a half muhurtas of the night. Nishita: the 8th muhurta of the night. " +
+					"Rahu kalam, Yamagandam and Gulika kalam: eighths of the day by weekday, as in the panchang. Dur muhurtam, by muhurta of the day: Sunday 14, Monday 9 and 12, Tuesday 4 and the 7th of the night, Wednesday 8, Thursday 6 and 12, Friday 4 and 9, Saturday 1 and 2. " +
+					"Amrit kalam and Varjyam: four sixtieths of a nakshatra, from a point fixed for each nakshatra (Mula has two Varjyams). Those that begin between this sunrise and the next are listed, so a day can have none, one or two.",
+				Example: "/v1/muhurat/2026-10-13?pincode=600001",
 				Params: []param{
 					{Name: "date", In: "path", Type: "string", Required: true, Doc: "YYYY-MM-DD, 1900 to 2100, or today."},
 					{Name: "pincode", In: "query", Type: "string", Doc: "Indian pincode of the place."},
-					{Name: "lat", In: "query", Type: "number", Doc: "Latitude, if no pincode."},
+					{Name: "lat", In: "query", Type: "number", Doc: "Latitude, -66 to 66, if no pincode."},
 					{Name: "lng", In: "query", Type: "number", Doc: "Longitude, if no pincode."},
 					{Name: "tz", In: "query", Type: "string", Doc: "IANA time zone for the times. Default Asia/Kolkata."},
 				},
