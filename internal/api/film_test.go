@@ -3,6 +3,7 @@ package api
 import (
 	"bytes"
 	"net/http"
+	"os"
 	"strings"
 	"testing"
 )
@@ -30,8 +31,14 @@ func TestFilm(t *testing.T) {
 	if again := request(t, http.MethodGet, filmPath, "", "If-None-Match", whole.header.Get("ETag")); again.status != http.StatusNotModified {
 		t.Errorf("same ETag = %d, want 304", again.status)
 	}
-	if old := expectStatus(t, "/film/india-api.mp4", http.StatusFound); old.header.Get("Location") != filmPath {
-		t.Errorf("the first film's address leads to %q", old.header.Get("Location"))
+	for _, address := range []string{"/film/india-api.mp4", "/film/india-api-2.mp4"} {
+		if old := expectStatus(t, address, http.StatusFound); old.header.Get("Location") != filmPath {
+			t.Errorf("%s leads to %q", address, old.header.Get("Location"))
+		}
+	}
+	// A release that fails this check is never published, so a renamed film has to be renamed there too.
+	if checks, err := os.ReadFile("../../tools/smoke-checks.sh"); err != nil || !strings.Contains(string(checks), "check "+filmPoster+" ") {
+		t.Errorf("tools/smoke-checks.sh does not ask for %s (%v)", filmPoster, err)
 	}
 	expectStatus(t, "/film/nothing.mp4", http.StatusNotFound)
 	expectStatus(t, "/film/..%2ffilm.go", http.StatusNotFound)

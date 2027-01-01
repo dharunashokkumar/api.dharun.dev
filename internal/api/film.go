@@ -20,8 +20,8 @@ var filmFiles embed.FS
 var filmTypes = map[string]string{".mp4": "video/mp4", ".webp": "image/webp"}
 
 const (
-	filmPath        = "/film/india-api-2.mp4"
-	filmPoster      = "/film/india-api-2-poster.webp"
+	filmPath        = "/film/india-api-3.mp4"
+	filmPoster      = "/film/india-api-3-poster.webp"
 	filmPublished   = "2027-01-02"
 	filmDescription = "India API in thirty seconds: an amount typed on the home page, ₹25,00,000, fills the screen in words in Tamil, English and Hindi, then in the digits of nine scripts. The pincode page answers 637001 with Namakkal. Then an IFSC, an RTO code, a Thirukkural, an HSN code and a greeting moved into Tamil script, the company logos, a GST invoice made from a form, the page for AI assistants and the list of all the APIs."
 )
@@ -30,7 +30,7 @@ const (
 // seeking needs them everywhere.
 func (s *Server) handleFilm(w http.ResponseWriter, r *http.Request) {
 	name := r.PathValue("file")
-	if name == "india-api.mp4" { // the first film, of 2026-12-23
+	if name == "india-api.mp4" || name == "india-api-2.mp4" { // earlier films, whose addresses others may have kept
 		http.Redirect(w, r, filmPath, http.StatusFound)
 		return
 	}
