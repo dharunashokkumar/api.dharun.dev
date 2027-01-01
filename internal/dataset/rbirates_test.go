@@ -2,8 +2,14 @@ package dataset
 
 import (
 	"bytes"
+	"database/sql"
+	"encoding/json"
+	"io"
+	"net/http"
 	"os"
+	"path/filepath"
 	"testing"
+	"time"
 )
 
 // The rates box of the RBI home page as it was on 2027-01-01, the first days of the
@@ -55,5 +61,54 @@ func TestParseRBIRates(t *testing.T) {
 	}
 	if _, err := ParseRBIRates(bytes.Replace(page, []byte(`"rows"`), []byte(`"lines"`), -1), today); err == nil {
 		t.Error("a box without figures was accepted")
+	}
+}
+
+type pageTransport []byte
+
+func (p pageTransport) RoundTrip(r *http.Request) (*http.Response, error) {
+	return &http.Response{StatusCode: http.StatusOK, Header: http.Header{}, Body: io.NopCloser(bytes.NewReader(p)), Request: r}, nil
+}
+
+// A refresh keeps the rates of earlier days and drops the line about the source that the
+// old design's reader saved as an exchange rate.
+func TestRBIRatesHistory(t *testing.T) {
+	page, err := os.ReadFile("testdata/rbi-home.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "current.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err := db.Exec(mustSpec(t, "rbi-rates").DDL + `
+CREATE TABLE meta (key TEXT, value TEXT);
+INSERT INTO rates VALUES ('2026-12-31','fx','INR / 1 USD','93.7658',93.7658), ('2026-12-31','fx','(Source','FBIL)',NULL);`); err != nil {
+		t.Fatal(err)
+	}
+	im := &Importer{Dir: t.TempDir(), Current: db, Now: time.Date(2027, 1, 2, 6, 0, 0, 0, time.UTC), client: &http.Client{Transport: pageTransport(page)}}
+	if _, err := importRBIRates(im); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(im.Path("rbi-rates", "rates.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var rates []RBIRate
+	if err := json.Unmarshal(raw, &rates); err != nil {
+		t.Fatal(err)
+	}
+	dollar := map[string]string{}
+	for _, r := range rates {
+		if r.Name == "(Source" {
+			t.Errorf("kept %+v", r)
+		}
+		if r.Name == "INR / 1 USD" {
+			dollar[r.Date] = r.Value
+		}
+	}
+	if len(rates) != 27 || dollar["2026-12-31"] != "93.7658" || dollar["2027-01-01"] != "93.6409" {
+		t.Errorf("%d rates, dollar %v", len(rates), dollar)
 	}
 }

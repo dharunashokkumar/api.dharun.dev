@@ -192,7 +192,8 @@ func importRBIRates(im *Importer) (Source, error) {
 		if rows, err := im.Current.Query(`SELECT date, kind, name, value, number FROM rates`); err == nil {
 			for rows.Next() {
 				var r RBIRate
-				if rows.Scan(&r.Date, &r.Kind, &r.Name, &r.Value, &r.Number) == nil {
+				// The reader of the page's old design saved its "(Source : FBIL)" line as a rate.
+				if rows.Scan(&r.Date, &r.Kind, &r.Name, &r.Value, &r.Number) == nil && !strings.HasPrefix(r.Name, "(") {
 					all[key(r)] = r
 				}
 			}
