@@ -31,7 +31,7 @@ func TestFilm(t *testing.T) {
 	if again := request(t, http.MethodGet, filmPath, "", "If-None-Match", whole.header.Get("ETag")); again.status != http.StatusNotModified {
 		t.Errorf("same ETag = %d, want 304", again.status)
 	}
-	for _, address := range []string{"/film/india-api.mp4", "/film/india-api-2.mp4"} {
+	for _, address := range []string{"/film/india-api.mp4", "/film/india-api-2.mp4", "/film/india-api-3.mp4"} {
 		if old := expectStatus(t, address, http.StatusFound); old.header.Get("Location") != filmPath {
 			t.Errorf("%s leads to %q", address, old.header.Get("Location"))
 		}

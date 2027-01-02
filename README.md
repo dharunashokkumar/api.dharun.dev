@@ -7,7 +7,7 @@ speech to text and text to speech, money calculators and more: 77 APIs behind on
 needed for most endpoints (a free key raises the limits), open CORS, free tool pages, a playground, and an MCP server
 so AI assistants can use it too.
 
-[![India API in thirty seconds: a rupee amount typed on the home page fills the screen in Tamil, English and Hindi, pincode 637001 answers Namakkal, more lookups, company logos, a GST invoice from a form, the page for AI assistants and the list of all 77 APIs](docs/media/india-api-film.webp)](https://api.dharun.dev/#film)
+[![India API in thirty seconds: a shop receipt is read and its ink becomes the map of India, a checked GSTIN, the total in Tamil, Hindi and English, a QR code, a calendar and the moon; every request is billed at 0.00 and the bill for all the APIs comes to ₹0.00](docs/media/india-api-film.webp)](https://api.dharun.dev/#film)
 
 [Watch the film with sound](https://api.dharun.dev/#film) (30 seconds).
 

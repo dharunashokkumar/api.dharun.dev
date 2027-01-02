@@ -12,7 +12,7 @@ import (
 
 // The thirty-second film on the home page and its poster, served from the binary like the
 // fonts, so the page loads nothing from another host. Every answer in it came from this
-// API; the music and sound are original. The film's source is its own project, not here.
+// API, and so did the voice; the music is original. The film's source is its own project, not here.
 
 //go:embed film/*
 var filmFiles embed.FS
@@ -20,17 +20,18 @@ var filmFiles embed.FS
 var filmTypes = map[string]string{".mp4": "video/mp4", ".webp": "image/webp"}
 
 const (
-	filmPath        = "/film/india-api-3.mp4"
-	filmPoster      = "/film/india-api-3-poster.webp"
+	filmPath        = "/film/india-api-4.mp4"
+	filmPoster      = "/film/india-api-4-poster.webp"
 	filmPublished   = "2027-01-02"
-	filmDescription = "India API in thirty seconds: an amount typed on the home page, ₹25,00,000, fills the screen in words in Tamil, English and Hindi, then in the digits of nine scripts. The pincode page answers 637001 with Namakkal. Then an IFSC, an RTO code, a Thirukkural, an HSN code and a greeting moved into Tamil script, the company logos, a GST invoice made from a form, the page for AI assistants and the list of all the APIs."
+	filmDescription = "India API in thirty seconds, told with one shop receipt. It is read, and its ink becomes what each line means: pincode 637001 on a map of India, the GSTIN checked part by part, the total in Tamil, Hindi and English, a QR code, the calendar and the moon, and a spoken welcome. Gold, company logos, banks, laws, market prices and more follow, then an AI assistant does it all. Every request is billed at 0.00, and the bill for all the APIs comes to ₹0.00."
 )
 
 // handleFilm serves the film in byte ranges: Safari plays no video without them, and
 // seeking needs them everywhere.
 func (s *Server) handleFilm(w http.ResponseWriter, r *http.Request) {
 	name := r.PathValue("file")
-	if name == "india-api.mp4" || name == "india-api-2.mp4" { // earlier films, whose addresses others may have kept
+	switch name { // earlier films, whose addresses others may have kept
+	case "india-api.mp4", "india-api-2.mp4", "india-api-3.mp4":
 		http.Redirect(w, r, filmPath, http.StatusFound)
 		return
 	}

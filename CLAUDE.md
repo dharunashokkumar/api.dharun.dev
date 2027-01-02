@@ -226,7 +226,7 @@ keep the version first. It also lists every dataset with the copy in use.
   and English (`assets/home.js`); its two poster fonts are cut to the glyphs of the number
   words, so a new word in `internal/words` means cutting them again (a test says so).
   The home page's film (`film.go`, `internal/api/film/`) is served from the binary too, in
-  byte ranges; its source is a separate project on Dharun's machine (`Desktop\india-api-film-2`).
+  byte ranges; its source is a separate project on Dharun's machine (`Desktop\india-api-film-3`).
   A new film gets a new file name: caches may serve the old one for a week.
   The one thing loaded from another host is the self-hosted Umami page counter
   (`analyticsTag` in `site_layout.go`, HTML pages only; Dharun, 2026-11-17).
